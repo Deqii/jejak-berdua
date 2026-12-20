@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  /* Actions */
+  --color-jb-rose-400: #F27A9E;
+  --color-jb-rose-500: #E0457A;
+  --color-jb-rose-600: #C92A63;
+  --color-jb-rose-700: #A61E4D;
+  /* Soft backgrounds */
+  --color-jb-blush-50: #FFF0F4;
+  --color-jb-blush-100: #FFE0E9;
+  --color-jb-blush-200: #FFC8D8;
+  --color-jb-cream: #FFF7F0;
+  --color-jb-paper: #FFFDFA;
+  /* Text and lines */
+  --color-jb-cocoa-900: #3D2230;
+  --color-jb-cocoa-700: #5E3B4C;
+  --color-jb-cocoa-500: #7D5A6B;
+  --color-jb-line: #B8708C;
+  /* Complementary */
+  --color-jb-butter: #FFE08A;
+  --color-jb-butter-deep: #F5C94D;
+  --color-jb-lavender: #E6DDFF;
+  --color-jb-lavender-deep: #B9A6F5;
+  --color-jb-mint: #CBF1E1;
+  --color-jb-mint-deep: #1F6B4F;
+  /* Map and status */
+  --color-jb-sea: #CFE6F8;
+  --color-jb-land: #FFF1E0;
+  --color-jb-danger: #B3213F;
+  --color-jb-danger-dark: #7F1630;
+
+  /* Radius */
+  --radius-jb-sm: 6px;
+  --radius-jb-md: 12px;
+  --radius-jb-lg: 16px;
+  --radius-jb-20: 20px;
+  --radius-jb-24: 24px;
+  --radius-jb-xl: 28px;
+
+  /* Shadows (base color rgb 94 40 66) */
+  --shadow-jb-sm: 0 2px 6px rgb(94 40 66 / 0.10);
+  --shadow-jb-md: 0 8px 20px rgb(94 40 66 / 0.14);
+  --shadow-jb-lg: 0 18px 44px rgb(94 40 66 / 0.20);
+  --shadow-jb-press: 0 4px 0 #A61E4D;
+
+  /* Ambient motion */
+  --animate-jb-float: jb-float 4s ease-in-out infinite;
+  @keyframes jb-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+}
+
+/* Fonts: the variables come from next/font in layout.tsx */
+@theme inline {
+  --font-display: var(--font-fredoka), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Script", cursive;
+}
