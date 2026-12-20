@@ -94,7 +94,7 @@ Priority: **M** must be in that release, **S** should be in it.
 | ID | Requirement | Release | Acceptance criteria |
 |---|---|---|---|
 | D1 | Detail panel: date, photo count, place name, a "Cerita kita" (Our story) section, and a line "Ditambahkan oleh kamu pada <date>" (Added by you on <date>). | v1 M | A side panel on the right on desktop, a bottom sheet on phones. The name shown follows the account that created the memory. |
-| D2 | Photos appear as polaroids with captions, plus a row of thumbnails. | v1 M | Choosing a thumbnail shows that photo. Photos load lazily. Ways to move between photos other than thumbnails (arrows, swipe) are not in the mockup, so they are a proposal that needs a decision. |
+| D2 | Photos appear as polaroids with captions, plus a row of thumbnails. | v1 M | Choosing a thumbnail shows that photo. Photos load lazily. Previous and next arrow buttons (44 x 44 px, labeled "Foto sebelumnya" / "Foto berikutnya") also move between photos, and swiping works on phones (decided in JB-002). |
 | D3 | Edit and Delete buttons. | v1 M | Edit opens the form with the existing data. Delete opens the confirmation (H1). |
 | D4 | Close the panel and return to the map. | v1 M | Proposal: a close button and the Esc key close the panel, and focus returns to the pin that was opened. The mockup does not draw an explicit close button. |
 
@@ -104,7 +104,7 @@ Priority: **M** must be in that release, **S** should be in it.
 |---|---|---|---|
 | T1 | Set the location by tapping the map, dragging the draft pin, or searching a place name. | v1 M | Coordinates show in the form and update when the pin is dragged. |
 | T2 | Form: place name, visit date, story. | v1 M | Empty required fields show an error message below the field. |
-| T3 | Choose one or many photos with the "Tambah" (Add) button. | v1 M | Photos are compressed automatically on the client before upload (the mockup says "Foto dikompres otomatis sebelum diunggah", photos are compressed automatically before upload). The number of selected photos is shown ("3 foto dipilih", 3 photos selected). Removing a single photo from the selection is a proposal and is not in the mockup. |
+| T3 | Choose one or many photos with the "Tambah" (Add) button, up to a maximum of 20 photos per memory (locked in JB-002). | v1 M | Photos are compressed automatically on the client before upload (the mockup says "Foto dikompres otomatis sebelum diunggah", photos are compressed automatically before upload). The number of selected photos is shown ("3 foto dipilih", 3 photos selected). Photo 21 is rejected with a text message. Removing a single photo from the selection is a proposal and is not in the mockup. |
 | T4 | Per-photo upload progress, and failed photos can be retried. | v1 M | A failed photo shows "Coba lagi" (Try again) without re-uploading the photos that already succeeded. |
 | T5 | Save and cancel. | v1 M | Save makes the pin appear on the map. Cancel changes no data. |
 | T6 | On phones the flow is split in two steps (Langkah 1/2 choose location, Langkah 2/2 write the story). | v1 M | Step 1 data is not lost when returning from step 2. |
@@ -171,6 +171,8 @@ The "Keadaan lain" mockup defines six states that become requirements:
 
 Two tables as in the original design, plus supporting columns (marked *proposal*). The column names `nama_lokasi`, `tanggal_kunjungan`, `cerita`, and `urutan` are the Indonesian names used in the design.
 
+Repeat visits to the same place are stored as two separate Marks, each with its own `tanggal_kunjungan` (locked in JB-002). Multiple Marks at the same coordinates are allowed, so the schema below needs no change for repeat visits.
+
 **Mark** (one memory at one place)
 
 | Column | Notes |
@@ -229,7 +231,7 @@ Checked against the official policy pages on 16 December 2026. Policies can chan
 - Send a clear identity, and do not block the Referer header with an overly strict Referrer-Policy.
 - Availability is best effort with no SLA. Heavy use can be blocked without notice.
 
-**Initial decision:** two users count as light use, so standard OSM tiles are used in v1 with clear attribution. If a look closer to the theme is needed, other providers (for example Stadia, CARTO, MapTiler) require an API key and have their own limits and terms. Those provider limits come from the mockup notes dated December 2026 and have not been rechecked, so verify them before choosing.
+**Locked decision (JB-002):** two users count as light use, so standard OSM tiles (`tile.openstreetmap.org`) are used in v1 with clear attribution. Attribution is always visible at the bottom right, above the bottom navigation on phones, and never hidden behind a control. If a look closer to the theme is needed later, other providers (for example Stadia, CARTO, MapTiler) require an API key and have their own limits and terms. Those provider limits come from the mockup notes dated December 2026 and have not been rechecked, so verify them before choosing; they are not part of v1.
 
 ## 12. Supabase Free plan limits
 
@@ -292,14 +294,23 @@ Order taken from the implementation notes in the mockup:
 
 Already available: the 13-screen mockup (HTML version, one file per page), design system v1, and the animation kit for step 5.
 
-## 16. Open questions
+## 16. Locked decisions and open questions
 
-1. Final product name and domain.
-2. Tile provider for production: stay on standard OSM or move to a provider with a style closer to the theme.
-3. Maximum number of photos per memory (initial proposal: 20, to be set in step 4).
-4. Two visits to the same place: two separate Marks, or one Mark with several dates.
-5. Interface language: Indonesian only in v1.
-6. Whether a read-only link for other people is needed in the future, since that changes the access model.
+### 16.1 Decisions locked for v1 (JB-002)
+
+| Topic | Decision |
+|---|---|
+| Tile provider | Standard OpenStreetMap tiles (`tile.openstreetmap.org`), attribution visible at the bottom right (above the bottom navigation on phones). Other providers are not part of v1. |
+| Maximum photos per memory | 20 photos. Attempting to add a 21st shows a text error. |
+| Repeat visits to the same place | Two separate Marks, each with its own visit date. Multiple Marks may share coordinates; no schema change is needed. |
+| Desktop-to-mobile breakpoint | 768 px (Tailwind `md`). Below 768 px uses the phone layout. |
+| Interface language | Indonesian only in v1. |
+| Read-only link for others | Out of scope for v1. |
+| Design findings from `design.md` Section 12 | All accepted: radius 20 and 24 added to the scale (14 folds into 12, 18 into 16), Tailwind default 4 px spacing scale with 8, 12, 16, 24, 32 recorded, light mode only (no dark mode in v1), animation kit hard-coded values moved to `jb-*` tokens during step 5, photo navigation by thumbnails plus previous/next arrow buttons (swipe on phones). |
+
+### 16.2 Still open (not blocking v1 implementation)
+
+1. Final product name and domain. The working name "Jejak Berdua" is used until decided and stays in one constant and one token file.
 
 ## 17. Document history and sources
 
