@@ -1,0 +1,308 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF7F0;color:#3D2230;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+input::placeholder{color:#7D5A6B;opacity:1}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.card{position:absolute;padding:24px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)}
+.ct{display:flex;align-items:baseline;justify-content:space-between;gap:12px;height:28px;margin:0 0 12px}
+.ct h2{margin:0;font:600 20px/28px 'Fredoka',sans-serif;color:#3D2230}
+.ct span{font:700 22px/24px 'Caveat','Segoe Script',cursive;color:#A61E4D;white-space:nowrap}
+.cg{margin:0 0 -2px;font:700 22px/24px 'Caveat','Segoe Script',cursive;color:#A61E4D}
+.col{display:flex;flex-direction:column;gap:8px;width:148px}
+.sw{display:flex;gap:10px;height:44px}
+.sq{flex:none;width:44px;height:44px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(61,34,48,.18)}
+.st{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.n{display:block;font:800 13px/15px 'Nunito',sans-serif;color:#3D2230;white-space:nowrap}
+.h{display:block;font:700 12px/14px 'Nunito',sans-serif;color:#5E3B4C;white-space:nowrap}
+.r{display:block;font:600 12px/14px 'Nunito',sans-serif;color:#7D5A6B;white-space:nowrap}
+.hw{display:block;font:700 12px/16px 'Nunito',sans-serif;color:#5E3B4C;text-align:center}
+.kr{display:flex;align-items:center;gap:10px;height:28px}
+.kc{flex:none;width:40px;height:22px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Fredoka',sans-serif;box-shadow:inset 0 0 0 1.5px rgba(61,34,48,.18)}
+.kt{flex:1;min-width:0;font:600 13px/16px 'Nunito',sans-serif;color:#5E3B4C;white-space:nowrap}
+.kn{font-weight:800;color:#3D2230;margin-right:6px}
+.kv{flex:none;width:44px;text-align:right;font:600 16px/1 'Fredoka',sans-serif;color:#3D2230}
+.kp{flex:none;display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#CBF1E1;color:#1F6B4F;font:800 12px/1 'Nunito',sans-serif}
+.tr{display:flex;align-items:center;gap:16px}
+.ts{flex:1;min-width:0;white-space:nowrap}
+.tm{flex:none;width:170px}
+.bk{display:flex;flex-direction:column;gap:8px}
+.bz{height:56px;display:flex;align-items:center}
+.fd{flex:1;min-width:0}
+.fd label{display:block;margin:0 0 6px;font:800 13px/16px 'Nunito',sans-serif;color:#3D2230}
+.fw{position:relative}
+.fw input{display:block;width:100%;height:52px;border-radius:16px;background:#fff;padding:0 12px 0 42px;font:600 16px/24px 'Nunito',sans-serif;color:#3D2230}
+.fi{position:absolute;left:14px;top:16px;color:#7D5A6B}
+.fx{display:flex;align-items:center;gap:4px;margin-top:6px;height:16px;font:700 12px/16px 'Nunito',sans-serif}
+.sp{font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C}
+.cp{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;color:#3D2230;font:700 14px/1 'Nunito',sans-serif;white-space:nowrap}
+.pc{display:flex;flex-direction:column;align-items:center}
+.pz{display:flex;align-items:flex-end;justify-content:center;width:100%;height:110px}
+.pb{position:relative;flex:none;width:120px}
+.plab{position:absolute;left:50%;transform:translateX(-50%);height:26px;padding:0 12px;border-radius:999px;background:#fff;border:2px solid #FFC8D8;font:700 19px/22px 'Caveat','Segoe Script',cursive;color:#3D2230;white-space:nowrap}
+.mc{width:76px;text-align:center}
+.ig{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,36px);gap:6px}
+.ig li{width:36px;height:36px;border-radius:12px;background:#FFF0F4;color:#A61E4D;display:flex;align-items:center;justify-content:center}
+.sh{width:44px;height:44px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font:600 15px/1 'Fredoka',sans-serif;color:#5E3B4C}
+</style>
+</head><body>
+
+<div style="position:relative;width:1440px;height:1500px;overflow:hidden;background:linear-gradient(#FFEEF3 0,#FFF7F0 260px,#FFF7F0 1260px,#FFEEF3 1500px)">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#F27A9E" stroke="#F27A9E" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="s-heart-r" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#E0457A" stroke="#E0457A" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="m-pink" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFC2D4" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 12c-1-6-9-6-9-1 0 3 5 6 9 8 4-2 9-5 9-8 0-5-8-5-9 1z" transform="translate(0 -5)" fill="#E0457A" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="52" r="4.5" fill="#3D2230"/><circle cx="64" cy="52" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="50.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="50.4" r="1.4" fill="#fff"/><path d="M43 61Q50 69 57 61" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="m-butter" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFE08A" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 13Q47 3 38 1Q45 9 50 13Q54 5 63 5Q56 9 50 13Z" fill="#5FBF9C" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="52" r="4.5" fill="#3D2230"/><circle cx="64" cy="52" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="50.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="50.4" r="1.4" fill="#fff"/><path d="M43 61Q50 69 57 61" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="m-sad" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFC2D4" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 12c-1-6-9-6-9-1 0 3 5 6 9 8 4-2 9-5 9-8 0-5-8-5-9 1z" transform="translate(0 -5)" fill="#E0457A" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="54" r="4.5" fill="#3D2230"/><circle cx="64" cy="54" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="52.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="52.4" r="1.4" fill="#fff"/><path d="M29 45L42 48M71 45L58 48" stroke="#3D2230" stroke-width="2.6" stroke-linecap="round"/><path d="M43 69Q50 62 57 69" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><path d="M27 62q-4.5 7 0 9.5q4.5-2.5 0-9.5z" fill="#7FB8E8" stroke="#3D2230" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="sc-bromo" viewBox="0 0 200 160"><rect width="200" height="160" fill="#FFC8D8"/><rect y="70" width="200" height="90" fill="#FFE3C8"/><circle cx="96" cy="88" r="24" fill="#FFE08A"/><path d="M0 118L38 84L64 106L96 70L128 104L158 80L200 116V160H0Z" fill="#CDBDF5"/><path d="M0 132L50 104L84 124L112 96L150 122L200 106V160H0Z" fill="#9C86D6"/><path d="M84 160L112 96L140 160Z" fill="#7B5EA7"/><circle cx="112" cy="90" r="9" fill="#fff" opacity=".9"/><circle cx="122" cy="82" r="7" fill="#fff" opacity=".8"/><path d="M0 146Q60 128 110 142T200 138V160H0Z" fill="#5A3E6B"/><g transform="translate(150 146)" fill="#3D2230"><circle cx="-6" cy="-19" r="4.2"/><rect x="-10" y="-14" width="8" height="15" rx="4"/><circle cx="6" cy="-19" r="4.2"/><rect x="2" y="-14" width="8" height="15" rx="4"/></g><use href="#s-heart-r" x="143.5" y="101.5" width="13" height="13"/></symbol>
+<symbol id="p-pin" viewBox="-21 -53 42 58"><path d="M0 0C-3 -6 -17 -17 -17 -31A17 17 0 1 1 17 -31C17 -17 3 -6 0 0Z" fill="#E0457A" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(-8 -39) scale(.667)"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></g></symbol>
+<symbol id="p-draft" viewBox="-21 -53 42 58"><path d="M0 0C-3 -6 -17 -17 -17 -31A17 17 0 1 1 17 -31C17 -17 3 -6 0 0Z" fill="#F5C94D" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><g transform="translate(-8 -39) scale(.667)"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#C92A63" stroke="#C92A63" stroke-width="1.4" stroke-linejoin="round"/></g></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-map-pin-plus" viewBox="0 0 24 24"><path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738"/><circle cx="12" cy="10" r="3"/><path d="M16 18h6"/><path d="M19 15v6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+<symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></symbol>
+<symbol id="i-calendar-heart" viewBox="0 0 24 24"><path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125"/><path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-locate-fixed" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+</defs></svg>
+
+<div aria-hidden="true">
+<svg width="22" height="22" style="position:absolute;left:560px;top:44px;transform:rotate(-12deg)"><use href="#s-heart"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" style="position:absolute;left:640px;top:84px"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z" fill="#F5C94D"/></svg>
+<svg width="26" height="26" style="position:absolute;left:1100px;top:40px;transform:rotate(10deg)"><use href="#s-heart-r"/></svg>
+<svg width="18" height="18" viewBox="0 0 24 24" style="position:absolute;left:1030px;top:82px"><path d="M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2Z" fill="#B9A6F5"/></svg>
+</div>
+
+<header style="position:absolute;left:48px;top:32px;display:flex;align-items:center;gap:16px">
+<div aria-hidden="true" style="display:flex;flex:none"><svg width="68" height="68"><use href="#m-pink"/></svg><svg width="68" height="68" style="margin-left:-14px"><use href="#m-butter"/></svg></div>
+<div>
+<h1 style="margin:0;font:700 36px/42px 'Fredoka',sans-serif;color:#3D2230">Sistem desain</h1>
+<p style="margin:0;font:700 26px/28px 'Caveat','Segoe Script',cursive;color:#A61E4D">bahan-bahan kecil di balik semua layar</p>
+</div>
+</header>
+<span style="position:absolute;right:48px;top:52px;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#FFE08A;color:#3D2230;font:700 14px/1 'Nunito',sans-serif;white-space:nowrap">Versi 1, Desember 2026</span>
+
+<main aria-label="Sistem desain">
+
+<section class="card" style="left:48px;top:124px;width:840px;height:436px">
+<div class="ct"><h2>Warna</h2><span>manis, tapi tetap terbaca</span></div>
+<div style="display:flex;gap:12px;align-items:flex-start">
+
+<div class="col"><p class="cg">Aksi</p>
+<div class="sw"><span class="sq" style="background:#F27A9E"></span><span class="st"><span class="n">rose-400</span><span class="h">#F27A9E</span><span class="r">hati kecil</span></span></div>
+<div class="sw"><span class="sq" style="background:#E0457A"></span><span class="st"><span class="n">rose-500</span><span class="h">#E0457A</span><span class="r">pin, hati</span></span></div>
+<div class="sw"><span class="sq" style="background:#C92A63"></span><span class="st"><span class="n">rose-600</span><span class="h">#C92A63</span><span class="r">tombol utama</span></span></div>
+<div class="sw"><span class="sq" style="background:#A61E4D"></span><span class="st"><span class="n">rose-700</span><span class="h">#A61E4D</span><span class="r">teks tautan</span></span></div>
+</div>
+
+<div class="col"><p class="cg">Latar lembut</p>
+<div class="sw"><span class="sq" style="background:#FFF0F4"></span><span class="st"><span class="n">blush-50</span><span class="h">#FFF0F4</span><span class="r">latar lembut</span></span></div>
+<div class="sw"><span class="sq" style="background:#FFE0E9"></span><span class="st"><span class="n">blush-100</span><span class="h">#FFE0E9</span><span class="r">chip tempat</span></span></div>
+<div class="sw"><span class="sq" style="background:#FFC8D8"></span><span class="st"><span class="n">blush-200</span><span class="h">#FFC8D8</span><span class="r">cincin fokus</span></span></div>
+<div class="sw"><span class="sq" style="background:#FFF7F0"></span><span class="st"><span class="n">cream</span><span class="h">#FFF7F0</span><span class="r">latar halaman</span></span></div>
+<div class="sw"><span class="sq" style="background:#FFFDFA"></span><span class="st"><span class="n">paper</span><span class="h">#FFFDFA</span><span class="r">kartu, panel</span></span></div>
+</div>
+
+<div class="col"><p class="cg">Teks dan garis</p>
+<div class="sw"><span class="sq" style="background:#3D2230"></span><span class="st"><span class="n">cocoa-900</span><span class="h">#3D2230</span><span class="r">teks utama</span></span></div>
+<div class="sw"><span class="sq" style="background:#5E3B4C"></span><span class="st"><span class="n">cocoa-700</span><span class="h">#5E3B4C</span><span class="r">teks sekunder</span></span></div>
+<div class="sw"><span class="sq" style="background:#7D5A6B"></span><span class="st"><span class="n">cocoa-500</span><span class="h">#7D5A6B</span><span class="r">petunjuk</span></span></div>
+<div class="sw"><span class="sq" style="background:#B8708C"></span><span class="st"><span class="n">line</span><span class="h">#B8708C</span><span class="r">garis kolom</span></span></div>
+</div>
+
+<div class="col"><p class="cg">Pelengkap</p>
+<div class="sw"><span class="sq" style="background:#FFE08A"></span><span class="st"><span class="n">butter</span><span class="h">#FFE08A</span><span class="r">chip tanggal</span></span></div>
+<div class="sw"><span class="sq" style="background:#F5C94D"></span><span class="st"><span class="n">butter-deep</span><span class="h">#F5C94D</span><span class="r">pin draf</span></span></div>
+<div class="sw"><span class="sq" style="background:#E6DDFF"></span><span class="st"><span class="n">lavender</span><span class="h">#E6DDFF</span><span class="r">chip foto</span></span></div>
+<div class="sw"><span class="sq" style="background:#B9A6F5"></span><span class="st"><span class="n">lavender-deep</span><span class="h">#B9A6F5</span><span class="r">kilau</span></span></div>
+<div class="sw"><span class="sq" style="background:#CBF1E1"></span><span class="st"><span class="n">mint</span><span class="h">#CBF1E1</span><span class="r">berhasil</span></span></div>
+<div class="sw"><span class="sq" style="background:#1F6B4F"></span><span class="st"><span class="n">mint-deep</span><span class="h">#1F6B4F</span><span class="r">teks berhasil</span></span></div>
+</div>
+
+<div class="col"><p class="cg">Peta dan status</p>
+<div class="sw"><span class="sq" style="background:#CFE6F8"></span><span class="st"><span class="n">sea</span><span class="h">#CFE6F8</span><span class="r">laut</span></span></div>
+<div class="sw"><span class="sq" style="background:#FFF1E0"></span><span class="st"><span class="n">land</span><span class="h">#FFF1E0</span><span class="r">daratan</span></span></div>
+<div class="sw"><span class="sq" style="background:#B3213F"></span><span class="st"><span class="n">danger</span><span class="h">#B3213F</span><span class="r">hapus, galat</span></span></div>
+<div class="sw"><span class="sq" style="background:#7F1630"></span><span class="st"><span class="n">danger-dark</span><span class="h">#7F1630</span><span class="r">bayangan hapus</span></span></div>
+<p class="sp" style="margin:8px 0 0;font-size:12px;line-height:16px">Warna ilustrasi peta dan maskot dipisah, tidak masuk palet UI.</p>
+</div>
+
+</div>
+</section>
+
+<section class="card" style="left:904px;top:124px;width:488px;height:436px">
+<div class="ct"><h2>Kontras terukur</h2><span>dihitung, bukan ditebak</span></div>
+<div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#fff;background:#C92A63">Aa</span><span class="kt"><span class="kn">putih di rose-600</span>tombol utama</span><span class="kv">5,26</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#fff;background:#B3213F">Aa</span><span class="kt"><span class="kn">putih di danger</span>tombol hapus</span><span class="kv">6,55</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#3D2230;background:#FFF7F0">Aa</span><span class="kt"><span class="kn">cocoa-900 di cream</span>teks utama</span><span class="kv">13,48</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#3D2230;background:#E6DDFF">Aa</span><span class="kt"><span class="kn">cocoa-900 di lavender</span>chip foto</span><span class="kv">10,99</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#5E3B4C;background:#FFFDFA">Aa</span><span class="kt"><span class="kn">cocoa-700 di paper</span>teks sekunder</span><span class="kv">9,38</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#7D5A6B;background:#FFFDFA">Aa</span><span class="kt"><span class="kn">cocoa-500 di paper</span>petunjuk</span><span class="kv">5,83</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#7D5A6B;background:#FFE0E9">Aa</span><span class="kt"><span class="kn">cocoa-500 di blush-100</span>terendah</span><span class="kv">4,82</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#A61E4D;background:#fff">Aa</span><span class="kt"><span class="kn">rose-700 di putih</span>tautan</span><span class="kv">7,21</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#1F6B4F;background:#CBF1E1">Aa</span><span class="kt"><span class="kn">mint-deep di mint</span>berhasil</span><span class="kv">5,26</span><span class="kp">lulus</span></div>
+<div class="kr"><span class="kc" aria-hidden="true" style="color:#B8708C;background:#fff">Aa</span><span class="kt"><span class="kn">line di putih</span>garis kolom, min 3</span><span class="kv">3,66</span><span class="kp">lulus</span></div>
+</div>
+<p class="sp" style="margin:8px 0 0;font-size:12px;line-height:16px">Rumus WCAG 2.1, dihitung dengan skrip dari nilai heksa di atas. Minimum 4,5 untuk teks dan 3 untuk garis atau ikon.</p>
+</section>
+
+<section class="card" style="left:48px;top:576px;width:640px;height:292px">
+<div class="ct"><h2>Huruf</h2><span>tiga suara</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="tr" style="height:56px"><span class="ts" style="font:700 48px/56px 'Fredoka',sans-serif;color:#3D2230">Jejak kita</span><span class="tm"><span class="n">Judul halaman</span><span class="h">Fredoka 700 · 48/56</span></span></div>
+<div class="tr" style="height:32px"><span class="ts" style="font:600 24px/30px 'Fredoka',sans-serif;color:#3D2230">Gunung Bromo</span><span class="tm"><span class="n">Judul kartu</span><span class="h">Fredoka 600 · 24/30</span></span></div>
+<div class="tr" style="height:32px"><span class="ts" style="font:600 15px/22px 'Nunito',sans-serif;color:#3D2230">Bangun jam 2 pagi, dingin sampai jari kebas.</span><span class="tm"><span class="n">Isi cerita</span><span class="h">Nunito 600 · 15/22</span></span></div>
+<div class="tr" style="height:34px"><span class="ts" style="font:700 30px/34px 'Caveat','Segoe Script',cursive;color:#A61E4D">bangun pagi, naik kapal</span><span class="tm"><span class="n">Tulisan tangan</span><span class="h">Caveat 700 · 20 sampai 30</span></span></div>
+</div>
+</section>
+
+<section class="card" style="left:704px;top:576px;width:688px;height:292px">
+<div class="ct"><h2>Tombol</h2><span>bulat dan agak gemuk</span></div>
+<div style="display:flex;gap:24px;align-items:flex-start">
+<div class="bk"><div class="bz"><button type="button" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 24px;border-radius:999px;background:#C92A63;border:2px solid #C92A63;box-shadow:0 4px 0 #A61E4D;color:#fff;font:600 17px/1 'Fredoka',sans-serif;white-space:nowrap;cursor:pointer"><svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-map-pin-plus"/></svg>Tambah Kenangan</button></div><span class="h">Utama · tinggi 56</span></div>
+<div class="bk"><div class="bz"><button type="button" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid #B8708C;box-shadow:0 3px 0 #FFC8D8;color:#3D2230;font:600 15px/1 'Fredoka',sans-serif;white-space:nowrap;cursor:pointer">Lihat di peta<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div><span class="h">Sekunder · tinggi 44</span></div>
+<div class="bk"><div class="bz"><button type="button" style="display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:999px;background:#B3213F;border:2px solid #B3213F;box-shadow:0 3px 0 #7F1630;color:#fff;font:600 16px/1 'Fredoka',sans-serif;white-space:nowrap;cursor:pointer">Ya, hapus</button></div><span class="h">Hapus · tinggi 44</span></div>
+</div>
+<div style="display:flex;gap:24px;align-items:flex-start;margin-top:16px">
+<div class="bk"><div class="bz"><button type="button" aria-label="Tutup" style="width:44px;height:44px;padding:0;border-radius:50%;background:#fff;border:2px solid #B8708C;color:#3D2230;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg></button></div><span class="h">Ikon · 44×44</span></div>
+<div class="bk"><div class="bz"><button type="button" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid #B8708C;box-shadow:0 3px 0 #FFC8D8;outline:3px solid #3D2230;outline-offset:2px;color:#3D2230;font:600 15px/1 'Fredoka',sans-serif;white-space:nowrap;cursor:pointer">Lihat di peta<svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div><span class="h">Fokus · garis 3px cocoa-900</span></div>
+<div class="bk"><div class="bz"><div role="group" aria-label="Pilihan tampilan" style="display:flex;gap:4px;padding:4px;height:56px;border-radius:999px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)"><button type="button" aria-pressed="false" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:none;border:0;color:#3D2230;font:600 16px/1 'Fredoka',sans-serif;cursor:pointer"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-map"/></svg>Peta</button><button type="button" aria-pressed="true" style="display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#C92A63;border:0;color:#fff;font:600 16px/1 'Fredoka',sans-serif;cursor:pointer"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-list"/></svg>Daftar</button></div></div><span class="h">Pilihan tampilan · tinggi 56</span></div>
+</div>
+</section>
+
+<section class="card" style="left:48px;top:884px;width:600px;height:272px">
+<div class="ct"><h2>Kolom isian</h2><span>bulat juga</span></div>
+<div style="display:flex;gap:16px">
+<div class="fd"><label for="f-biasa">Biasa</label><div class="fw"><svg class="ic fi" width="20" height="20" aria-hidden="true"><use href="#i-map-pin"/></svg><input id="f-biasa" type="text" value="Gunung Bromo" style="border:2px solid #B8708C"></div><span class="fx"></span></div>
+<div class="fd"><label for="f-fokus">Fokus</label><div class="fw"><svg class="ic fi" width="20" height="20" aria-hidden="true"><use href="#i-map-pin"/></svg><input id="f-fokus" type="text" value="Gunung Bromo" style="border:2px solid #3D2230;box-shadow:0 0 0 4px #FFC8D8"></div><span class="fx"></span></div>
+<div class="fd"><label for="f-galat">Galat</label><div class="fw"><svg class="ic fi" width="20" height="20" aria-hidden="true"><use href="#i-map-pin"/></svg><input id="f-galat" type="text" placeholder="Nama lokasi" aria-invalid="true" aria-describedby="f-galat-h" style="border:2px solid #B3213F"></div><span id="f-galat-h" class="fx" style="color:#B3213F"><svg class="ic" width="14" height="14" aria-hidden="true"><use href="#i-circle-alert"/></svg>Belum diisi</span></div>
+</div>
+<p class="sp" style="margin:12px 0 0">Tinggi 52, sudut 16, border 2px line. Fokus: border cocoa-900 dan cincin 4px blush-200. Galat: border danger dan pesan di bawah kolom, jangan hanya warna.</p>
+</section>
+
+<section class="card" style="left:664px;top:884px;width:320px;height:272px">
+<div class="ct"><h2>Chip</h2><span>penanda kecil</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="cp" style="background:#FFE08A"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-calendar-heart"/></svg>28 Maret 2026</span>
+<span class="cp" style="background:#E6DDFF"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-images"/></svg>7 foto</span>
+<span class="cp" style="background:#FFE0E9"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-map-pin"/></svg>7 tempat</span>
+<span class="cp" style="background:#E6DDFF">Langkah 1/2</span>
+</div>
+<p class="sp" style="margin:12px 0 0">Tinggi 28 di dalam kartu, 32 di bar dan judul. Warna menandai isi: butter tanggal, lavender foto dan langkah, blush-100 tempat.</p>
+</section>
+
+<section class="card" style="left:1000px;top:884px;width:392px;height:272px">
+<div class="ct"><h2>Pin di peta</h2><span>titik kenangan</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr)">
+<div class="pc"><div class="pz"><div class="pb" aria-hidden="true" style="height:88px">
+<span style="position:absolute;left:49px;top:78px;width:22px;height:7px;border-radius:50%;background:rgba(61,34,48,.3)"></span>
+<svg width="42" height="58" style="position:absolute;left:39px;top:29px"><use href="#p-pin"/></svg>
+<span class="plab" style="top:0">Bromo</span>
+</div></div><span class="n" style="margin-top:8px">Biasa</span><span class="hw">42×58, rose-500, tepi putih</span></div>
+<div class="pc"><div class="pz"><div class="pb" aria-hidden="true" style="height:110px">
+<span style="position:absolute;left:34px;top:91px;width:52px;height:18px;border-radius:50%;border:3px solid #E0457A"></span>
+<span style="position:absolute;left:36px;top:92px;width:48px;height:16px;border-radius:50%;background:rgba(224,69,122,.16)"></span>
+<span style="position:absolute;left:49px;top:96px;width:22px;height:7px;border-radius:50%;background:rgba(61,34,48,.3)"></span>
+<svg width="54" height="74" style="position:absolute;left:33px;top:32px"><use href="#p-pin"/></svg>
+<svg width="120" height="110" style="position:absolute;left:0;top:0"><path d="M16 38Q16 44 22 44Q16 44 16 50Q16 44 10 44Q16 44 16 38ZM106 33Q106 38 111 38Q106 38 106 43Q106 38 101 38Q106 38 106 33ZM22 12Q22 16 26 16Q22 16 22 20Q22 16 18 16Q22 16 22 12Z" fill="#F5C94D"/></svg>
+<span class="plab" style="top:4px">Bromo</span>
+</div></div><span class="n" style="margin-top:8px">Terpilih</span><span class="hw">54×74, cincin di tanah, kilau</span></div>
+<div class="pc"><div class="pz"><div class="pb" aria-hidden="true" style="height:110px">
+<span style="position:absolute;left:34px;top:91px;width:52px;height:18px;border-radius:50%;border:2.5px dashed #3D2230"></span>
+<span style="position:absolute;left:49px;top:96px;width:22px;height:7px;border-radius:50%;background:rgba(61,34,48,.3)"></span>
+<svg width="54" height="74" style="position:absolute;left:33px;top:32px"><use href="#p-draft"/></svg>
+<svg width="120" height="110" style="position:absolute;left:0;top:0"><path d="M16 38Q16 44 22 44Q16 44 16 50Q16 44 10 44Q16 44 16 38ZM106 33Q106 38 111 38Q106 38 106 43Q106 38 101 38Q106 38 106 33Z" fill="#B9A6F5"/></svg>
+</div></div><span class="n" style="margin-top:8px">Draf</span><span class="hw">kuning, cincin putus-putus</span></div>
+</div>
+</section>
+
+<section class="card" style="left:48px;top:1172px;width:400px;height:300px">
+<div class="ct"><h2>Polaroid</h2><span>foto jadi kenangan</span></div>
+<div style="display:flex;align-items:center;gap:20px;height:188px">
+<figure style="position:relative;flex:none;width:168px;margin:0;padding:10px 10px 34px;background:#fff;border-radius:6px;box-shadow:0 8px 20px rgba(94,40,66,.14);transform:rotate(-3deg)">
+<svg width="148" height="118" role="img" aria-label="Contoh foto (ilustrasi)" style="display:block;border-radius:3px"><use href="#sc-bromo"/></svg>
+<figcaption style="position:absolute;left:6px;right:6px;bottom:7px;text-align:center;font:700 20px/1 'Caveat','Segoe Script',cursive;color:#5E3B4C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">bangun pagi</figcaption>
+<span aria-hidden="true" style="position:absolute;top:-9px;left:50%;margin-left:-28px;width:56px;height:18px;background-color:#FFE08A;opacity:.9;border-radius:3px;transform:rotate(-3deg);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 5px,transparent 5px 10px)"></span>
+</figure>
+<p class="sp" style="margin:0;width:160px">Putih, padding 10 10 34, sudut 6. Miring 3 derajat, kiri dan kanan bergantian. Pita butter, blush-200, atau lavender. Keterangan Caveat 20.</p>
+</div>
+</section>
+
+<section class="card" style="left:464px;top:1172px;width:300px;height:300px">
+<div class="ct"><h2>Maskot</h2><span>teman di pojok</span></div>
+<div style="display:flex;gap:10px">
+<div class="mc"><svg width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto"><use href="#m-pink"/></svg><span class="n" style="margin-top:6px">merah muda</span></div>
+<div class="mc"><svg width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto"><use href="#m-butter"/></svg><span class="n" style="margin-top:6px">kuning</span></div>
+<div class="mc"><svg width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto"><use href="#m-sad"/></svg><span class="n" style="margin-top:6px">sedih</span></div>
+</div>
+<p class="sp" style="margin:12px 0 0">Dipakai untuk sapaan, layar kosong, galat, dan avatar. Tubuh bulat, tepi cocoa-900 3px, pipi merah muda.</p>
+</section>
+
+<section class="card" style="left:780px;top:1172px;width:340px;height:300px">
+<div class="ct"><h2>Ikon</h2><span>garis tipis</span></div>
+<ul class="ig">
+<li><svg class="ic" width="20" height="20" role="img" aria-label="map-pin"><use href="#i-map-pin"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="map-pin-plus"><use href="#i-map-pin-plus"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="map"><use href="#i-map"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="list"><use href="#i-list"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="search"><use href="#i-search"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="locate-fixed"><use href="#i-locate-fixed"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="calendar-heart"><use href="#i-calendar-heart"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="images"><use href="#i-images"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="image-plus"><use href="#i-image-plus"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="pencil"><use href="#i-pencil"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="trash-2"><use href="#i-trash-2"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="x"><use href="#i-x"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="plus"><use href="#i-plus"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="minus"><use href="#i-minus"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="chevron-left"><use href="#i-chevron-left"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="chevron-down"><use href="#i-chevron-down"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="arrow-right"><use href="#i-arrow-right"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="heart"><use href="#i-heart"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="circle-alert"><use href="#i-circle-alert"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="circle-check"><use href="#i-circle-check"/></svg></li>
+<li><svg class="ic" width="20" height="20" role="img" aria-label="wifi-off"><use href="#i-wifi-off"/></svg></li>
+</ul>
+<p class="sp" style="margin:10px 0 0;font-size:12px;line-height:16px">Lucide, garis 2px, ujung bulat, ukuran 20 sampai 24. Nama simbol sama dengan nama di lucide.dev, jadi gampang dicari.</p>
+</section>
+
+<section class="card" style="left:1136px;top:1172px;width:256px;height:300px">
+<div class="ct"><h2>Bayangan, sudut</h2></div>
+<div style="height:76px;border-radius:20px;overflow:hidden;background:#FFF0F4">
+<div style="display:flex;justify-content:space-evenly;padding-top:12px">
+<span class="sh" style="box-shadow:0 2px 6px rgba(94,40,66,.10)">sm</span>
+<span class="sh" style="box-shadow:0 8px 20px rgba(94,40,66,.14)">md</span>
+<span class="sh" style="box-shadow:0 18px 44px rgba(94,40,66,.20)">lg</span>
+</div>
+</div>
+<div style="margin-top:10px">
+<span class="hw" style="text-align:left"><b>sm</b> 0 2px 6px · alfa .10</span>
+<span class="hw" style="text-align:left"><b>md</b> 0 8px 20px · alfa .14</span>
+<span class="hw" style="text-align:left"><b>lg</b> 0 18px 44px · alfa .20</span>
+<span class="hw" style="text-align:left">Warna dasar rgba(94,40,66).</span>
+</div>
+<p class="sp" style="margin:8px 0 0;font-size:12px;line-height:16px">Sudut 6, 12, 16, 28, dan 999 (pil).</p>
+</section>
+
+</main>
+
+</div>
+</body></html>

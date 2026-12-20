@@ -1,0 +1,194 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF7F0;color:#3D2230;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#A61E4D}a:hover{color:#7A1237}
+button,input{font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3D2230;outline-offset:2px}
+input::placeholder{color:#7D5A6B;opacity:1}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+@keyframes jb-shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+@keyframes jb-spin{to{transform:rotate(360deg)}}
+.jb-sk{background:linear-gradient(90deg,#FFE0E9 0,#FFF3F7 50%,#FFE0E9 100%);background-size:300px 100%;animation:jb-shimmer 1.4s linear infinite;border-radius:8px}
+.jb-spin{animation:jb-spin 1s linear infinite}
+@media (prefers-reduced-motion:reduce){.jb-sk,.jb-spin{animation:none}}
+</style>
+</head><body>
+
+<div style="position:relative;width:1440px;height:900px;overflow:hidden;background:linear-gradient(#FFEEF3 0,#FFF7F0 260px)">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="s-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#F27A9E" stroke="#F27A9E" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="s-heart-r" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#E0457A" stroke="#E0457A" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="m-pink" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFC2D4" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 12c-1-6-9-6-9-1 0 3 5 6 9 8 4-2 9-5 9-8 0-5-8-5-9 1z" transform="translate(0 -5)" fill="#E0457A" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="52" r="4.5" fill="#3D2230"/><circle cx="64" cy="52" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="50.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="50.4" r="1.4" fill="#fff"/><path d="M43 61Q50 69 57 61" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="m-butter" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFE08A" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 13Q47 3 38 1Q45 9 50 13Q54 5 63 5Q56 9 50 13Z" fill="#5FBF9C" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="52" r="4.5" fill="#3D2230"/><circle cx="64" cy="52" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="50.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="50.4" r="1.4" fill="#fff"/><path d="M43 61Q50 69 57 61" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFE08A" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="m-sad" viewBox="0 0 100 100"><ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)"/><ellipse cx="36" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="64" cy="91" rx="9" ry="5" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><path d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z" fill="#FFC2D4" stroke="#3D2230" stroke-width="3" stroke-linejoin="round"/><path d="M50 12c-1-6-9-6-9-1 0 3 5 6 9 8 4-2 9-5 9-8 0-5-8-5-9 1z" transform="translate(0 -5)" fill="#E0457A" stroke="#3D2230" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8"/><circle cx="36" cy="54" r="4.5" fill="#3D2230"/><circle cx="64" cy="54" r="4.5" fill="#3D2230"/><circle cx="37.6" cy="52.4" r="1.4" fill="#fff"/><circle cx="65.6" cy="52.4" r="1.4" fill="#fff"/><path d="M29 45L42 48M71 45L58 48" stroke="#3D2230" stroke-width="2.6" stroke-linecap="round"/><path d="M43 69Q50 62 57 69" fill="none" stroke="#3D2230" stroke-width="2.8" stroke-linecap="round"/><path d="M27 62q-4.5 7 0 9.5q4.5-2.5 0-9.5z" fill="#7FB8E8" stroke="#3D2230" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="9" cy="63" rx="5" ry="8" transform="rotate(20 9 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/><ellipse cx="91" cy="63" rx="5" ry="8" transform="rotate(-20 91 63)" fill="#FFC2D4" stroke="#3D2230" stroke-width="2.6"/></symbol>
+<symbol id="sc-bromo" viewBox="0 0 200 160"><rect width="200" height="160" fill="#FFC8D8"/><rect y="70" width="200" height="90" fill="#FFE3C8"/><circle cx="96" cy="88" r="24" fill="#FFE08A"/><path d="M0 118L38 84L64 106L96 70L128 104L158 80L200 116V160H0Z" fill="#CDBDF5"/><path d="M0 132L50 104L84 124L112 96L150 122L200 106V160H0Z" fill="#9C86D6"/><path d="M84 160L112 96L140 160Z" fill="#7B5EA7"/><circle cx="112" cy="90" r="9" fill="#fff" opacity=".9"/><circle cx="122" cy="82" r="7" fill="#fff" opacity=".8"/><path d="M0 146Q60 128 110 142T200 138V160H0Z" fill="#5A3E6B"/><g transform="translate(150 146)" fill="#3D2230"><circle cx="-6" cy="-19" r="4.2"/><rect x="-10" y="-14" width="8" height="15" rx="4"/><circle cx="6" cy="-19" r="4.2"/><rect x="2" y="-14" width="8" height="15" rx="4"/></g><use href="#s-heart-r" x="143.5" y="101.5" width="13" height="13"/></symbol>
+<symbol id="sc-bromo1" viewBox="0 0 200 160"><rect width="200" height="160" fill="#FFC8D8"/><rect y="70" width="200" height="90" fill="#FFE3C8"/><circle cx="118" cy="88" r="24" fill="#FFE08A"/><path d="M0 118L38 84L64 106L96 70L128 104L158 80L200 116V160H0Z" fill="#CDBDF5"/><path d="M0 132L50 104L84 124L112 96L150 122L200 106V160H0Z" fill="#9C86D6"/><path d="M84 160L112 96L140 160Z" fill="#7B5EA7"/><circle cx="112" cy="90" r="9" fill="#fff" opacity=".9"/><circle cx="122" cy="82" r="7" fill="#fff" opacity=".8"/><path d="M0 146Q60 128 110 142T200 138V160H0Z" fill="#5A3E6B"/><g transform="translate(140 146)" fill="#3D2230"><circle cx="-6" cy="-19" r="4.2"/><rect x="-10" y="-14" width="8" height="15" rx="4"/><circle cx="6" cy="-19" r="4.2"/><rect x="2" y="-14" width="8" height="15" rx="4"/></g><use href="#s-heart-r" x="133.5" y="101.5" width="13" height="13"/></symbol>
+<symbol id="sc-duo" viewBox="0 0 200 160"><rect width="200" height="160" fill="#FFD6E2"/><path d="M30 28Q30 36 38 36Q30 36 30 44Q30 36 22 36Q30 36 30 28Z" fill="#F5C94D"/><path d="M176 22Q176 28 182 28Q176 28 176 34Q176 28 170 28Q176 28 176 22Z" fill="#B9A6F5"/><path d="M168 121Q168 128 175 128Q168 128 168 135Q168 128 161 128Q168 128 168 121Z" fill="#F5C94D"/><use href="#m-pink" x="14" y="30" width="86" height="86"/><use href="#m-butter" x="86" y="30" width="86" height="86"/><use href="#s-heart-r" x="88" y="16" width="24" height="24"/></symbol>
+<symbol id="i-map-pin-plus" viewBox="0 0 24 24"><path d="M19.914 11.105A7 7 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738"/><circle cx="12" cy="10" r="3"/><path d="M16 18h6"/><path d="M19 15v6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+<symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+<symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></symbol>
+</defs></svg>
+
+<header style="position:absolute;left:48px;top:32px;display:flex;align-items:center;gap:16px">
+<div aria-hidden="true" style="display:flex;flex:none"><svg width="68" height="68"><use href="#m-pink"/></svg><svg width="68" height="68" style="margin-left:-14px"><use href="#m-butter"/></svg></div>
+<div>
+<h1 style="margin:0;font:700 36px/42px 'Fredoka',sans-serif;color:#3D2230">Keadaan lain</h1>
+<p style="margin:0;font:700 26px/28px 'Caveat','Segoe Script',cursive;color:#A61E4D">saat peta kosong, salah, atau lagi mikir</p>
+</div>
+</header>
+
+<article style="position:absolute;left:48px;top:132px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">1</span>Peta masih kosong</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Pertama kali masuk, belum ada pin.</p>
+</header>
+<div style="position:relative;width:388px;height:244px;border-radius:20px;overflow:hidden;background:#CFE6F8">
+<img src="../assets/cac540d8a6fef10376e9ab3f177be6b1.svg" width="720" height="450" alt="" style="position:absolute;left:-150px;top:-130px;display:block">
+<div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(255,253,250,.55)"></div>
+<div style="position:absolute;left:50%;top:16px;transform:translateX(-50%);height:38px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid #FFC8D8;font:700 22px/34px 'Caveat','Segoe Script',cursive;color:#3D2230;white-space:nowrap">belum ada kenangan di sini<span aria-hidden="true" style="position:absolute;left:50%;bottom:-8px;margin-left:-6px;width:12px;height:12px;background:#fff;border-right:2px solid #FFC8D8;border-bottom:2px solid #FFC8D8;transform:rotate(45deg)"></span></div>
+<div aria-hidden="true" style="position:absolute;left:127px;top:68px;display:flex"><svg width="72" height="72"><use href="#m-pink"/></svg><svg width="72" height="72" style="margin-left:-10px"><use href="#m-butter"/></svg></div>
+<a href="../tambah.html#desktop" target="_top" style="position:absolute;left:50%;top:164px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:#C92A63;border:2px solid #C92A63;box-shadow:0 4px 0 #A61E4D;color:#fff;text-decoration:none;font:600 16px/1 'Fredoka',sans-serif;white-space:nowrap"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-map-pin-plus"/></svg>Tambah Kenangan Pertama</a>
+</div>
+</article>
+
+<article style="position:absolute;left:504px;top:132px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">2</span>Konfirmasi hapus</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Selalu minta konfirmasi sebelum menghapus.</p>
+</header>
+<div style="position:relative;width:388px;height:244px;border-radius:20px;overflow:hidden;background:#CFE6F8">
+<img src="../assets/cac540d8a6fef10376e9ab3f177be6b1.svg" width="720" height="450" alt="" style="position:absolute;left:-150px;top:-130px;display:block">
+<div style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(61,34,48,.55)"></div>
+<div role="alertdialog" aria-labelledby="judul-hapus" aria-describedby="isi-hapus" style="position:absolute;left:34px;right:34px;top:28px;padding:42px 16px 16px;border-radius:24px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 18px 44px rgba(94,40,66,.20);text-align:center">
+<svg width="64" height="64" aria-hidden="true" style="position:absolute;left:50%;top:-26px;margin-left:-32px"><use href="#m-sad"/></svg>
+<h3 id="judul-hapus" style="margin:0;font:600 20px/26px 'Fredoka',sans-serif;color:#3D2230">Hapus kenangan ini?</h3>
+<p id="isi-hapus" style="margin:4px 0 0;font:600 13px/20px 'Nunito',sans-serif;color:#5E3B4C">Gunung Bromo dan 6 fotonya akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p>
+<div style="display:flex;gap:10px;margin-top:12px">
+<button type="button" style="flex:1;height:44px;padding:0;border-radius:999px;background:#fff;border:2px solid #B8708C;box-shadow:0 3px 0 #FFC8D8;color:#3D2230;font:600 16px/1 'Fredoka',sans-serif;cursor:pointer">Batal</button>
+<button type="button" style="flex:1;height:44px;padding:0;border-radius:999px;background:#B3213F;border:2px solid #B3213F;box-shadow:0 3px 0 #7F1630;color:#fff;font:600 16px/1 'Fredoka',sans-serif;cursor:pointer">Ya, hapus</button>
+</div>
+</div>
+</div>
+</article>
+
+<article style="position:absolute;left:960px;top:132px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">3</span>Unggah foto</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Progres tiap foto, yang gagal bisa diulang.</p>
+</header>
+<div style="width:388px;padding:14px;border-radius:20px;background:#FFF0F4;border:2px solid #FFE0E9">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:800 14px/18px 'Nunito',sans-serif;color:#5E3B4C">Foto</span><span role="status" style="font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Mengunggah 2 dari 3</span></div>
+<div style="display:flex;gap:12px;margin-top:10px">
+<div style="width:80px;flex:none">
+<div style="position:relative;width:80px;height:80px">
+<div style="width:80px;height:80px;border-radius:18px;border:3px solid #fff;overflow:hidden;box-shadow:0 2px 6px rgba(94,40,66,.10);background:#FFE0E9"><svg width="93" height="74" role="img" aria-label="Foto 1, selesai diunggah (ilustrasi)" style="display:block;margin-left:-9px"><use href="#sc-bromo1"/></svg></div>
+<span aria-hidden="true" style="position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;border-radius:50%;background:#CBF1E1;border:2px solid #fff;color:#1F6B4F;display:flex;align-items:center;justify-content:center"><svg class="ic" width="16" height="16" style="stroke-width:3"><use href="#i-check"/></svg></span>
+</div>
+<div style="margin-top:6px;text-align:center;font:700 13px/18px 'Nunito',sans-serif;color:#1F6B4F">Selesai</div>
+</div>
+<div style="width:80px;flex:none">
+<div style="position:relative;width:80px;height:80px;border-radius:18px;border:3px solid #fff;overflow:hidden;box-shadow:0 2px 6px rgba(94,40,66,.10);background:#FFE0E9"><svg width="93" height="74" role="img" aria-label="Foto 2, sedang diunggah 62 persen (ilustrasi)" style="display:block;margin-left:-9px"><use href="#sc-duo"/></svg>
+<div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(255,253,250,.68)"></div>
+<div style="position:absolute;left:0;right:0;top:20px;text-align:center;font:800 16px/20px 'Nunito',sans-serif;color:#3D2230">62%</div>
+<div role="progressbar" aria-label="Unggah foto 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" style="position:absolute;left:8px;right:8px;bottom:8px;height:8px;border-radius:4px;background:#fff"><div style="width:62%;height:8px;border-radius:4px;background:#C92A63"></div></div>
+</div>
+<div style="margin-top:6px;text-align:center;font:700 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Mengunggah</div>
+</div>
+<div style="width:80px;flex:none">
+<div style="position:relative;width:80px;height:80px;border-radius:18px;border:2px solid #B3213F;overflow:hidden;background:#FFE0E9"><svg width="93" height="74" role="img" aria-label="Foto 3, gagal diunggah (ilustrasi)" style="display:block;margin-left:-9px;margin-top:1px"><use href="#sc-bromo"/></svg>
+<div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(255,240,244,.78);display:flex;align-items:center;justify-content:center;color:#B3213F"><svg class="ic" width="30" height="30"><use href="#i-circle-alert"/></svg></div>
+</div>
+<div style="margin-top:6px;text-align:center;font:700 13px/18px 'Nunito',sans-serif;color:#B3213F">Gagal</div>
+</div>
+<div style="width:80px;flex:none">
+<button type="button" aria-label="Tambah foto lagi" style="width:80px;height:80px;border-radius:18px;border:2px dashed #B8708C;background:#FFF0F4;color:#A61E4D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;cursor:pointer;font:700 13px/1 'Nunito',sans-serif"><svg class="ic" width="26" height="26" aria-hidden="true"><use href="#i-image-plus"/></svg>Tambah</button>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:10px">
+<svg class="ic" width="20" height="20" aria-hidden="true" style="color:#B3213F"><use href="#i-triangle-alert"/></svg>
+<p style="margin:0;flex:1;min-width:0;font:600 13px/18px 'Nunito',sans-serif;color:#7F1630">Foto 3 gagal diunggah. Periksa koneksi, lalu coba lagi.</p>
+<button type="button" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid #B3213F;color:#B3213F;font:600 15px/1 'Fredoka',sans-serif;cursor:pointer;flex:none"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Coba lagi</button>
+</div>
+</div>
+</article>
+
+<article style="position:absolute;left:48px;top:502px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">4</span>Memuat detail</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Kerangka tampil selagi cerita dan foto diambil.</p>
+</header>
+<div aria-busy="true" style="width:388px;height:244px;padding:16px;border-radius:20px;background:#FFFDFA;border:2px solid #FFE0E9">
+<div style="display:flex;gap:16px;height:150px">
+<div aria-hidden="true" style="width:128px;height:150px;flex:none;padding:10px 10px 30px;border-radius:6px;background:#fff;box-shadow:0 8px 20px rgba(94,40,66,.14);transform:rotate(-2deg)"><div class="jb-sk" style="width:108px;height:106px"></div><div class="jb-sk" style="width:64px;height:10px;margin:8px auto 0"></div></div>
+<div aria-hidden="true" style="flex:1;min-width:0">
+<div style="display:flex;gap:8px"><div class="jb-sk" style="width:96px;height:28px;border-radius:14px"></div><div class="jb-sk" style="width:56px;height:28px;border-radius:14px"></div></div>
+<div class="jb-sk" style="width:170px;height:26px;margin-top:12px"></div>
+<div class="jb-sk" style="width:100%;height:12px;margin-top:16px"></div>
+<div class="jb-sk" style="width:92%;height:12px;margin-top:10px"></div>
+<div class="jb-sk" style="width:64%;height:12px;margin-top:10px"></div>
+</div>
+</div>
+<div role="status" style="display:flex;align-items:center;gap:10px;margin-top:14px;height:36px">
+<svg class="ic jb-spin" width="22" height="22" aria-hidden="true" style="color:#C92A63"><use href="#i-loader-circle"/></svg>
+<span style="font:600 16px/22px 'Fredoka',sans-serif;color:#5E3B4C">Memuat kenangan</span>
+<span style="flex:1"></span>
+<svg width="36" height="36" aria-hidden="true"><use href="#m-butter"/></svg>
+</div>
+</div>
+</article>
+
+<article style="position:absolute;left:504px;top:502px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">5</span>Galat dan berhasil</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Banner untuk masalah, toast untuk kabar baik.</p>
+</header>
+<div style="position:relative;width:388px;height:244px;border-radius:20px;overflow:hidden;background:#CFE6F8">
+<img src="../assets/cac540d8a6fef10376e9ab3f177be6b1.svg" width="720" height="450" alt="" style="position:absolute;left:-150px;top:-130px;display:block">
+<div role="alert" style="position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:18px;background:#FFF0F4;border:2px solid #B3213F;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<svg class="ic" width="22" height="22" aria-hidden="true" style="color:#B3213F"><use href="#i-wifi-off"/></svg>
+<div style="flex:1;min-width:0"><div style="font:800 14px/18px 'Nunito',sans-serif;color:#7F1630">Tidak ada koneksi</div><div style="font:600 13px/18px 'Nunito',sans-serif;color:#7F1630">Perubahan belum tersimpan.</div></div>
+<button type="button" style="height:44px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid #B3213F;color:#B3213F;font:600 15px/1 'Fredoka',sans-serif;cursor:pointer;flex:none">Coba lagi</button>
+</div>
+<div role="status" style="position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;height:52px;padding:0 8px 0 14px;border-radius:18px;background:#CBF1E1;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14);color:#1F6B4F">
+<svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-circle-check"/></svg>
+<span style="font:800 14px/18px 'Nunito',sans-serif">Kenangan tersimpan</span>
+<a href="../detail.html#desktop" target="_top" style="display:inline-flex;align-items:center;height:44px;padding:0 10px;font:600 15px/1 'Fredoka',sans-serif;color:#1F6B4F;text-decoration:underline">Lihat</a>
+</div>
+</div>
+</article>
+
+<article style="position:absolute;left:960px;top:502px;width:432px;height:346px;padding:20px;border-radius:28px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<header style="height:46px;margin-bottom:12px">
+<h2 style="margin:0;display:flex;align-items:center;gap:8px;font:600 19px/24px 'Fredoka',sans-serif;color:#3D2230"><span aria-hidden="true" style="width:24px;height:24px;border-radius:50%;background:#FFE08A;font:800 13px/24px 'Nunito',sans-serif;text-align:center">6</span>Pencarian tidak ketemu</h2>
+<p style="margin:4px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Hasil kosong tetap ada jalan keluar.</p>
+</header>
+<div style="position:relative;width:388px;height:244px;border-radius:20px;overflow:hidden;background:#CFE6F8">
+<img src="../assets/cac540d8a6fef10376e9ab3f177be6b1.svg" width="720" height="450" alt="" style="position:absolute;left:-150px;top:-130px;display:block">
+<div role="search" style="position:absolute;left:12px;right:12px;top:12px;height:52px">
+<label for="cari-kosong" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Cari tempat</label>
+<svg class="ic" width="22" height="22" aria-hidden="true" style="position:absolute;left:16px;top:15px;color:#7D5A6B"><use href="#i-search"/></svg>
+<input id="cari-kosong" type="search" value="warung nasi xyz" style="width:100%;height:52px;border-radius:999px;border:2px solid #fff;background:#FFFDFA;box-shadow:0 8px 20px rgba(94,40,66,.14);padding:0 96px 0 48px;font:600 16px/24px 'Nunito',sans-serif;color:#3D2230">
+<button type="button" style="position:absolute;right:4px;top:4px;height:44px;padding:0 18px;border-radius:999px;border:0;background:#C92A63;color:#fff;font:600 16px/1 'Fredoka',sans-serif;cursor:pointer">Cari</button>
+</div>
+<div role="status" style="position:absolute;left:12px;right:12px;top:74px;padding:14px;border-radius:20px;background:#FFFDFA;border:2px solid #fff;box-shadow:0 8px 20px rgba(94,40,66,.14)">
+<div style="display:flex;gap:10px;align-items:flex-start">
+<svg width="44" height="44" aria-hidden="true" style="flex:none"><use href="#m-sad"/></svg>
+<div style="min-width:0"><div style="font:600 17px/22px 'Fredoka',sans-serif;color:#3D2230">Tempat tidak ditemukan</div><p style="margin:2px 0 0;font:600 13px/18px 'Nunito',sans-serif;color:#5E3B4C">Coba nama yang lebih umum, atau ketuk peta untuk menaruh pin sendiri.</p></div>
+</div>
+<button type="button" style="margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;padding:0;border-radius:999px;background:#fff;border:2px solid #B8708C;box-shadow:0 3px 0 #FFC8D8;color:#3D2230;font:600 15px/1 'Fredoka',sans-serif;cursor:pointer"><svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-map-pin-plus"/></svg>Taruh pin di peta</button>
+</div>
+</div>
+</article>
+
+</div>
+</body></html>
