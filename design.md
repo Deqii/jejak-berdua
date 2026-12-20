@@ -5,12 +5,12 @@
 | Version | 1.0 (draft for review) |
 | Date | 17 December 2026 |
 | Owner | Niher (Tio Prayudha) |
-| Related documents | `prd.en.md`, HTML mockup `jejak-berdua-mockup`, animation kit (Next.js code) |
+| Related documents | `prd.md`, HTML mockup `jejak-berdua-mockup`, animation kit (Next.js code) |
 | Source of values | The "Sistem desain v1" (Design system v1) board in the mockup, plus re-measurements (contrast, radius) and parameters from the animation kit tested in Chromium |
 
 English version of the Indonesian `design.md`. Interface text is quoted in Indonesian exactly as it appears in the mockup, with an English gloss in parentheses where it helps.
 
-This document records the design decisions already present in the mockup, then provides ready-to-use tokens. Anything the mockup has not decided is listed in section 12 and marked **proposal**.
+This document records the design decisions already present in the mockup, then provides ready-to-use tokens. Anything the mockup has not decided is listed in section 12, with all v1 decisions locked in JB-002.
 
 ## 1. Design direction
 
@@ -110,12 +110,14 @@ The design system board lists five values: 6, 12, 16, 28, and 999 px (pill). The
 | Token | Value | Usage |
 |---|---|---|
 | `rounded-jb-sm` | 6 px | Polaroid (board) |
-| `rounded-jb-md` | 12 px | Proposal: small elements |
-| `rounded-jb-lg` | 16 px | Input field (board) |
-| `rounded-jb-xl` | 28 px | Proposal: cards and panels |
-| `rounded-full` | 999 px | Pill. The board describes buttons as "bulat dan agak gemuk" (round and a little plump), so buttons and chips are proposed to use this |
+| `rounded-jb-md` | 12 px | Small elements (proposal); 14 px values fold into this (JB-002) |
+| `rounded-jb-lg` | 16 px | Input field (board); 18 px values fold into this (JB-002) |
+| `rounded-jb-20` | 20 px | Added to the scale (JB-002) |
+| `rounded-jb-24` | 24 px | Added to the scale (JB-002) |
+| `rounded-jb-xl` | 28 px | Cards and panels (proposal) |
+| `rounded-full` | 999 px | Pill. The board describes buttons as "bulat dan agak gemuk" (round and a little plump), so buttons and chips use this |
 
-See section 12 for the finding that the mockup uses values outside this list.
+Section 12 records the locked radius decision (JB-002): 20 and 24 are added to the scale, and 14 and 18 fold into 12 and 16 during implementation.
 
 ### Shadow
 
@@ -130,7 +132,7 @@ The shadow base color is `rgba(94,40,66)`, a dark pinkish brown that feels warme
 
 ### Spacing
 
-The board does not define a spacing scale yet. See section 12.
+The board does not define a spacing scale yet. Locked in JB-002: use Tailwind's default 4 px scale and record the frequently used steps 8, 12, 16, 24, and 32 (see section 12).
 
 ## 5. Icons
 
@@ -201,7 +203,7 @@ Three variants (pink, yellow, sad). Round body, 3 px `jb-cocoa-900` outline, pin
 
 ### Detail panel
 
-Desktop: a panel on the right. Phone: a bottom sheet. Contents: date chip and photo count chip, place name, polaroids and thumbnails, "Cerita kita" (Our story), the line "Ditambahkan oleh ..." (Added by ...), and the Edit and Delete buttons.
+Desktop: a panel on the right. Phone: a bottom sheet. Contents: date chip and photo count chip, place name, polaroids and thumbnails, "Cerita kita" (Our story), the line "Ditambahkan oleh ..." (Added by ...), and the Edit and Delete buttons. Photo navigation (locked in JB-002): the thumbnail row plus previous and next arrow buttons (44 x 44 px, labeled "Foto sebelumnya" / "Foto berikutnya"), with swipe support on phones.
 
 ### Delete confirmation dialog
 
@@ -228,12 +230,12 @@ Responsive rules from the implementation notes:
 - The right panel becomes a bottom sheet on phones.
 - The add form is split in two steps: "Pilih lokasi" (Choose location, Langkah 1/2) and "Isi cerita" (Write the story, Langkah 2/2).
 - Touch targets are at least 44 px.
-- The desktop to phone breakpoint has not been set (section 12).
+- Desktop-to-mobile breakpoint: 768 px (Tailwind `md`), locked in JB-002. At 768 px and above use the desktop layout; below 768 px use the phone layout.
 
 ## 8. Map
 
 - The mockup uses an illustrated map of Indonesia (Pulau Jawa, Bali, Lombok, Sumbawa, Flores) with `jb-sea` and `jb-land`. This is an illustration for the mockup. Production uses Leaflet with real tiles.
-- The attribution in the mockup reads "© OpenStreetMap contributors © penyedia tile" (© tile provider). The OpenStreetMap tile policy asks for attribution that is clearly visible on the map, typically at the bottom right. In the phone mockup the attribution sits at the top left under the search field, so during implementation make sure no other element covers it. Rule details are in `prd.en.md` section 11.
+- The attribution in the mockup reads "© OpenStreetMap contributors © penyedia tile" (© tile provider). The OpenStreetMap tile policy asks for attribution that is clearly visible on the map, typically at the bottom right. Placement locked in JB-002: bottom right on desktop and on phones (above the bottom navigation), never covered by another element. Rule details are in `prd.md` section 11.
 - Pins use `L.divIcon`, and the trail line uses `L.polyline` with `dashArray` and round caps, in date order.
 
 ## 9. Motion
@@ -316,6 +318,8 @@ Paste into `globals.css` after `@import "tailwindcss";`:
   --radius-jb-sm: 6px;
   --radius-jb-md: 12px;
   --radius-jb-lg: 16px;
+  --radius-jb-20: 20px;
+  --radius-jb-24: 24px;
   --radius-jb-xl: 28px;
 
   /* Shadows (base color rgb 94 40 66) */
@@ -363,23 +367,27 @@ Example primary button:
 
 This example was not run in a browser. The Tailwind compile test above confirms the classes exist, but the final look needs to be checked directly.
 
-## 12. Findings and open decisions
+## 12. Findings and locked decisions (v1)
 
-Results of re-checking the mockup and the kit. None of these was changed silently, and the decisions are the owner's.
+Results of re-checking the mockup and the kit. Everything below was decided by the owner in JB-002; nothing was changed silently.
 
-1. **White on `jb-rose-500` is only 3.96:1** and fails for normal text. This is safe as long as buttons use `jb-rose-600`.
-2. **The mockup uses more radius values than the board.** The board lists 6, 12, 16, 28, 999. Usage counts in the mockup source: 999 (123 times), 3 (30), 28 (29), 20 (18), 6 (16), 16 (15), 12 (14), 24 (7), 18 (6), 14 (4), 8 (2), 4 (2), 32 (2), 36 (1). Proposal: add 20 and 24 to the board, and fold 14 into 12 and 18 into 16 during implementation. The decision is yours.
-3. **There is no spacing scale yet.** Proposal: use Tailwind's default 4 px scale and record the frequently used steps (8, 12, 16, 24, 32).
-4. **The desktop to phone breakpoint has not been set.** Proposal: 768 px (`md` in Tailwind).
-5. **Dark mode has not been designed.** This document covers light mode only.
-6. **The animation kit still uses hard-coded hex values** and the template's default tokens in `globals.css`. Proposal: move them to the `jb-` tokens in section 11 during step 5.
-7. **The map attribution placement in the phone mockup** (top left) conflicts with the OSM tile policy recommendation (clearly visible, typically bottom right). Decide the final placement during map implementation.
-8. **How to move between photos in the detail panel** (arrows or swipe) is not drawn in the mockup.
-9. **The limits of alternative tile providers** (Stadia, CARTO, MapTiler) listed in the mockup notes have not been rechecked against their official pages.
+Locked decisions (JB-002):
+
+1. **White on `jb-rose-500` is only 3.96:1** and fails for normal text. Buttons use `jb-rose-600` for their background and normal text is never placed on `jb-rose-500`.
+2. **Radius scale:** the mockup uses more radius values than the board. The scale is extended to 6, 12, 16, 20, 24, 28, and 999 px. Values 14 fold into 12 and 18 into 16 during implementation.
+3. **Spacing scale:** use Tailwind's default 4 px scale and record the frequently used steps 8, 12, 16, 24, and 32.
+4. **Breakpoint:** the desktop-to-phone breakpoint is 768 px (`md` in Tailwind). Below 768 px uses the phone layout.
+5. **Dark mode:** not in v1. The design covers light mode only.
+6. **Animation kit tokens:** the hard-coded hex values and the template's default tokens in `globals.css` are moved to the `jb-*` tokens in section 11 during step 5.
+7. **Map attribution placement:** always visible at the bottom right on desktop and on phones (above the bottom navigation), never hidden behind controls. This replaces the phone mockup's top-left placement in production.
+8. **Photo navigation in the detail panel:** thumbnail row plus previous and next arrow buttons (44 x 44 px, labeled "Foto sebelumnya" / "Foto berikutnya"), with swipe support on phones.
+9. **Alternative tile providers:** Stadia, CARTO, and MapTiler are not part of v1. Standard OSM tiles are used (see `prd.md` section 11). Their limits must be rechecked before choosing them later.
+10. **Maximum photos per memory:** 20 (see `prd.md` section 16).
+11. **Repeat visits:** two separate Marks, one per visit with its own date (see `prd.md` section 9 and 16).
 
 ## Sources
 
-- [Supabase Pricing](https://supabase.com/pricing) (used for the plan limits in `prd.en.md`)
+- [Supabase Pricing](https://supabase.com/pricing) (used for the plan limits in `prd.md`)
 - [OpenStreetMap Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)
 - [GSAP Standard License](https://gsap.com/community/standard-license/) (free including commercial use with restrictions, read the terms before release)
 - [W3C CSS View Transitions Module Level 1](https://www.w3.org/TR/css-view-transitions-1/)
