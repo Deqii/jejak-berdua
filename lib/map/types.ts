@@ -11,4 +11,10 @@ export interface DraftPin {
   lng: number;
 }
 
+export interface MapFocus {
+  lat: number;
+  lng: number;
+  key: number;
+}
+
 export type PinVariant = "normal" | "selected" | "draft";

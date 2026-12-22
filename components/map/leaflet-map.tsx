@@ -2,17 +2,18 @@
 
 import "leaflet/dist/leaflet.css";
 import type { LeafletEvent } from "leaflet";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import {
   MapContainer,
   Marker,
   Polyline,
   TileLayer,
+  useMap,
   useMapEvents,
 } from "react-leaflet";
 import { createHeartIcon, createPinIcon } from "./pin-icons";
 import { sortByVisitDate } from "@/lib/map/trail";
-import type { DraftPin, MapMark } from "@/lib/map/types";
+import type { DraftPin, MapFocus, MapMark } from "@/lib/map/types";
 
 const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors';
@@ -30,6 +31,7 @@ interface LeafletMapProps {
   marks: readonly MapMark[];
   selectedId?: string | null;
   draft?: DraftPin | null;
+  focus?: MapFocus | null;
   center?: [number, number];
   zoom?: number;
   onSelect?: (id: string) => void;
@@ -50,10 +52,23 @@ function MapClickHandler({
   return null;
 }
 
+function MapFocusHandler({ focus }: { focus?: MapFocus | null }) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!focus) return;
+    const target: [number, number] = [focus.lat, focus.lng];
+    map.flyTo(target, Math.max(map.getZoom(), 12), { duration: 1.6 });
+  }, [focus, map]);
+
+  return null;
+}
+
 export default function LeafletMap({
   marks,
   selectedId = null,
   draft = null,
+  focus = null,
   center = [-2.2, 118],
   zoom = 5,
   onSelect,
@@ -85,6 +100,7 @@ export default function LeafletMap({
         maxZoom={19}
       />
       <MapClickHandler onMapClick={onMapClick} />
+      <MapFocusHandler focus={focus} />
 
       {trailPositions.length > 1 ? (
         <>
