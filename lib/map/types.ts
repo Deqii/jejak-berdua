@@ -8,6 +8,10 @@ export interface MapMark {
 
 export interface JourneyMark extends MapMark {
   photo_count: number;
+  cerita: string;
+  created_at: string;
+  created_by: string | null;
+  creator_name: string | null;
 }
 
 export interface JourneySummary {

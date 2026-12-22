@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import type {
@@ -12,18 +12,43 @@ import { summarizeJourney } from "@/lib/map/summary";
 import type { PlaceSearchResult } from "@/lib/search/types";
 import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
+import { MemoryDetail } from "./memory-detail";
 import { PlaceSearch } from "./place-search";
 
 interface HomeMapProps {
   marks: JourneyMark[];
+  currentUserId: string | null;
 }
 
-export function HomeMap({ marks }: HomeMapProps) {
+export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftPin | null>(null);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [manualHint, setManualHint] = useState(false);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const pendingFocusRef = useRef<string | null>(null);
   const summary = useMemo(() => summarizeJourney(marks), [marks]);
+  const selectedMark =
+    marks.find((mark) => mark.id === selectedId) ?? null;
+
+  useEffect(() => {
+    if (selectedId !== null) return;
+    const markId = pendingFocusRef.current;
+    if (!markId) return;
+    pendingFocusRef.current = null;
+
+    const opener = openerRef.current;
+    openerRef.current = null;
+    if (opener?.isConnected) {
+      opener.focus();
+      return;
+    }
+
+    const pin = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-mark-id]"),
+    ).find((element) => element.dataset.markId === markId);
+    pin?.closest<HTMLElement>(".leaflet-marker-icon")?.focus();
+  }, [selectedId]);
 
   function handleSelectPlace(place: PlaceSearchResult) {
     setSelectedId(null);
@@ -44,9 +69,16 @@ export function HomeMap({ marks }: HomeMapProps) {
     setManualHint(false);
   }
 
-  function handleSelectMark(id: string) {
+  function handleSelectMark(id: string, element: HTMLElement | null) {
+    openerRef.current =
+      element ?? (document.activeElement as HTMLElement | null);
     setSelectedId(id);
     setFocus(null);
+  }
+
+  function handleCloseDetail() {
+    pendingFocusRef.current = selectedId;
+    setSelectedId(null);
   }
 
   return (
@@ -96,6 +128,14 @@ export function HomeMap({ marks }: HomeMapProps) {
             Ketuk peta untuk menaruh pin.
           </p>
         </div>
+      ) : null}
+      {selectedMark ? (
+        <MemoryDetail
+          key={selectedMark.id}
+          mark={selectedMark}
+          currentUserId={currentUserId}
+          onClose={handleCloseDetail}
+        />
       ) : null}
     </>
   );
