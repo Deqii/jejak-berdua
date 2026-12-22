@@ -36,9 +36,13 @@ function pinSvg(variant: PinVariant): string {
 export function createPinIcon(
   label: string,
   variant: PinVariant = "normal",
+  markId?: string,
 ): L.DivIcon {
   const isLarge = variant !== "normal";
   const safeLabel = escapeHtml(label);
+  const markAttribute = markId
+    ? ` data-mark-id="${escapeHtml(markId)}"`
+    : "";
   const labelHtml =
     variant === "draft"
       ? '<span class="jb-map-pin__label jb-map-pin__label--draft">seret aku ya</span>'
@@ -54,7 +58,7 @@ export function createPinIcon(
       ? `<svg class="jb-map-pin__sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="${SPARKLE_PATH}" fill="#FFE08A" stroke="#3D2230" stroke-width="1.6" /></svg>`
       : "";
 
-  const html = `<div class="jb-map-pin jb-map-pin--${variant}">${labelHtml}${ringHtml}${sparkleHtml}<span class="jb-map-pin__ground" aria-hidden="true"></span>${pinSvg(variant)}</div>`;
+  const html = `<div class="jb-map-pin jb-map-pin--${variant}"${markAttribute}>${labelHtml}${ringHtml}${sparkleHtml}<span class="jb-map-pin__ground" aria-hidden="true"></span>${pinSvg(variant)}</div>`;
 
   return L.divIcon({
     html,

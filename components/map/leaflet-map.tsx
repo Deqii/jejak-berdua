@@ -35,7 +35,7 @@ interface LeafletMapProps {
   focus?: MapFocus | null;
   center?: [number, number];
   zoom?: number;
-  onSelect?: (id: string) => void;
+  onSelect?: (id: string, element: HTMLElement | null) => void;
   onMapClick?: (lat: number, lng: number) => void;
   onDraftMove?: (lat: number, lng: number) => void;
 }
@@ -179,13 +179,17 @@ export default function LeafletMap({
             icon={createPinIcon(
               mark.nama_lokasi,
               isSelected ? "selected" : "normal",
+              mark.id,
             )}
             title={`${mark.nama_lokasi}, ${mark.tanggal_kunjungan}`}
             alt={`${mark.nama_lokasi}, ${mark.tanggal_kunjungan}`}
             zIndexOffset={isSelected ? 1000 : 0}
             eventHandlers={{
-              click() {
-                onSelect?.(mark.id);
+              click(event) {
+                const target = event.target as {
+                  getElement?: () => HTMLElement | null;
+                };
+                onSelect?.(mark.id, target.getElement?.() ?? null);
               },
             }}
           />
