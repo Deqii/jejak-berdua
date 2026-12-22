@@ -1,8 +1,9 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import type { LeafletEvent } from "leaflet";
-import { useEffect, useMemo } from "react";
+import { DomEvent, latLngBounds, type LeafletEvent } from "leaflet";
+import { LocateFixed } from "lucide-react";
+import { useEffect, useMemo, useRef } from "react";
 import {
   MapContainer,
   Marker,
@@ -64,6 +65,51 @@ function MapFocusHandler({ focus }: { focus?: MapFocus | null }) {
   return null;
 }
 
+function FitBoundsControl({ marks }: { marks: readonly MapMark[] }) {
+  const map = useMap();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = containerRef.current;
+    if (!element) return;
+    DomEvent.disableClickPropagation(element);
+    DomEvent.disableScrollPropagation(element);
+  }, []);
+
+  function handleClick() {
+    if (marks.length === 0) return;
+
+    if (marks.length === 1) {
+      const only = marks[0];
+      map.flyTo([only.lat, only.lng], Math.max(map.getZoom(), 12), {
+        duration: 1.2,
+      });
+      return;
+    }
+
+    map.flyToBounds(
+      latLngBounds(
+        marks.map((mark) => [mark.lat, mark.lng] as [number, number]),
+      ),
+      { padding: [64, 64], maxZoom: 13, duration: 1.2 },
+    );
+  }
+
+  return (
+    <div ref={containerRef} className="absolute right-4 bottom-32 z-[1000] md:bottom-6">
+      <button
+        type="button"
+        onClick={handleClick}
+        disabled={marks.length === 0}
+        aria-label="Lihat semua kenangan"
+        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-jb-paper text-jb-rose-700 shadow-jb-md hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:opacity-50"
+      >
+        <LocateFixed aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
+      </button>
+    </div>
+  );
+}
+
 export default function LeafletMap({
   marks,
   selectedId = null,
@@ -101,6 +147,7 @@ export default function LeafletMap({
       />
       <MapClickHandler onMapClick={onMapClick} />
       <MapFocusHandler focus={focus} />
+      <FitBoundsControl marks={marks} />
 
       {trailPositions.length > 1 ? (
         <>

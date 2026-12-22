@@ -6,6 +6,18 @@ export interface MapMark {
   tanggal_kunjungan: string;
 }
 
+export interface JourneyMark extends MapMark {
+  photo_count: number;
+}
+
+export interface JourneySummary {
+  placeCount: number;
+  photoCount: number;
+  firstMonthLabel: string | null;
+  latestPlace: string | null;
+  latestMonthLabel: string | null;
+}
+
 export interface DraftPin {
   lat: number;
   lng: number;
