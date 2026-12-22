@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { deleteMemory } from "@/app/actions/memories";
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import type {
@@ -13,6 +14,7 @@ import type {
 } from "@/lib/map/types";
 import { summarizeJourney } from "@/lib/map/summary";
 import type { PlaceSearchResult } from "@/lib/search/types";
+import { DeleteConfirmation } from "./delete-confirmation";
 import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
 import { MemoryDetail } from "./memory-detail";
@@ -38,6 +40,7 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [manualHint, setManualHint] = useState(false);
   const [formMode, setFormMode] = useState<FormMode | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<JourneyMark | null>(null);
   const [formValues, setFormValues] =
     useState<MemoryFormValues>(EMPTY_FORM_VALUES);
   const [locationSource, setLocationSource] = useState<LocationSource | null>(
@@ -148,6 +151,29 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     handleCloseForm();
   }
 
+  function handleRequestDelete(mark: JourneyMark) {
+    setDeleteTarget(mark);
+  }
+
+  function handleCancelDelete() {
+    setDeleteTarget(null);
+  }
+
+  async function handleConfirmDelete() {
+    if (!deleteTarget) {
+      return { ok: false, error: "Kenangan tidak ditemukan." };
+    }
+
+    const result = await deleteMemory(deleteTarget.id);
+    if (result.ok) {
+      pendingFocusRef.current = null;
+      setDeleteTarget(null);
+      setSelectedId(null);
+    }
+
+    return result;
+  }
+
   return (
     <>
       <div className="absolute inset-0">
@@ -217,6 +243,16 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           currentUserId={currentUserId}
           onClose={handleCloseDetail}
           onEdit={() => handleOpenEdit(selectedMark)}
+          onDelete={() => handleRequestDelete(selectedMark)}
+        />
+      ) : null}
+
+      {deleteTarget ? (
+        <DeleteConfirmation
+          placeName={deleteTarget.nama_lokasi}
+          photoCount={deleteTarget.photo_count}
+          onCancel={handleCancelDelete}
+          onConfirm={handleConfirmDelete}
         />
       ) : null}
 

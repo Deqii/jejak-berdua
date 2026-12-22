@@ -128,3 +128,35 @@ export async function updateMemory(
   revalidatePath("/");
   return { ok: true, id: data.id };
 }
+
+export async function deleteMemory(id: string): Promise<MemoryActionResult> {
+  if (typeof id !== "string" || !id) {
+    return { ok: false, error: "Kenangan tidak ditemukan." };
+  }
+
+  const supabase = await getAuthenticatedClient();
+  if (!supabase) {
+    return { ok: false, error: "Sesi sudah berakhir. Silakan masuk lagi." };
+  }
+
+  const { data, error } = await supabase
+    .from("marks")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal menghapus kenangan:", error.message);
+    return { ok: false, error: "Kenangan belum terhapus. Coba lagi." };
+  }
+  if (!data) {
+    return {
+      ok: false,
+      error: "Kenangan tidak ditemukan atau tidak bisa dihapus.",
+    };
+  }
+
+  revalidatePath("/");
+  return { ok: true, id: data.id };
+}
