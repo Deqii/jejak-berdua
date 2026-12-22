@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { HomeMap } from "@/components/map/home-map";
 import { createClient } from "@/lib/supabase/server";
@@ -87,6 +88,7 @@ async function getJourneyMarks(
 }
 
 async function MapSection() {
+  await io();
   const supabase = await createClient();
   const {
     data: { user },

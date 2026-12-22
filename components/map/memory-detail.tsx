@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarHeart, Images, Pencil, X } from "lucide-react";
+import { CalendarHeart, Images, Pencil, Trash2, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { HeartDoodle } from "@/components/auth/artwork";
 import { formatTanggal } from "@/lib/map/date";
@@ -11,6 +11,7 @@ interface MemoryDetailProps {
   currentUserId: string | null;
   onClose: () => void;
   onEdit: () => void;
+  onDelete: () => void;
 }
 
 export function MemoryDetail({
@@ -18,6 +19,7 @@ export function MemoryDetail({
   currentUserId,
   onClose,
   onEdit,
+  onDelete,
 }: MemoryDetailProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -108,6 +110,15 @@ export function MemoryDetail({
         >
           <Pencil aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
           Edit
+        </button>
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label="Hapus kenangan"
+          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-danger px-4 font-display text-[15px] leading-none font-semibold text-white shadow-[0_3px_0_#7F1630] transition-colors hover:border-jb-danger-dark hover:bg-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
+        >
+          <Trash2 aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+          Hapus
         </button>
       </div>
     </aside>
