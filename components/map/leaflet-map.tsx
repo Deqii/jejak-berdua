@@ -123,6 +123,7 @@ export default function LeafletMap({
 }: LeafletMapProps) {
   const orderedMarks = useMemo(() => sortByVisitDate(marks), [marks]);
   const heartIcon = useMemo(() => createHeartIcon(), []);
+  const draftIcon = useMemo(() => createPinIcon("", "draft"), []);
   const trailPositions = useMemo(
     () =>
       orderedMarks.map(
@@ -199,13 +200,22 @@ export default function LeafletMap({
       {draft ? (
         <Marker
           position={[draft.lat, draft.lng]}
-          icon={createPinIcon("", "draft")}
+          icon={draftIcon}
           draggable={Boolean(onDraftMove)}
           zIndexOffset={1500}
-          alt="Pin draf"
+          alt="Pin draf, seret untuk memindahkan"
           eventHandlers={{
+            drag(event: LeafletEvent) {
+              const target = event.target as {
+                getLatLng?: () => { lat: number; lng: number };
+              };
+              const latlng = target.getLatLng?.();
+              if (latlng) onDraftMove?.(latlng.lat, latlng.lng);
+            },
             dragend(event: LeafletEvent) {
-              const target = event.target as { getLatLng?: () => { lat: number; lng: number } };
+              const target = event.target as {
+                getLatLng?: () => { lat: number; lng: number };
+              };
               const latlng = target.getLatLng?.();
               if (latlng) onDraftMove?.(latlng.lat, latlng.lng);
             },

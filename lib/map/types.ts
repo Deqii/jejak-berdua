@@ -27,6 +27,25 @@ export interface DraftPin {
   lng: number;
 }
 
+export type LocationSource = "search" | "map";
+
+export interface MemoryFormValues {
+  nama_lokasi: string;
+  tanggal_kunjungan: string;
+  cerita: string;
+}
+
+export interface MemoryInput extends MemoryFormValues {
+  lat: number;
+  lng: number;
+}
+
+export interface MemoryActionResult {
+  ok: boolean;
+  id?: string;
+  error?: string;
+}
+
 export interface MapFocus {
   lat: number;
   lng: number;

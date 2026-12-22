@@ -1,0 +1,646 @@
+"use client";
+
+import {
+  ArrowRight,
+  CalendarHeart,
+  ChevronLeft,
+  Heart,
+  Info,
+  MapPin,
+  X,
+} from "lucide-react";
+import {
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
+import { createMemory, updateMemory } from "@/app/actions/memories";
+import { HeartDoodle } from "@/components/auth/artwork";
+import type {
+  DraftPin,
+  LocationSource,
+  MemoryFormValues,
+} from "@/lib/map/types";
+
+interface MemoryFormProps {
+  mode: "create" | "edit";
+  memoryId?: string;
+  values: MemoryFormValues;
+  onChange: (patch: Partial<MemoryFormValues>) => void;
+  draft: DraftPin | null;
+  locationSource: LocationSource | null;
+  onClose: () => void;
+  onSaved: () => void;
+}
+
+type FieldErrors = {
+  location?: string;
+  nama_lokasi?: string;
+  tanggal_kunjungan?: string;
+  form?: string;
+};
+
+const INPUT_BASE =
+  "h-[52px] w-full rounded-jb-lg border-2 bg-white px-4 font-body text-base leading-6 font-semibold text-jb-cocoa-900 placeholder:text-jb-cocoa-500 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none";
+
+function subscribeToMobile(callback: () => void) {
+  const query = window.matchMedia("(max-width: 767px)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
+function getServerMobileSnapshot() {
+  return false;
+}
+
+function useIsMobile() {
+  return useSyncExternalStore(
+    subscribeToMobile,
+    getMobileSnapshot,
+    getServerMobileSnapshot,
+  );
+}
+
+function formatCoords(draft: DraftPin): string {
+  return `${draft.lat.toFixed(4)}, ${draft.lng.toFixed(4)}`;
+}
+
+function sourceLabel(source: LocationSource | null): string | null {
+  if (source === "search") return "dari pencarian";
+  if (source === "map") return "dari peta";
+  return null;
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="font-body text-sm font-bold text-jb-danger">
+      {message}
+    </p>
+  );
+}
+
+export function MemoryForm({
+  mode,
+  memoryId,
+  values,
+  onChange,
+  draft,
+  locationSource,
+  onClose,
+  onSaved,
+}: MemoryFormProps) {
+  const isMobile = useIsMobile();
+  const [mobileStep, setMobileStep] = useState<1 | 2>(1);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [saving, setSaving] = useState(false);
+
+  const isEdit = mode === "edit";
+  const source = sourceLabel(locationSource);
+  const coords = draft ? formatCoords(draft) : null;
+  const placeHeading = values.nama_lokasi.trim() || "Lokasi di peta";
+
+  function updateField(field: keyof MemoryFormValues, value: string) {
+    onChange({ [field]: value });
+    if (field === "cerita") {
+      if (errors.form) setErrors((prev) => ({ ...prev, form: undefined }));
+      return;
+    }
+    if (errors[field] || errors.form) {
+      setErrors((prev) => ({
+        ...prev,
+        [field]: undefined,
+        form: undefined,
+      }));
+    }
+  }
+
+  function handleNextStep() {
+    if (!draft) {
+      setErrors({ location: "Pilih lokasi di peta dulu, ya." });
+      return;
+    }
+    setErrors({});
+    setMobileStep(2);
+  }
+
+  async function handleSave(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+
+    const nextErrors: FieldErrors = {};
+    if (!draft) {
+      nextErrors.location = "Pilih lokasi di peta dulu, ya.";
+    }
+    if (!values.nama_lokasi.trim()) {
+      nextErrors.nama_lokasi = "Nama lokasi wajib diisi.";
+    }
+    if (!values.tanggal_kunjungan) {
+      nextErrors.tanggal_kunjungan = "Tanggal kunjungan wajib diisi.";
+    }
+
+    if (
+      nextErrors.location ||
+      nextErrors.nama_lokasi ||
+      nextErrors.tanggal_kunjungan
+    ) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    if (!draft) return;
+
+    setErrors({});
+    setSaving(true);
+
+    const input = {
+      lat: draft.lat,
+      lng: draft.lng,
+      nama_lokasi: values.nama_lokasi,
+      tanggal_kunjungan: values.tanggal_kunjungan,
+      cerita: values.cerita,
+    };
+
+    try {
+      const result =
+        isEdit && memoryId
+          ? await updateMemory(memoryId, input)
+          : await createMemory(input);
+
+      if (!result.ok) {
+        setErrors({
+          form: result.error ?? "Kenangan belum tersimpan. Coba lagi.",
+        });
+        setSaving(false);
+        return;
+      }
+
+      setSaving(false);
+      onSaved();
+    } catch {
+      setErrors({
+        form: "Tidak ada koneksi. Perubahan belum tersimpan.",
+      });
+      setSaving(false);
+    }
+  }
+
+  function renderFields(prefix: string, compactStory = false) {
+    return (
+      <>
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor={`${prefix}-nama`}
+            className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+          >
+            Nama lokasi
+          </label>
+          <input
+            id={`${prefix}-nama`}
+            name="nama_lokasi"
+            type="text"
+            value={values.nama_lokasi}
+            onChange={(event) => updateField("nama_lokasi", event.target.value)}
+            aria-invalid={errors.nama_lokasi ? true : undefined}
+            aria-describedby={
+              errors.nama_lokasi ? `${prefix}-nama-error` : undefined
+            }
+            placeholder="Contoh: Gunung Rinjani"
+            className={`${INPUT_BASE} ${
+              errors.nama_lokasi ? "border-jb-danger" : "border-jb-line"
+            }`}
+          />
+          <FieldError
+            id={`${prefix}-nama-error`}
+            message={errors.nama_lokasi}
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor={`${prefix}-tanggal`}
+            className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+          >
+            Tanggal
+          </label>
+          <div className="relative">
+            <CalendarHeart
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[15px] left-3.5 h-[22px] w-[22px] text-jb-cocoa-500"
+              strokeWidth={2}
+            />
+            <input
+              id={`${prefix}-tanggal`}
+              name="tanggal_kunjungan"
+              type="date"
+              value={values.tanggal_kunjungan}
+              onChange={(event) =>
+                updateField("tanggal_kunjungan", event.target.value)
+              }
+              aria-invalid={errors.tanggal_kunjungan ? true : undefined}
+              aria-describedby={
+                errors.tanggal_kunjungan
+                  ? `${prefix}-tanggal-error`
+                  : undefined
+              }
+              className={`${INPUT_BASE} pr-3 pl-11 ${
+                errors.tanggal_kunjungan
+                  ? "border-jb-danger"
+                  : "border-jb-line"
+              }`}
+            />
+          </div>
+          <FieldError
+            id={`${prefix}-tanggal-error`}
+            message={errors.tanggal_kunjungan}
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label
+            htmlFor={`${prefix}-cerita`}
+            className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+          >
+            Cerita
+          </label>
+          <textarea
+            id={`${prefix}-cerita`}
+            name="cerita"
+            rows={compactStory ? 5 : 4}
+            value={values.cerita}
+            onChange={(event) => updateField("cerita", event.target.value)}
+            placeholder="Ceritakan momen kalian di sini..."
+            className={`w-full resize-none rounded-jb-lg border-2 bg-white px-4 py-1.5 font-hand text-2xl leading-8 text-jb-cocoa-900 placeholder:text-jb-cocoa-500 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none ${
+              compactStory ? "h-[190px]" : "h-[148px]"
+            } border-jb-line`}
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(transparent 0 30px, #FFE0E9 30px 32px)",
+              backgroundOrigin: "content-box",
+              backgroundClip: "content-box",
+              backgroundAttachment: "local",
+            }}
+          />
+        </div>
+      </>
+    );
+  }
+
+  function renderFormError() {
+    if (!errors.form) return null;
+    return (
+      <p
+        role="alert"
+        className="rounded-jb-md border-2 border-jb-danger bg-jb-blush-50 px-3 py-2 font-body text-sm font-bold text-jb-danger"
+      >
+        {errors.form}
+      </p>
+    );
+  }
+
+  function renderLocationError() {
+    return (
+      <FieldError
+        id="lokasi-error"
+        message={draft ? undefined : errors.location}
+      />
+    );
+  }
+
+  function renderLocationCard() {
+    return (
+      <div
+        className={`flex min-h-[52px] items-center gap-2.5 rounded-jb-lg border-2 bg-jb-blush-50 px-4 ${
+          !draft && errors.location ? "border-jb-danger" : "border-jb-blush-100"
+        }`}
+      >
+        <MapPin
+          aria-hidden="true"
+          className="h-[22px] w-[22px] flex-none text-jb-rose-700"
+          strokeWidth={2}
+        />
+        <div className="min-w-0 flex-1 py-2">
+          <div className="truncate font-body text-base leading-5 font-extrabold text-jb-cocoa-900">
+            {draft ? placeHeading : "Belum ada lokasi dipilih"}
+          </div>
+          <div className="truncate font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
+            {coords ? `${coords}${source ? ` · ${source}` : ""}` : "Ketuk peta atau cari tempat"}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function renderSaveButtons() {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={onClose}
+          disabled={saving}
+          className="inline-flex h-[52px] flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white px-6 font-display text-[17px] leading-none font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          disabled={saving}
+          className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[17px] leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-70"
+        >
+          <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+          {saving ? "Menyimpan…" : "Simpan Kenangan"}
+        </button>
+      </>
+    );
+  }
+
+  if (isMobile) {
+    if (mobileStep === 1) {
+      return (
+        <section
+          aria-label="Langkah 1: pilih lokasi"
+          className="absolute inset-x-3 bottom-3 z-[1200] max-h-[calc(100dvh-11rem)] overflow-y-auto rounded-jb-xl border-2 border-white bg-jb-paper p-4 shadow-jb-lg"
+        >
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-blush-100">
+              <HeartDoodle className="h-6 w-6" variant="rose" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display text-xl leading-6 font-semibold text-jb-cocoa-900">
+                {isEdit ? "Ubah lokasi" : "Pilih lokasi"}
+              </h1>
+              <p className="font-hand text-[19px] leading-5 font-bold text-jb-rose-700">
+                tandai tempat kalian
+              </p>
+            </div>
+            <span className="inline-flex h-8 flex-none items-center rounded-full bg-jb-lavender px-3 font-body text-sm leading-none font-bold whitespace-nowrap text-jb-cocoa-900">
+              Langkah 1/2
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Tutup form"
+              className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+            >
+              <X aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
+            </button>
+          </div>
+
+          <div className="mt-2.5">
+            {renderLocationCard()}
+            {renderLocationError()}
+          </div>
+
+          <p className="mt-2 flex gap-1.5 font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
+            <Info
+              aria-hidden="true"
+              className="mt-px h-4 w-4 flex-none"
+              strokeWidth={2}
+            />
+            <span>
+              Ketuk peta atau seret pin untuk memindahkan. Pencarian jalan
+              setelah Enter.
+            </span>
+          </p>
+
+          <button
+            type="button"
+            onClick={handleNextStep}
+            className="mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[17px] leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
+          >
+            Lanjut ke cerita
+            <ArrowRight aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+          </button>
+        </section>
+      );
+    }
+
+    return (
+      <section
+        aria-label="Langkah 2: isi cerita"
+        className="absolute inset-0 z-[1400] flex flex-col bg-jb-cream"
+        style={{ background: "linear-gradient(#FFE0E9 0, #FFF7F0 230px)" }}
+      >
+        <header className="flex flex-none items-start gap-3 px-4 pt-3">
+          <button
+            type="button"
+            onClick={() => setMobileStep(1)}
+            aria-label="Kembali ke pilih lokasi"
+            className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-paper text-jb-cocoa-900 shadow-jb-md hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          >
+            <ChevronLeft aria-hidden="true" className="h-6 w-6" strokeWidth={2} />
+          </button>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <h1 className="font-display text-2xl leading-6 font-semibold text-jb-cocoa-900">
+              {isEdit ? "Ubah cerita" : "Isi cerita"}
+            </h1>
+            <p className="font-hand text-[19px] leading-5 font-bold whitespace-nowrap text-jb-rose-700">
+              ceritakan momen kalian
+            </p>
+          </div>
+          <span className="mt-2 inline-flex h-8 flex-none items-center rounded-full bg-jb-lavender px-3 font-body text-sm leading-none font-bold whitespace-nowrap text-jb-cocoa-900">
+            Langkah 2/2
+          </span>
+        </header>
+
+        <form
+          noValidate
+          onSubmit={handleSave}
+          className="flex min-h-0 flex-1 flex-col"
+        >
+          <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pt-4 pb-4">
+            <div className="flex items-center gap-3 rounded-jb-lg border-2 border-jb-blush-100 bg-jb-blush-50 py-1.5 pr-2 pl-3">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border-2 border-jb-blush-200 bg-white text-jb-rose-700">
+                <MapPin aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="font-body text-xs leading-4 font-semibold text-jb-cocoa-500">
+                  Lokasi di peta
+                </div>
+                <div className="truncate font-body text-base leading-5 font-extrabold text-jb-cocoa-900">
+                  {coords ?? "Belum ada lokasi"}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileStep(1)}
+                className="inline-flex h-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+              >
+                Ubah
+              </button>
+            </div>
+            {renderLocationError()}
+
+            {renderFields("mobile", true)}
+            {renderFormError()}
+          </main>
+
+          <footer className="flex flex-none gap-3 border-t-2 border-jb-blush-100 bg-jb-paper px-4 pt-3 pb-6 shadow-[0_-8px_24px_rgba(94,40,66,0.10)]">
+            {renderSaveButtons()}
+          </footer>
+        </form>
+      </section>
+    );
+  }
+
+  return (
+    <aside
+      aria-label={isEdit ? "Form ubah kenangan" : "Form tambah kenangan"}
+      className="absolute top-24 right-4 bottom-4 z-[1200] flex w-[464px] flex-col rounded-jb-xl border-2 border-white bg-jb-paper px-6 py-5 shadow-jb-lg"
+    >
+      <form
+        noValidate
+        onSubmit={handleSave}
+        className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto"
+      >
+        <div className="flex flex-none items-center gap-3">
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-blush-100">
+            <HeartDoodle className="h-7 w-7" variant="rose" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-2xl leading-7 font-semibold text-jb-cocoa-900">
+              {isEdit ? "Ubah kenangan" : "Tambah kenangan baru"}
+            </h2>
+            <p className="font-hand text-[21px] leading-[22px] font-bold text-jb-rose-700">
+              ceritakan momen kalian di sini
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup form"
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          >
+            <X aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
+          </button>
+        </div>
+
+        <div className="flex flex-none flex-col gap-1.5">
+          <span className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700">
+            Lokasi di peta
+          </span>
+          {renderLocationCard()}
+          {renderLocationError()}
+          <p className="flex gap-1.5 font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
+            <Info
+              aria-hidden="true"
+              className="mt-px h-4 w-4 flex-none"
+              strokeWidth={2}
+            />
+            <span>
+              Klik peta atau seret pin untuk memindahkan. Pencarian di atas
+              jalan setelah Enter, bukan saat mengetik.
+            </span>
+          </p>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="flex gap-3">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+              <label
+                htmlFor="desktop-nama"
+                className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+              >
+                Nama lokasi
+              </label>
+              <input
+                id="desktop-nama"
+                name="nama_lokasi"
+                type="text"
+                value={values.nama_lokasi}
+                onChange={(event) =>
+                  updateField("nama_lokasi", event.target.value)
+                }
+                aria-invalid={errors.nama_lokasi ? true : undefined}
+                aria-describedby={
+                  errors.nama_lokasi ? "desktop-nama-error" : undefined
+                }
+                placeholder="Contoh: Gunung Rinjani"
+                className={`${INPUT_BASE} ${
+                  errors.nama_lokasi ? "border-jb-danger" : "border-jb-line"
+                }`}
+              />
+              <FieldError
+                id="desktop-nama-error"
+                message={errors.nama_lokasi}
+              />
+            </div>
+            <div className="flex w-[164px] flex-none flex-col gap-1.5">
+              <label
+                htmlFor="desktop-tanggal"
+                className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+              >
+                Tanggal
+              </label>
+              <div className="relative">
+                <CalendarHeart
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[15px] left-3.5 h-[22px] w-[22px] text-jb-cocoa-500"
+                  strokeWidth={2}
+                />
+                <input
+                  id="desktop-tanggal"
+                  name="tanggal_kunjungan"
+                  type="date"
+                  value={values.tanggal_kunjungan}
+                  onChange={(event) =>
+                    updateField("tanggal_kunjungan", event.target.value)
+                  }
+                  aria-invalid={errors.tanggal_kunjungan ? true : undefined}
+                  aria-describedby={
+                    errors.tanggal_kunjungan
+                      ? "desktop-tanggal-error"
+                      : undefined
+                  }
+                  className={`${INPUT_BASE} pr-3 pl-11 ${
+                    errors.tanggal_kunjungan
+                      ? "border-jb-danger"
+                      : "border-jb-line"
+                  }`}
+                />
+              </div>
+            </div>
+          </div>
+          <FieldError
+            id="desktop-tanggal-error"
+            message={errors.tanggal_kunjungan}
+          />
+
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="desktop-cerita"
+              className="font-body text-sm leading-none font-extrabold text-jb-cocoa-700"
+            >
+              Cerita
+            </label>
+            <textarea
+              id="desktop-cerita"
+              name="cerita"
+              rows={4}
+              value={values.cerita}
+              onChange={(event) => updateField("cerita", event.target.value)}
+              placeholder="Ceritakan momen kalian di sini..."
+              className="h-[148px] w-full resize-none rounded-jb-lg border-2 border-jb-line bg-white px-4 py-1.5 font-hand text-2xl leading-8 text-jb-cocoa-900 placeholder:text-jb-cocoa-500 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(transparent 0 30px, #FFE0E9 30px 32px)",
+                backgroundOrigin: "content-box",
+                backgroundClip: "content-box",
+                backgroundAttachment: "local",
+              }}
+            />
+          </div>
+        </div>
+
+        {renderFormError()}
+
+        <div className="mt-auto flex flex-none gap-3 pt-2">
+          {renderSaveButtons()}
+        </div>
+      </form>
+    </aside>
+  );
+}
