@@ -9,13 +9,24 @@ import {
   MapPin,
   X,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import {
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
 } from "react";
 import { createMemory, updateMemory } from "@/app/actions/memories";
 import { HeartDoodle } from "@/components/auth/artwork";
+import { PhotoUploadField } from "@/components/map/photo-upload-field";
+import {
+  MAX_PHOTOS_PER_MEMORY,
+  getNextPhotoOrder,
+  uploadPhoto,
+  type PhotoUploadItem,
+} from "@/lib/media/photo-upload";
+import { createClient } from "@/lib/supabase/client";
 import type {
   DraftPin,
   LocationSource,
@@ -25,6 +36,7 @@ import type {
 interface MemoryFormProps {
   mode: "create" | "edit";
   memoryId?: string;
+  photoCount?: number;
   values: MemoryFormValues;
   onChange: (patch: Partial<MemoryFormValues>) => void;
   draft: DraftPin | null;
@@ -87,6 +99,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 export function MemoryForm({
   mode,
   memoryId,
+  photoCount = 0,
   values,
   onChange,
   draft,
@@ -94,15 +107,35 @@ export function MemoryForm({
   onClose,
   onSaved,
 }: MemoryFormProps) {
+  const router = useRouter();
   const isMobile = useIsMobile();
   const [mobileStep, setMobileStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [photoItems, setPhotoItems] = useState<PhotoUploadItem[]>([]);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const [savedMarkId, setSavedMarkId] = useState<string | null>(null);
+  const photoItemsRef = useRef<PhotoUploadItem[]>([]);
 
   const isEdit = mode === "edit";
+  const busy = saving || uploading;
+  const existingPhotoCount = isEdit ? photoCount : 0;
   const source = sourceLabel(locationSource);
   const coords = draft ? formatCoords(draft) : null;
   const placeHeading = values.nama_lokasi.trim() || "Lokasi di peta";
+
+  useEffect(() => {
+    photoItemsRef.current = photoItems;
+  }, [photoItems]);
+
+  useEffect(() => {
+    return () => {
+      photoItemsRef.current.forEach((item) =>
+        URL.revokeObjectURL(item.previewUrl),
+      );
+    };
+  }, []);
 
   function updateField(field: keyof MemoryFormValues, value: string) {
     onChange({ [field]: value });
@@ -128,8 +161,127 @@ export function MemoryForm({
     setMobileStep(2);
   }
 
+  function updatePhotoItem(
+    id: string,
+    patch: Partial<PhotoUploadItem>,
+  ) {
+    setPhotoItems((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
+  }
+
+  function handleAddPhotos(files: File[]) {
+    if (busy) return;
+
+    setPhotoError(null);
+    const remaining =
+      MAX_PHOTOS_PER_MEMORY - existingPhotoCount - photoItems.length;
+
+    if (remaining <= 0) {
+      setPhotoError(`Maksimal ${MAX_PHOTOS_PER_MEMORY} foto per kenangan.`);
+      return;
+    }
+
+    const images = files.filter((file) => file.type.startsWith("image/"));
+    if (images.length === 0) {
+      setPhotoError("Pilih file gambar, ya.");
+      return;
+    }
+    if (images.length < files.length) {
+      setPhotoError("Hanya file gambar yang bisa ditambahkan.");
+    }
+
+    const accepted = images.slice(0, remaining);
+    if (images.length > remaining) {
+      setPhotoError(`Maksimal ${MAX_PHOTOS_PER_MEMORY} foto per kenangan.`);
+    }
+
+    const nextItems: PhotoUploadItem[] = accepted.map((file) => ({
+      id: crypto.randomUUID(),
+      file,
+      previewUrl: URL.createObjectURL(file),
+      status: "pending",
+      progress: 0,
+    }));
+
+    setPhotoItems((prev) => [...prev, ...nextItems]);
+  }
+
+  async function runPhotoUploads(markId: string): Promise<boolean> {
+    const targets = photoItems.filter((item) => item.status !== "done");
+    if (targets.length === 0) return true;
+
+    setUploading(true);
+    setPhotoError(null);
+
+    const supabase = createClient();
+    let nextOrder: number;
+
+    try {
+      nextOrder = await getNextPhotoOrder(supabase, markId);
+    } catch {
+      setUploading(false);
+      setPhotoError("Foto belum terunggah. Coba lagi.");
+      return false;
+    }
+
+    let allOk = true;
+
+    for (const item of targets) {
+      updatePhotoItem(item.id, {
+        status: "uploading",
+        progress: 0,
+        error: undefined,
+      });
+
+      try {
+        await uploadPhoto({
+          supabase,
+          markId,
+          file: item.file,
+          order: nextOrder,
+          onProgress: (percent) =>
+            updatePhotoItem(item.id, { status: "uploading", progress: percent }),
+        });
+        nextOrder += 1;
+        updatePhotoItem(item.id, {
+          status: "done",
+          progress: 100,
+          error: undefined,
+        });
+      } catch (error) {
+        allOk = false;
+        updatePhotoItem(item.id, {
+          status: "failed",
+          progress: 0,
+          error:
+            error instanceof Error
+              ? error.message
+              : "Foto gagal diunggah.",
+        });
+      }
+    }
+
+    setUploading(false);
+    return allOk;
+  }
+
+  async function handleRetryPhotos() {
+    if (busy) return;
+
+    const markId = isEdit ? memoryId : savedMarkId;
+    if (!markId) return;
+
+    const ok = await runPhotoUploads(markId);
+    if (ok) {
+      router.refresh();
+      onSaved();
+    }
+  }
+
   async function handleSave(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
+    if (busy) return;
 
     const nextErrors: FieldErrors = {};
     if (!draft) {
@@ -154,6 +306,7 @@ export function MemoryForm({
     if (!draft) return;
 
     setErrors({});
+    setPhotoError(null);
     setSaving(true);
 
     const input = {
@@ -165,26 +318,60 @@ export function MemoryForm({
     };
 
     try {
-      const result =
-        isEdit && memoryId
-          ? await updateMemory(memoryId, input)
-          : await createMemory(input);
+      let markId: string | null = null;
 
-      if (!result.ok) {
-        setErrors({
-          form: result.error ?? "Kenangan belum tersimpan. Coba lagi.",
-        });
-        setSaving(false);
-        return;
+      if (isEdit && memoryId) {
+        const result = await updateMemory(memoryId, input);
+        if (!result.ok) {
+          setErrors({
+            form: result.error ?? "Kenangan belum tersimpan. Coba lagi.",
+          });
+          setSaving(false);
+          return;
+        }
+        markId = memoryId;
+      } else if (savedMarkId) {
+        const result = await updateMemory(savedMarkId, input);
+        if (!result.ok) {
+          setErrors({
+            form: result.error ?? "Kenangan belum tersimpan. Coba lagi.",
+          });
+          setSaving(false);
+          return;
+        }
+        markId = savedMarkId;
+      } else {
+        const result = await createMemory(input);
+        if (!result.ok || !result.id) {
+          setErrors({
+            form: result.error ?? "Kenangan belum tersimpan. Coba lagi.",
+          });
+          setSaving(false);
+          return;
+        }
+        markId = result.id;
+        setSavedMarkId(result.id);
       }
 
       setSaving(false);
+      if (!markId) return;
+
+      if (photoItems.some((item) => item.status !== "done")) {
+        const ok = await runPhotoUploads(markId);
+        if (!ok) return;
+      }
+
+      router.refresh();
       onSaved();
     } catch {
       setErrors({
-        form: "Tidak ada koneksi. Perubahan belum tersimpan.",
+        form:
+          !isEdit && savedMarkId
+            ? "Foto belum terunggah. Coba lagi."
+            : "Tidak ada koneksi. Perubahan belum tersimpan.",
       });
       setSaving(false);
+      setUploading(false);
     }
   }
 
@@ -334,24 +521,37 @@ export function MemoryForm({
     );
   }
 
+  function renderPhotoField() {
+    return (
+      <PhotoUploadField
+        items={photoItems}
+        existingCount={existingPhotoCount}
+        disabled={busy}
+        limitMessage={photoError}
+        onAddFiles={handleAddPhotos}
+        onRetry={handleRetryPhotos}
+      />
+    );
+  }
+
   function renderSaveButtons() {
     return (
       <>
         <button
           type="button"
           onClick={onClose}
-          disabled={saving}
+          disabled={busy}
           className="inline-flex h-[52px] flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white px-6 font-display text-[17px] leading-none font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           Batal
         </button>
         <button
           type="submit"
-          disabled={saving}
+          disabled={busy}
           className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[17px] leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-70"
         >
           <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
-          {saving ? "Menyimpan…" : "Simpan Kenangan"}
+          {uploading ? "Mengunggah…" : saving ? "Menyimpan…" : "Simpan Kenangan"}
         </button>
       </>
     );
@@ -475,6 +675,7 @@ export function MemoryForm({
             {renderLocationError()}
 
             {renderFields("mobile", true)}
+            {renderPhotoField()}
             {renderFormError()}
           </main>
 
@@ -634,6 +835,8 @@ export function MemoryForm({
             />
           </div>
         </div>
+
+        {renderPhotoField()}
 
         {renderFormError()}
 

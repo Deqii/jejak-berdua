@@ -265,6 +265,9 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           }
           mode={formMode.type}
           memoryId={formMode.type === "edit" ? formMode.mark.id : undefined}
+          photoCount={
+            formMode.type === "edit" ? formMode.mark.photo_count : 0
+          }
           values={formValues}
           onChange={(patch) =>
             setFormValues((prev) => ({ ...prev, ...patch }))
