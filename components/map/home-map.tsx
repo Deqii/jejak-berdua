@@ -1,19 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { DEMO_MARKS } from "@/lib/map/demo-marks";
-import type { DraftPin, MapFocus } from "@/lib/map/types";
+import type {
+  DraftPin,
+  JourneyMark,
+  MapFocus,
+} from "@/lib/map/types";
+import { summarizeJourney } from "@/lib/map/summary";
 import type { PlaceSearchResult } from "@/lib/search/types";
+import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
 import { PlaceSearch } from "./place-search";
 
-export function HomeMap() {
+interface HomeMapProps {
+  marks: JourneyMark[];
+}
+
+export function HomeMap({ marks }: HomeMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftPin | null>(null);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [manualHint, setManualHint] = useState(false);
+  const summary = useMemo(() => summarizeJourney(marks), [marks]);
 
   function handleSelectPlace(place: PlaceSearchResult) {
     setSelectedId(null);
@@ -43,7 +53,7 @@ export function HomeMap() {
     <>
       <div className="absolute inset-0">
         <MapView
-          marks={DEMO_MARKS}
+          marks={marks}
           selectedId={selectedId}
           onSelect={handleSelectMark}
           draft={draft}
@@ -71,6 +81,10 @@ export function HomeMap() {
         <div className="pointer-events-auto ml-auto md:order-last">
           <SignOutButton />
         </div>
+      </div>
+
+      <div className="absolute inset-x-3 bottom-3 z-[1100] md:bottom-4 md:left-4 md:right-auto">
+        <JourneySummaryCard summary={summary} />
       </div>
 
       {manualHint ? (
