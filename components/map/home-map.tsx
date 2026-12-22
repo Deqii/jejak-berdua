@@ -1,18 +1,22 @@
 "use client";
 
+import { Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import type {
   DraftPin,
   JourneyMark,
+  LocationSource,
   MapFocus,
+  MemoryFormValues,
 } from "@/lib/map/types";
 import { summarizeJourney } from "@/lib/map/summary";
 import type { PlaceSearchResult } from "@/lib/search/types";
 import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
 import { MemoryDetail } from "./memory-detail";
+import { MemoryForm } from "./memory-form";
 import { PlaceSearch } from "./place-search";
 
 interface HomeMapProps {
@@ -20,11 +24,25 @@ interface HomeMapProps {
   currentUserId: string | null;
 }
 
+type FormMode = { type: "create" } | { type: "edit"; mark: JourneyMark };
+
+const EMPTY_FORM_VALUES: MemoryFormValues = {
+  nama_lokasi: "",
+  tanggal_kunjungan: "",
+  cerita: "",
+};
+
 export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftPin | null>(null);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [manualHint, setManualHint] = useState(false);
+  const [formMode, setFormMode] = useState<FormMode | null>(null);
+  const [formValues, setFormValues] =
+    useState<MemoryFormValues>(EMPTY_FORM_VALUES);
+  const [locationSource, setLocationSource] = useState<LocationSource | null>(
+    null,
+  );
   const openerRef = useRef<HTMLElement | null>(null);
   const pendingFocusRef = useRef<string | null>(null);
   const summary = useMemo(() => summarizeJourney(marks), [marks]);
@@ -55,10 +73,18 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     setDraft({ lat: place.lat, lng: place.lng });
     setFocus({ lat: place.lat, lng: place.lng, key: Date.now() });
     setManualHint(false);
+    if (formMode) {
+      setLocationSource("search");
+      setFormValues((prev) => ({ ...prev, nama_lokasi: place.name }));
+    }
   }
 
   function handleManualPlace() {
     setSelectedId(null);
+    if (formMode) {
+      setManualHint(false);
+      return;
+    }
     setDraft(null);
     setManualHint(true);
   }
@@ -67,9 +93,16 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     setSelectedId(null);
     setDraft({ lat, lng });
     setManualHint(false);
+    if (formMode) setLocationSource("map");
+  }
+
+  function handleDraftMove(lat: number, lng: number) {
+    setDraft({ lat, lng });
+    if (formMode) setLocationSource("map");
   }
 
   function handleSelectMark(id: string, element: HTMLElement | null) {
+    if (formMode) return;
     openerRef.current =
       element ?? (document.activeElement as HTMLElement | null);
     setSelectedId(id);
@@ -79,6 +112,40 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   function handleCloseDetail() {
     pendingFocusRef.current = selectedId;
     setSelectedId(null);
+  }
+
+  function handleOpenCreate() {
+    setSelectedId(null);
+    setFormMode({ type: "create" });
+    setFormValues(EMPTY_FORM_VALUES);
+    setDraft(null);
+    setLocationSource(null);
+    setManualHint(false);
+  }
+
+  function handleOpenEdit(mark: JourneyMark) {
+    setSelectedId(null);
+    setFormMode({ type: "edit", mark });
+    setFormValues({
+      nama_lokasi: mark.nama_lokasi,
+      tanggal_kunjungan: mark.tanggal_kunjungan.slice(0, 10),
+      cerita: mark.cerita,
+    });
+    setDraft({ lat: mark.lat, lng: mark.lng });
+    setLocationSource(null);
+    setManualHint(false);
+    setFocus({ lat: mark.lat, lng: mark.lng, key: Date.now() });
+  }
+
+  function handleCloseForm() {
+    setFormMode(null);
+    setDraft(null);
+    setLocationSource(null);
+    setManualHint(false);
+  }
+
+  function handleFormSaved() {
+    handleCloseForm();
   }
 
   return (
@@ -91,7 +158,7 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           draft={draft}
           focus={focus}
           onMapClick={handleMapClick}
-          onDraftMove={(lat, lng) => setDraft({ lat, lng })}
+          onDraftMove={handleDraftMove}
         />
       </div>
 
@@ -110,6 +177,20 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           />
         </div>
 
+        {!formMode ? (
+          <div className="pointer-events-auto">
+            <button
+              type="button"
+              onClick={handleOpenCreate}
+              aria-label="Tambah kenangan"
+              className="flex h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-4 font-display text-lg leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none md:px-7"
+            >
+              <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
+              <span className="hidden md:inline">Tambah Kenangan</span>
+            </button>
+          </div>
+        ) : null}
+
         <div className="pointer-events-auto ml-auto md:order-last">
           <SignOutButton />
         </div>
@@ -119,7 +200,7 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
         <JourneySummaryCard summary={summary} />
       </div>
 
-      {manualHint ? (
+      {manualHint && !formMode ? (
         <div
           role="status"
           className="pointer-events-none absolute inset-x-4 bottom-24 z-[1100] mx-auto max-w-sm rounded-jb-20 border-2 border-white bg-jb-paper px-4 py-3 text-center shadow-jb-md"
@@ -129,12 +210,33 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           </p>
         </div>
       ) : null}
-      {selectedMark ? (
+      {selectedMark && !formMode ? (
         <MemoryDetail
           key={selectedMark.id}
           mark={selectedMark}
           currentUserId={currentUserId}
           onClose={handleCloseDetail}
+          onEdit={() => handleOpenEdit(selectedMark)}
+        />
+      ) : null}
+
+      {formMode ? (
+        <MemoryForm
+          key={
+            formMode.type === "edit"
+              ? `edit-${formMode.mark.id}`
+              : "create"
+          }
+          mode={formMode.type}
+          memoryId={formMode.type === "edit" ? formMode.mark.id : undefined}
+          values={formValues}
+          onChange={(patch) =>
+            setFormValues((prev) => ({ ...prev, ...patch }))
+          }
+          draft={draft}
+          locationSource={locationSource}
+          onClose={handleCloseForm}
+          onSaved={handleFormSaved}
         />
       ) : null}
     </>

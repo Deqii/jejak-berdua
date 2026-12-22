@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarHeart, Images, X } from "lucide-react";
+import { CalendarHeart, Images, Pencil, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { HeartDoodle } from "@/components/auth/artwork";
 import { formatTanggal } from "@/lib/map/date";
@@ -10,12 +10,14 @@ interface MemoryDetailProps {
   mark: JourneyMark;
   currentUserId: string | null;
   onClose: () => void;
+  onEdit: () => void;
 }
 
 export function MemoryDetail({
   mark,
   currentUserId,
   onClose,
+  onEdit,
 }: MemoryDetailProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -91,13 +93,22 @@ export function MemoryDetail({
         </p>
       </section>
 
-      <div className="mt-auto flex items-center gap-2.5 pt-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-2">
         <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-blush-100">
           <HeartDoodle className="h-4 w-4" variant="rose" />
         </span>
-        <span className="font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
+        <span className="min-w-0 flex-1 font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
           Ditambahkan oleh {authorName} pada {formatTanggal(mark.created_at)}
         </span>
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label="Edit kenangan"
+          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-line bg-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+        >
+          <Pencil aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
+          Edit
+        </button>
       </div>
     </aside>
   );
