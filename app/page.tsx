@@ -1,23 +1,25 @@
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { HomeMap } from "@/components/map/home-map";
 
 export default function Home() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-jb-cream p-6">
-      <section className="w-full max-w-md rounded-[32px] border-2 border-white bg-jb-paper p-8 text-center shadow-jb-lg">
-        <div className="flex justify-center">
-          <LogoMark width={30} height={41} />
+    <main className="relative h-dvh w-full overflow-hidden bg-jb-sea">
+      <div className="absolute inset-0">
+        <HomeMap />
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-4 top-4 z-[1100] flex items-start justify-between gap-3">
+        <div className="pointer-events-auto flex h-14 items-center gap-2.5 rounded-full border-2 border-white bg-jb-paper px-5 pl-4 shadow-jb-md">
+          <LogoMark width={25} height={34} />
+          <h1 className="font-display text-[22px] leading-none font-bold whitespace-nowrap text-jb-cocoa-900">
+            Jejak <span className="text-jb-rose-600">Berdua</span>
+          </h1>
         </div>
-        <h1 className="mt-4 font-display text-4xl font-bold text-jb-cocoa-900">
-          Jejak Berdua
-        </h1>
-        <p className="mt-1 font-hand text-2xl font-bold text-jb-rose-700">
-          peta kenangan kita berdua
-        </p>
-        <div className="mt-6 flex justify-center">
+        <div className="pointer-events-auto">
           <SignOutButton />
         </div>
-      </section>
+      </div>
     </main>
   );
 }
