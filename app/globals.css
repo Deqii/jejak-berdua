@@ -58,3 +58,172 @@
   --font-body: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-caveat), "Segoe Script", cursive;
 }
+
+/* Leaflet map */
+.leaflet-container {
+  background: var(--color-jb-sea);
+  font-family: var(--font-body);
+}
+
+.leaflet-control-attribution {
+  margin: 0 12px 12px 0 !important;
+  padding: 3px 10px !important;
+  border-radius: 999px;
+  background: rgb(255 253 250 / 0.92) !important;
+  box-shadow: var(--shadow-jb-sm);
+  color: var(--color-jb-cocoa-700) !important;
+  font: 600 12px/16px var(--font-body) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--color-jb-rose-700) !important;
+}
+
+.leaflet-bottom.leaflet-right {
+  z-index: 900;
+}
+
+@media (max-width: 767px) {
+  .leaflet-bottom.leaflet-right {
+    bottom: 68px;
+  }
+}
+
+/* Custom pins */
+.jb-map-pin-icon {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.jb-map-pin {
+  position: relative;
+  height: 100%;
+  width: 140px;
+  color: var(--color-jb-cocoa-900);
+}
+
+.jb-map-pin__label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: inline-flex;
+  height: 26px;
+  padding: 0 12px;
+  transform: translateX(-50%);
+  align-items: center;
+  border: 2px solid var(--color-jb-blush-200);
+  border-radius: 999px;
+  background: #fff;
+  font: 700 19px/22px var(--font-hand);
+  white-space: nowrap;
+}
+
+.jb-map-pin__label--draft {
+  border-style: dashed;
+}
+
+.jb-map-pin__svg {
+  position: absolute;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgb(94 40 66 / 0.2));
+}
+
+.jb-map-pin__ground {
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(61 34 48 / 0.3);
+}
+
+.jb-map-pin--normal .jb-map-pin__svg {
+  top: 30px;
+  left: 49px;
+}
+
+.jb-map-pin--normal .jb-map-pin__ground {
+  top: 82px;
+  left: 59px;
+  width: 22px;
+  height: 7px;
+}
+
+.jb-map-pin--selected .jb-map-pin__svg,
+.jb-map-pin--draft .jb-map-pin__svg {
+  top: 30px;
+  left: 43px;
+}
+
+.jb-map-pin--selected .jb-map-pin__ground {
+  top: 96px;
+  left: 54px;
+  width: 32px;
+  height: 9px;
+}
+
+.jb-map-pin--selected .jb-map-pin__ring {
+  position: absolute;
+  top: 91px;
+  left: 50px;
+  width: 40px;
+  height: 16px;
+  border: 3px solid var(--color-jb-rose-500);
+  border-radius: 50%;
+  animation: jb-pin-pulse 1.8s ease-out infinite;
+}
+
+.jb-map-pin--selected .jb-map-pin__sparkle {
+  position: absolute;
+  top: 20px;
+  left: 102px;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 2px rgb(94 40 66 / 0.2));
+}
+
+.jb-map-pin--draft .jb-map-pin__ground {
+  top: 96px;
+  left: 49px;
+  width: 42px;
+  height: 17px;
+  border: 2px dashed var(--color-jb-cocoa-900);
+  background: rgb(245 201 77 / 0.25);
+}
+
+.jb-map-pin--draft .jb-map-pin__draft-ring {
+  position: absolute;
+  top: 96px;
+  left: 49px;
+  width: 42px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px dashed rgb(61 34 48 / 0.4);
+}
+
+.jb-map-pin-icon:focus-visible .jb-map-pin__svg {
+  outline: 3px solid var(--color-jb-cocoa-900);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.jb-map-heart-icon {
+  background: transparent !important;
+  border: 0 !important;
+  pointer-events: none;
+}
+
+@keyframes jb-pin-pulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-map-pin--selected .jb-map-pin__ring {
+    animation: none;
+    opacity: 0.9;
+  }
+}
