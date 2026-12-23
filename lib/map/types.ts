@@ -6,8 +6,16 @@ export interface MapMark {
   tanggal_kunjungan: string;
 }
 
+export interface MemoryPhoto {
+  id: string;
+  caption: string | null;
+  urutan: number;
+  url: string;
+}
+
 export interface JourneyMark extends MapMark {
   photo_count: number;
+  photos: MemoryPhoto[];
   cerita: string;
   created_at: string;
   created_by: string | null;

@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { HeartDoodle } from "@/components/auth/artwork";
 import { formatTanggal } from "@/lib/map/date";
 import type { JourneyMark } from "@/lib/map/types";
+import { PhotoGallery } from "./photo-gallery";
 
 interface MemoryDetailProps {
   mark: JourneyMark;
@@ -84,6 +85,8 @@ export function MemoryDetail({
       <h2 className="flex-none font-display text-[28px] leading-[34px] font-semibold text-jb-cocoa-900 md:text-[32px] md:leading-[38px]">
         {mark.nama_lokasi}
       </h2>
+
+      <PhotoGallery photos={mark.photos} placeName={mark.nama_lokasi} />
 
       <section className="rounded-jb-20 border-2 border-jb-blush-100 bg-jb-blush-50 px-4 py-3">
         <h3 className="flex items-center gap-1.5 font-display text-[15px] leading-[22px] font-semibold text-jb-rose-700">
