@@ -1,7 +1,7 @@
 "use client";
 
 import { MapPinPlus } from "lucide-react";
-import { MascotPair } from "@/components/artwork";
+import { WavingMascot } from "@/components/motion/waving-mascot";
 
 interface EmptyMapStateProps {
   onCreate: () => void;
@@ -22,8 +22,8 @@ export function EmptyMapState({ onCreate }: EmptyMapStateProps) {
           />
         </p>
 
-        <div aria-hidden="true" className="mt-4 flex justify-center">
-          <MascotPair className="h-[88px] w-[154px]" />
+        <div aria-hidden="true" className="mt-2 flex justify-center">
+          <WavingMascot className="h-[112px] w-[154px]" />
         </div>
 
         <button

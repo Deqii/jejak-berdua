@@ -3,11 +3,11 @@ import {
   HEART_PATH,
   HeartDoodle,
   LogoMark,
-  MascotPair,
   PinGlyph,
   PolaroidScene,
   Sparkle,
 } from "@/components/artwork";
+import { WavingMascot } from "@/components/motion/waving-mascot";
 
 type AuthCardLayoutProps = {
   headingId: string;
@@ -213,7 +213,7 @@ export function AuthCardLayout({
           aria-labelledby={headingId}
           className="relative flex-1 rounded-t-[32px] border-2 border-b-0 border-jb-white bg-jb-paper px-6 pb-7 pt-14 shadow-jb-sheet md:mx-auto md:mt-[60px] md:w-[440px] md:max-w-full md:flex-none md:rounded-[32px] md:border-b-2 md:px-9 md:pb-8 md:pt-14 md:shadow-jb-lg"
         >
-          <MascotPair className="absolute -top-[82px] left-1/2 -ml-[95px] md:-top-20" />
+          <WavingMascot className="absolute -top-[112px] left-1/2 -ml-[95px] h-[138px] w-[190px] md:-top-[110px]" />
           <h1
             id={headingId}
             className="m-0 text-center font-display text-[26px] font-semibold leading-8 text-jb-cocoa-900 md:text-[30px] md:leading-9"

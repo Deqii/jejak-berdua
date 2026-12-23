@@ -159,16 +159,18 @@ export function MascotShape({ variant = "pink" }: { variant?: MascotVariant }) {
         stroke="var(--color-jb-cocoa-900)"
         strokeWidth="2.6"
       />
-      <ellipse
-        cx="91"
-        cy="63"
-        rx="5"
-        ry="8"
-        transform="rotate(-20 91 63)"
-        fill={body}
-        stroke="var(--color-jb-cocoa-900)"
-        strokeWidth="2.6"
-      />
+      <g className="jb-mascot-arm">
+        <ellipse
+          cx="91"
+          cy="63"
+          rx="5"
+          ry="8"
+          transform="rotate(-20 91 63)"
+          fill={body}
+          stroke="var(--color-jb-cocoa-900)"
+          strokeWidth="2.6"
+        />
+      </g>
     </>
   );
 }
@@ -197,16 +199,29 @@ export function Mascot({
   );
 }
 
-export function MascotPair({ className }: { className?: string }) {
+export function MascotPair({
+  className,
+  waving = false,
+}: {
+  className?: string;
+  waving?: boolean;
+}) {
   return (
     <svg
       className={className}
       width="190"
-      height="108"
-      viewBox="0 0 190 108"
+      height={waving ? 138 : 108}
+      viewBox={waving ? "0 -30 190 138" : "0 0 190 108"}
       aria-hidden="true"
     >
-      <svg x="4" y="4" width="100" height="100" viewBox="0 0 100 100">
+      <svg
+        x="4"
+        y="4"
+        width="100"
+        height="100"
+        viewBox="0 0 100 100"
+        className="jb-mascot-pink"
+      >
         <MascotShape variant="pink" />
       </svg>
       <svg x="86" y="4" width="100" height="100" viewBox="0 0 100 100">
@@ -229,6 +244,43 @@ export function MascotPair({ className }: { className?: string }) {
         d="M14 3Q14 8 19 8Q14 8 14 13Q14 8 9 8Q14 8 14 3Z"
         fill="var(--color-jb-lavender-deep)"
       />
+      {waving ? (
+        <g className="jb-mascot-bubble" style={{ opacity: 0 }}>
+          <rect
+            x="104"
+            y="-26"
+            width="58"
+            height="32"
+            rx="16"
+            fill="var(--color-jb-white)"
+            stroke="var(--color-jb-cocoa-900)"
+            strokeWidth="2.4"
+          />
+          <path
+            d="M116 4L108 13L126 5Z"
+            fill="var(--color-jb-white)"
+            stroke="var(--color-jb-cocoa-900)"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M115 3H128"
+            stroke="var(--color-jb-white)"
+            strokeWidth="4"
+          />
+          <text
+            x="133"
+            y="-4"
+            textAnchor="middle"
+            fontFamily="var(--font-hand)"
+            fontWeight="700"
+            fontSize="22"
+            fill="var(--color-jb-cocoa-900)"
+          >
+            Hai!
+          </text>
+        </g>
+      ) : null}
     </svg>
   );
 }

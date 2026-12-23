@@ -3,6 +3,7 @@
 import {
   ArrowRight,
   CalendarHeart,
+  Check,
   ChevronLeft,
   Heart,
   Info,
@@ -28,6 +29,7 @@ import {
   type PhotoUploadItem,
 } from "@/lib/media/photo-upload";
 import { createClient } from "@/lib/supabase/client";
+import { fireHeartRain } from "@/lib/motion/heart-rain";
 import type {
   DraftPin,
   LocationSource,
@@ -113,6 +115,7 @@ export function MemoryForm({
   const [mobileStep, setMobileStep] = useState<1 | 2>(1);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [photoItems, setPhotoItems] = useState<PhotoUploadItem[]>([]);
   const [photoError, setPhotoError] = useState<string | null>(null);
@@ -121,9 +124,10 @@ export function MemoryForm({
   const connection = useConnectionStatus();
   const connectionErrorIdRef = useRef<number | null>(null);
   const handleSaveRef = useRef<() => Promise<void>>(async () => {});
+  const savedTimerRef = useRef<number | null>(null);
 
   const isEdit = mode === "edit";
-  const busy = saving || uploading;
+  const busy = saving || uploading || saved;
   const existingPhotoCount = isEdit ? photoCount : 0;
   const source = sourceLabel(locationSource);
   const coords = draft ? formatCoords(draft) : null;
@@ -138,6 +142,9 @@ export function MemoryForm({
       photoItemsRef.current.forEach((item) =>
         URL.revokeObjectURL(item.previewUrl),
       );
+      if (savedTimerRef.current !== null) {
+        window.clearTimeout(savedTimerRef.current);
+      }
     };
   }, []);
 
@@ -163,6 +170,22 @@ export function MemoryForm({
   function reportConnectionFailure(retry: () => void | Promise<void>) {
     const id = connection?.reportError(retry) ?? null;
     connectionErrorIdRef.current = id;
+  }
+
+  function finishSave(markId: string) {
+    clearConnectionFailure();
+    router.refresh();
+    setSaving(false);
+    setUploading(false);
+    setSaved(true);
+    void fireHeartRain();
+    if (savedTimerRef.current !== null) {
+      window.clearTimeout(savedTimerRef.current);
+    }
+    savedTimerRef.current = window.setTimeout(() => {
+      savedTimerRef.current = null;
+      onSaved(markId);
+    }, 3400);
   }
 
   function updateField(field: keyof MemoryFormValues, value: string) {
@@ -302,9 +325,7 @@ export function MemoryForm({
 
     const ok = await runPhotoUploads(markId);
     if (ok) {
-      clearConnectionFailure();
-      router.refresh();
-      onSaved(markId);
+      finishSave(markId);
     }
   }
 
@@ -390,9 +411,7 @@ export function MemoryForm({
         if (!ok) return;
       }
 
-      clearConnectionFailure();
-      router.refresh();
-      onSaved(markId);
+      finishSave(markId);
     } catch {
       setErrors({
         form:
@@ -581,8 +600,18 @@ export function MemoryForm({
           disabled={busy}
           className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[17px] leading-none font-semibold text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-70"
         >
-          <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
-          {uploading ? "Mengunggah…" : saving ? "Menyimpan…" : "Simpan Kenangan"}
+          {saved ? (
+            <Check aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
+          ) : (
+            <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
+          )}
+          {uploading
+            ? "Mengunggah…"
+            : saving
+              ? "Menyimpan…"
+              : saved
+                ? "Tersimpan"
+                : "Simpan Kenangan"}
         </button>
       </>
     );
