@@ -2,8 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { PHOTO_BUCKET } from "@/lib/media/photos";
+import { getJourneyMarkById } from "@/lib/map/queries";
 import { createClient } from "@/lib/supabase/server";
-import type { MemoryActionResult, MemoryInput } from "@/lib/map/types";
+import type {
+  MemoryActionResult,
+  MemoryDetailResult,
+  MemoryInput,
+} from "@/lib/map/types";
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -64,6 +69,33 @@ async function getAuthenticatedClient() {
 
   if (!user) return null;
   return supabase;
+}
+
+export async function getMemoryDetail(
+  id: string,
+): Promise<MemoryDetailResult> {
+  if (typeof id !== "string" || !id) {
+    return { ok: false, error: "Kenangan tidak ditemukan." };
+  }
+
+  const supabase = await getAuthenticatedClient();
+  if (!supabase) {
+    return { ok: false, error: "Sesi sudah berakhir. Silakan masuk lagi." };
+  }
+
+  try {
+    const mark = await getJourneyMarkById(supabase, id);
+    if (!mark) {
+      return { ok: false, error: "Kenangan tidak ditemukan." };
+    }
+    return { ok: true, mark };
+  } catch (error) {
+    console.error(
+      "Gagal memuat detail kenangan:",
+      error instanceof Error ? error.message : error,
+    );
+    return { ok: false, error: "Kenangan belum bisa dimuat. Coba lagi." };
+  }
 }
 
 export async function createMemory(

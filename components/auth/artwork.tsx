@@ -202,6 +202,132 @@ export function MascotPair({ className }: { className?: string }) {
   );
 }
 
+export function Mascot({
+  className,
+  variant = "pink",
+}: {
+  className?: string;
+  variant?: "pink" | "butter" | "sad";
+}) {
+  const body = variant === "butter" ? "#FFE08A" : "#FFC2D4";
+  const blush = variant === "butter" ? "#FFE08A" : "#FFC2D4";
+  const eyeY = variant === "sad" ? 54 : 52;
+
+  return (
+    <svg
+      className={className}
+      width="100"
+      height="100"
+      viewBox="0 0 100 100"
+      aria-hidden="true"
+    >
+      <ellipse cx="50" cy="95" rx="24" ry="4" fill="rgba(61,34,48,.16)" />
+      <ellipse
+        cx="36"
+        cy="91"
+        rx="9"
+        ry="5"
+        fill={blush}
+        stroke="#3D2230"
+        strokeWidth="2.6"
+      />
+      <ellipse
+        cx="64"
+        cy="91"
+        rx="9"
+        ry="5"
+        fill={blush}
+        stroke="#3D2230"
+        strokeWidth="2.6"
+      />
+      <path
+        d="M50 12C74 12 90 30 90 54C90 78 73 92 50 92C27 92 10 78 10 54C10 30 26 12 50 12Z"
+        fill={body}
+        stroke="#3D2230"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {variant === "butter" ? (
+        <path
+          d="M50 13Q47 3 38 1Q45 9 50 13Q54 5 63 5Q56 9 50 13Z"
+          fill="#5FBF9C"
+          stroke="#3D2230"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+      ) : (
+        <path
+          d="M50 12c-1-6-9-6-9-1 0 3 5 6 9 8 4-2 9-5 9-8 0-5-8-5-9 1z"
+          transform="translate(0 -5)"
+          fill="#E0457A"
+          stroke="#3D2230"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+      )}
+      <ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8" />
+      <ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FF8FB0" opacity=".8" />
+      <circle cx="36" cy={eyeY} r="4.5" fill="#3D2230" />
+      <circle cx="64" cy={eyeY} r="4.5" fill="#3D2230" />
+      <circle cx="37.6" cy={eyeY - 1.6} r="1.4" fill="#fff" />
+      <circle cx="65.6" cy={eyeY - 1.6} r="1.4" fill="#fff" />
+      {variant === "sad" ? (
+        <>
+          <path
+            d="M29 45L42 48M71 45L58 48"
+            fill="none"
+            stroke="#3D2230"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M43 69Q50 62 57 69"
+            fill="none"
+            stroke="#3D2230"
+            strokeWidth="2.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M27 62q-4.5 7 0 9.5q4.5-2.5 0-9.5z"
+            fill="#7FB8E8"
+            stroke="#3D2230"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </>
+      ) : (
+        <path
+          d="M43 61Q50 69 57 61"
+          fill="none"
+          stroke="#3D2230"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+      )}
+      <ellipse
+        cx="9"
+        cy="63"
+        rx="5"
+        ry="8"
+        transform="rotate(20 9 63)"
+        fill={body}
+        stroke="#3D2230"
+        strokeWidth="2.6"
+      />
+      <ellipse
+        cx="91"
+        cy="63"
+        rx="5"
+        ry="8"
+        transform="rotate(-20 91 63)"
+        fill={body}
+        stroke="#3D2230"
+        strokeWidth="2.6"
+      />
+    </svg>
+  );
+}
+
 export function Sparkle({ className, fill }: { className?: string; fill: string }) {
   return (
     <svg className={className} width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">

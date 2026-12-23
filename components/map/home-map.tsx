@@ -2,7 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { deleteMemory } from "@/app/actions/memories";
+import { deleteMemory, getMemoryDetail } from "@/app/actions/memories";
 import { LogoMark } from "@/components/auth/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import type {
@@ -14,12 +14,19 @@ import type {
 } from "@/lib/map/types";
 import { summarizeJourney } from "@/lib/map/summary";
 import type { PlaceSearchResult } from "@/lib/search/types";
+import { ConnectionStatusProvider } from "./connection-status";
 import { DeleteConfirmation } from "./delete-confirmation";
+import { EmptyMapState } from "./empty-map-state";
 import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
+import {
+  MemoryDetailError,
+  MemoryDetailSkeleton,
+} from "./memory-detail-skeleton";
 import { MemoryDetail } from "./memory-detail";
 import { MemoryForm } from "./memory-form";
 import { PlaceSearch } from "./place-search";
+import { SaveToast } from "./save-toast";
 
 interface HomeMapProps {
   marks: JourneyMark[];
@@ -28,14 +35,36 @@ interface HomeMapProps {
 
 type FormMode = { type: "create" } | { type: "edit"; mark: JourneyMark };
 
+type DetailState =
+  | { status: "idle" }
+  | { status: "loading"; id: string }
+  | { status: "ready"; mark: JourneyMark }
+  | { status: "error"; id: string; error: string };
+
+interface SavedToastState {
+  markId: string;
+  key: number;
+}
+
 const EMPTY_FORM_VALUES: MemoryFormValues = {
   nama_lokasi: "",
   tanggal_kunjungan: "",
   cerita: "",
 };
 
-export function HomeMap({ marks, currentUserId }: HomeMapProps) {
+export function HomeMap(props: HomeMapProps) {
+  return (
+    <ConnectionStatusProvider>
+      <HomeMapContent {...props} />
+    </ConnectionStatusProvider>
+  );
+}
+
+function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [detailState, setDetailState] = useState<DetailState>({
+    status: "idle",
+  });
   const [draft, setDraft] = useState<DraftPin | null>(null);
   const [focus, setFocus] = useState<MapFocus | null>(null);
   const [manualHint, setManualHint] = useState(false);
@@ -46,11 +75,30 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   const [locationSource, setLocationSource] = useState<LocationSource | null>(
     null,
   );
+  const [savedToast, setSavedToast] = useState<SavedToastState | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const pendingFocusRef = useRef<string | null>(null);
+  const detailRequestRef = useRef(0);
+  const toastKeyRef = useRef(0);
   const summary = useMemo(() => summarizeJourney(marks), [marks]);
-  const selectedMark =
-    marks.find((mark) => mark.id === selectedId) ?? null;
+
+  const detailError =
+    selectedId !== null &&
+    detailState.status === "error" &&
+    detailState.id === selectedId
+      ? detailState.error
+      : null;
+  const fetchedMark =
+    selectedId !== null &&
+    detailState.status === "ready" &&
+    detailState.mark.id === selectedId
+      ? detailState.mark
+      : null;
+  const selectedMark = fetchedMark
+    ? (marks.find((mark) => mark.id === selectedId) ?? fetchedMark)
+    : null;
+  const detailLoading =
+    selectedId !== null && !fetchedMark && detailError === null;
 
   useEffect(() => {
     if (selectedId !== null) return;
@@ -71,8 +119,33 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     pin?.closest<HTMLElement>(".leaflet-marker-icon")?.focus();
   }, [selectedId]);
 
+  async function loadMemoryDetail(id: string) {
+    const requestId = ++detailRequestRef.current;
+    setDetailState({ status: "loading", id });
+
+    try {
+      const result = await getMemoryDetail(id);
+      if (detailRequestRef.current !== requestId) return;
+
+      if (result.ok) {
+        setDetailState({ status: "ready", mark: result.mark });
+      } else {
+        setDetailState({ status: "error", id, error: result.error });
+      }
+    } catch {
+      if (detailRequestRef.current !== requestId) return;
+      setDetailState({
+        status: "error",
+        id,
+        error: "Tidak ada koneksi. Kenangan belum bisa dimuat.",
+      });
+    }
+  }
+
   function handleSelectPlace(place: PlaceSearchResult) {
     setSelectedId(null);
+    setDetailState({ status: "idle" });
+    detailRequestRef.current += 1;
     setDraft({ lat: place.lat, lng: place.lng });
     setFocus({ lat: place.lat, lng: place.lng, key: Date.now() });
     setManualHint(false);
@@ -84,6 +157,8 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
 
   function handleManualPlace() {
     setSelectedId(null);
+    setDetailState({ status: "idle" });
+    detailRequestRef.current += 1;
     if (formMode) {
       setManualHint(false);
       return;
@@ -94,6 +169,8 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
 
   function handleMapClick(lat: number, lng: number) {
     setSelectedId(null);
+    setDetailState({ status: "idle" });
+    detailRequestRef.current += 1;
     setDraft({ lat, lng });
     setManualHint(false);
     if (formMode) setLocationSource("map");
@@ -106,19 +183,29 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
 
   function handleSelectMark(id: string, element: HTMLElement | null) {
     if (formMode) return;
+    if (selectedId === id && detailState.status === "ready") return;
     openerRef.current =
       element ?? (document.activeElement as HTMLElement | null);
     setSelectedId(id);
     setFocus(null);
+    void loadMemoryDetail(id);
+  }
+
+  function handleRetryDetail() {
+    if (selectedId) void loadMemoryDetail(selectedId);
   }
 
   function handleCloseDetail() {
     pendingFocusRef.current = selectedId;
+    detailRequestRef.current += 1;
     setSelectedId(null);
+    setDetailState({ status: "idle" });
   }
 
   function handleOpenCreate() {
+    detailRequestRef.current += 1;
     setSelectedId(null);
+    setDetailState({ status: "idle" });
     setFormMode({ type: "create" });
     setFormValues(EMPTY_FORM_VALUES);
     setDraft(null);
@@ -127,7 +214,9 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
   }
 
   function handleOpenEdit(mark: JourneyMark) {
+    detailRequestRef.current += 1;
     setSelectedId(null);
+    setDetailState({ status: "idle" });
     setFormMode({ type: "edit", mark });
     setFormValues({
       nama_lokasi: mark.nama_lokasi,
@@ -147,8 +236,23 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     setManualHint(false);
   }
 
-  function handleFormSaved() {
+  function handleFormSaved(markId?: string) {
     handleCloseForm();
+    if (!markId) return;
+    toastKeyRef.current += 1;
+    setSavedToast({ markId, key: toastKeyRef.current });
+  }
+
+  function handleViewSaved() {
+    if (!savedToast) return;
+    const markId = savedToast.markId;
+    setSavedToast(null);
+    handleSelectMark(markId, null);
+    openerRef.current = null;
+  }
+
+  function handleDismissToast() {
+    setSavedToast(null);
   }
 
   function handleRequestDelete(mark: JourneyMark) {
@@ -167,8 +271,10 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
     const result = await deleteMemory(deleteTarget.id);
     if (result.ok) {
       pendingFocusRef.current = null;
+      detailRequestRef.current += 1;
       setDeleteTarget(null);
       setSelectedId(null);
+      setDetailState({ status: "idle" });
     }
 
     return result;
@@ -222,9 +328,15 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
         </div>
       </div>
 
-      <div className="absolute inset-x-3 bottom-3 z-[1100] md:bottom-4 md:left-4 md:right-auto">
-        <JourneySummaryCard summary={summary} />
-      </div>
+      {marks.length > 0 ? (
+        <div className="absolute inset-x-3 bottom-3 z-[1100] md:bottom-4 md:left-4 md:right-auto">
+          <JourneySummaryCard summary={summary} />
+        </div>
+      ) : null}
+
+      {marks.length === 0 && !formMode && !manualHint && !draft ? (
+        <EmptyMapState onCreate={handleOpenCreate} />
+      ) : null}
 
       {manualHint && !formMode ? (
         <div
@@ -236,6 +348,19 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           </p>
         </div>
       ) : null}
+
+      {selectedId !== null && detailLoading && !formMode ? (
+        <MemoryDetailSkeleton />
+      ) : null}
+
+      {selectedId !== null && detailError && !formMode ? (
+        <MemoryDetailError
+          message={detailError}
+          onRetry={handleRetryDetail}
+          onClose={handleCloseDetail}
+        />
+      ) : null}
+
       {selectedMark && !formMode ? (
         <MemoryDetail
           key={selectedMark.id}
@@ -276,6 +401,15 @@ export function HomeMap({ marks, currentUserId }: HomeMapProps) {
           locationSource={locationSource}
           onClose={handleCloseForm}
           onSaved={handleFormSaved}
+        />
+      ) : null}
+
+      {savedToast ? (
+        <SaveToast
+          key={savedToast.key}
+          markId={savedToast.markId}
+          onView={handleViewSaved}
+          onDismiss={handleDismissToast}
         />
       ) : null}
     </>

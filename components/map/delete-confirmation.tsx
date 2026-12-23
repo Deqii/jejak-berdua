@@ -3,6 +3,7 @@
 import { Trash2, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { HeartDoodle } from "@/components/auth/artwork";
+import { useConnectionStatus } from "@/components/map/connection-status";
 import type { MemoryActionResult } from "@/lib/map/types";
 
 interface DeleteConfirmationProps {
@@ -33,6 +34,8 @@ export function DeleteConfirmation({
   const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<Element | null>(null);
+  const connection = useConnectionStatus();
+  const connectionErrorIdRef = useRef<number | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -79,6 +82,13 @@ export function DeleteConfirmation({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [deleting, onCancel]);
 
+  useEffect(() => {
+    return () => {
+      const id = connectionErrorIdRef.current;
+      if (id !== null) connection?.clearError(id);
+    };
+  }, [connection]);
+
   async function handleConfirm() {
     setDeleting(true);
     setError(null);
@@ -88,10 +98,19 @@ export function DeleteConfirmation({
       if (!result.ok) {
         setError(result.error ?? "Kenangan belum terhapus. Coba lagi.");
         setDeleting(false);
+        return;
       }
+      const id = connectionErrorIdRef.current;
+      if (id !== null) {
+        connection?.clearError(id);
+        connectionErrorIdRef.current = null;
+      }
+      setDeleting(false);
     } catch {
       setError("Tidak ada koneksi. Kenangan belum terhapus.");
       setDeleting(false);
+      connectionErrorIdRef.current =
+        connection?.reportError(() => handleConfirm()) ?? null;
     }
   }
 

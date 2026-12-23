@@ -54,6 +54,10 @@ export interface MemoryActionResult {
   error?: string;
 }
 
+export type MemoryDetailResult =
+  | { ok: true; mark: JourneyMark }
+  | { ok: false; error: string };
+
 export interface MapFocus {
   lat: number;
   lng: number;
