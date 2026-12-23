@@ -8,8 +8,15 @@ import {
   Triangle,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type TouchEvent,
+} from "react";
 import { deletePhoto } from "@/app/actions/memories";
+import { useConnectionStatus } from "@/components/map/connection-status";
 import type { MemoryPhoto } from "@/lib/map/types";
 
 interface PhotoGalleryProps {
@@ -49,11 +56,20 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const cancelDeleteRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const connection = useConnectionStatus();
+  const connectionErrorIdRef = useRef<number | null>(null);
 
   const total = photos.length;
   const activeIndex = total === 0 ? 0 : Math.min(selectedIndex, total - 1);
   const activePhoto = total > 0 ? photos[activeIndex] : null;
   const caption = activePhoto ? captionOf(activePhoto, activeIndex) : "";
+
+  useEffect(() => {
+    return () => {
+      const id = connectionErrorIdRef.current;
+      if (id !== null) connection?.clearError(id);
+    };
+  }, [connection]);
 
   function goTo(index: number) {
     if (total === 0) return;
@@ -91,10 +107,17 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
       setDeleting(false);
       setConfirmingDelete(false);
       setSelectedIndex((prev) => Math.max(0, Math.min(prev, total - 2)));
+      const connectionId = connectionErrorIdRef.current;
+      if (connectionId !== null) {
+        connection?.clearError(connectionId);
+        connectionErrorIdRef.current = null;
+      }
       router.refresh();
     } catch {
       setDeleting(false);
       setDeleteError("Tidak ada koneksi. Foto belum terhapus.");
+      connectionErrorIdRef.current =
+        connection?.reportError(() => handleConfirmDelete()) ?? null;
     }
   }
 

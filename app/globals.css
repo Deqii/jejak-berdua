@@ -221,6 +221,40 @@
   }
 }
 
+/* Loading skeleton */
+@keyframes jb-shimmer {
+  0% {
+    background-position: -300px 0;
+  }
+  100% {
+    background-position: 300px 0;
+  }
+}
+
+@keyframes jb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jb-sk {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #ffe0e9 0, #fff3f7 50%, #ffe0e9 100%);
+  background-size: 300px 100%;
+  animation: jb-shimmer 1.4s linear infinite;
+}
+
+.jb-spin {
+  animation: jb-spin 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-sk,
+  .jb-spin {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jb-map-pin--selected .jb-map-pin__ring {
     animation: none;

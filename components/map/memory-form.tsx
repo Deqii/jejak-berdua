@@ -20,6 +20,7 @@ import {
 import { createMemory, updateMemory } from "@/app/actions/memories";
 import { HeartDoodle } from "@/components/auth/artwork";
 import { PhotoUploadField } from "@/components/map/photo-upload-field";
+import { useConnectionStatus } from "@/components/map/connection-status";
 import {
   MAX_PHOTOS_PER_MEMORY,
   getNextPhotoOrder,
@@ -42,7 +43,7 @@ interface MemoryFormProps {
   draft: DraftPin | null;
   locationSource: LocationSource | null;
   onClose: () => void;
-  onSaved: () => void;
+  onSaved: (markId?: string) => void;
 }
 
 type FieldErrors = {
@@ -117,6 +118,9 @@ export function MemoryForm({
   const [photoError, setPhotoError] = useState<string | null>(null);
   const [savedMarkId, setSavedMarkId] = useState<string | null>(null);
   const photoItemsRef = useRef<PhotoUploadItem[]>([]);
+  const connection = useConnectionStatus();
+  const connectionErrorIdRef = useRef<number | null>(null);
+  const handleSaveRef = useRef<() => Promise<void>>(async () => {});
 
   const isEdit = mode === "edit";
   const busy = saving || uploading;
@@ -136,6 +140,30 @@ export function MemoryForm({
       );
     };
   }, []);
+
+  useEffect(() => {
+    handleSaveRef.current = () => handleSave();
+  });
+
+  useEffect(() => {
+    return () => {
+      const id = connectionErrorIdRef.current;
+      if (id !== null) connection?.clearError(id);
+    };
+  }, [connection]);
+
+  function clearConnectionFailure() {
+    const id = connectionErrorIdRef.current;
+    if (id !== null) {
+      connection?.clearError(id);
+      connectionErrorIdRef.current = null;
+    }
+  }
+
+  function reportConnectionFailure(retry: () => void | Promise<void>) {
+    const id = connection?.reportError(retry) ?? null;
+    connectionErrorIdRef.current = id;
+  }
 
   function updateField(field: keyof MemoryFormValues, value: string) {
     onChange({ [field]: value });
@@ -274,8 +302,9 @@ export function MemoryForm({
 
     const ok = await runPhotoUploads(markId);
     if (ok) {
+      clearConnectionFailure();
       router.refresh();
-      onSaved();
+      onSaved(markId);
     }
   }
 
@@ -361,8 +390,9 @@ export function MemoryForm({
         if (!ok) return;
       }
 
+      clearConnectionFailure();
       router.refresh();
-      onSaved();
+      onSaved(markId);
     } catch {
       setErrors({
         form:
@@ -372,6 +402,7 @@ export function MemoryForm({
       });
       setSaving(false);
       setUploading(false);
+      reportConnectionFailure(() => handleSaveRef.current());
     }
   }
 
