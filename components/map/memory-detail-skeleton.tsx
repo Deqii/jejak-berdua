@@ -1,10 +1,10 @@
 "use client";
 
 import { LoaderCircle, RotateCcw, X } from "lucide-react";
-import { Mascot } from "@/components/auth/artwork";
+import { Mascot } from "@/components/artwork";
 
 const SHELL =
-  "absolute inset-x-0 bottom-0 z-[1200] flex max-h-[85dvh] flex-col gap-2.5 overflow-y-auto rounded-t-jb-xl border-2 border-b-0 border-white bg-jb-paper px-4 pt-2 pb-4 shadow-jb-lg md:top-24 md:right-4 md:bottom-4 md:left-auto md:max-h-none md:w-[464px] md:rounded-jb-xl md:border-b-2 md:px-6 md:py-5";
+  "absolute inset-x-0 bottom-0 z-[1200] flex max-h-[85dvh] flex-col gap-2.5 overflow-y-auto rounded-t-jb-xl border-2 border-b-0 border-jb-white bg-jb-paper px-4 pt-2 pb-4 shadow-jb-lg md:top-24 md:right-4 md:bottom-4 md:left-auto md:max-h-none md:w-[464px] md:rounded-jb-xl md:border-b-2 md:px-6 md:py-5";
 
 export function MemoryDetailSkeleton() {
   return (
@@ -33,7 +33,7 @@ export function MemoryDetailSkeleton() {
       <div aria-hidden="true" className="jb-sk h-8 w-[68%] flex-none" />
 
       <div aria-hidden="true" className="flex gap-4">
-        <div className="w-[128px] flex-none -rotate-2 rounded-jb-sm bg-white p-2.5 pb-7 shadow-jb-md">
+        <div className="w-[128px] flex-none -rotate-2 rounded-jb-sm bg-jb-white p-2.5 pb-7 shadow-jb-md">
           <div className="jb-sk h-[106px] w-full" />
           <div className="jb-sk mx-auto mt-2 h-2.5 w-16" />
         </div>
@@ -98,7 +98,7 @@ export function MemoryDetailError({
           type="button"
           onClick={onClose}
           aria-label="Tutup detail"
-          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
         >
           <X aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -115,7 +115,7 @@ export function MemoryDetailError({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[15px] leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
+          className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-5 font-display text-[15px] leading-none font-semibold text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
         >
           <RotateCcw aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
           Coba lagi

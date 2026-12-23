@@ -2,7 +2,7 @@
 
 import { Trash2, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { HeartDoodle } from "@/components/auth/artwork";
+import { HeartDoodle } from "@/components/artwork";
 import { useConnectionStatus } from "@/components/map/connection-status";
 import type { MemoryActionResult } from "@/lib/map/types";
 
@@ -127,10 +127,10 @@ export function DeleteConfirmation({
         aria-modal="true"
         aria-labelledby="delete-confirm-title"
         aria-describedby="delete-confirm-body"
-        className="w-full max-w-[400px] rounded-jb-xl border-2 border-white bg-jb-paper px-5 pt-5 pb-5 shadow-jb-lg"
+        className="w-full max-w-[400px] rounded-jb-xl border-2 border-jb-white bg-jb-paper px-5 pt-5 pb-5 shadow-jb-lg"
       >
         <div className="flex items-start gap-3">
-          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-blush-100">
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-2 border-jb-white bg-jb-blush-100">
             <HeartDoodle className="h-7 w-7" variant="rose" />
           </span>
           <div className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export function DeleteConfirmation({
             type="button"
             onClick={onCancel}
             disabled={deleting}
-            className="inline-flex h-[52px] flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white px-6 font-display text-[17px] leading-none font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-[52px] flex-none items-center justify-center rounded-full border-2 border-jb-line bg-jb-white px-6 font-display text-[17px] leading-none font-semibold text-jb-cocoa-900 shadow-jb-secondary transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
           >
             Batal
           </button>
@@ -181,7 +181,7 @@ export function DeleteConfirmation({
             type="button"
             onClick={handleConfirm}
             disabled={deleting}
-            className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-danger bg-jb-danger px-5 font-display text-[17px] leading-none font-semibold text-white shadow-[0_4px_0_#7F1630] transition-colors hover:bg-jb-danger-dark hover:border-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex h-[52px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-danger bg-jb-danger px-5 font-display text-[17px] leading-none font-semibold text-jb-white shadow-jb-danger transition-colors hover:bg-jb-danger-dark hover:border-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-70"
           >
             <Trash2 aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
             {deleting ? "Menghapus…" : "Ya, hapus"}

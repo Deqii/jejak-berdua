@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import {
+  HEART_PATH,
   HeartDoodle,
   LogoMark,
   MascotPair,
+  PinGlyph,
   PolaroidScene,
   Sparkle,
-} from "@/components/auth/artwork";
+} from "@/components/artwork";
 
 type AuthCardLayoutProps = {
   headingId: string;
@@ -18,7 +20,7 @@ const polaroids = [
   {
     caption: "bangun pagi",
     scene: "bromo" as const,
-    tape: "#FFE08A",
+    tape: "var(--color-jb-butter)",
     tapeRotate: -3,
     style: { left: "calc(50% - 560px)", top: 130, transform: "rotate(-8deg)" },
     float: true,
@@ -26,7 +28,7 @@ const polaroids = [
   {
     caption: "kita berdua",
     scene: "duo" as const,
-    tape: "#FFC8D8",
+    tape: "var(--color-jb-blush-200)",
     tapeRotate: 4,
     style: { left: "calc(50% - 520px)", top: 560, transform: "rotate(5deg)" },
     float: false,
@@ -34,7 +36,7 @@ const polaroids = [
   {
     caption: "sunset lagi",
     scene: "uluwatu" as const,
-    tape: "#E6DDFF",
+    tape: "var(--color-jb-lavender)",
     tapeRotate: -2,
     style: { left: "calc(50% + 360px)", top: 110, transform: "rotate(7deg)" },
     float: false,
@@ -42,7 +44,7 @@ const polaroids = [
   {
     caption: "naik kapal",
     scene: "labuan" as const,
-    tape: "#FFE08A",
+    tape: "var(--color-jb-butter)",
     tapeRotate: 3,
     style: { left: "calc(50% + 330px)", top: 580, transform: "rotate(-6deg)" },
     float: true,
@@ -89,17 +91,17 @@ export function AuthCardLayout({
             variant="rose"
             className="absolute left-[calc(50%+260px)] top-[800px] h-6 w-6"
           />
-          <Sparkle className="absolute left-[calc(50%-290px)] top-[330px]" fill="#F5C94D" />
-          <Sparkle className="absolute left-[calc(50%+290px)] top-[330px]" fill="#F5C94D" />
+          <Sparkle className="absolute left-[calc(50%-290px)] top-[330px]" />
+          <Sparkle className="absolute left-[calc(50%+290px)] top-[330px]" />
           <Sparkle
             className="absolute left-[calc(50%+120px)] top-[56px] h-4 w-4"
-            fill="#B9A6F5"
+            tone="lavender"
           />
 
           {polaroids.map((polaroid) => (
             <figure
               key={polaroid.caption}
-              className={`absolute m-0 w-[200px] rounded-[6px] bg-white p-[10px] pb-[38px] shadow-jb-lg ${
+              className={`absolute m-0 w-[200px] rounded-[6px] bg-jb-white p-[10px] pb-[38px] shadow-jb-lg ${
                 polaroid.float ? "animate-jb-float" : ""
               }`}
               style={polaroid.style}
@@ -140,35 +142,32 @@ export function AuthCardLayout({
               <path
                 d="M-50.9 524.4Q78.4 455.3 195.3 543.7M195.3 543.7Q263.5 508.3 324.2 555.4M324.2 555.4Q392.0 566.9 410 633.3M410 633.3Q446.2 586.3 504 599.5M504 599.5Q696.4 509.6 888.8 599.6"
                 fill="none"
-                stroke="#E0457A"
+                stroke="var(--color-jb-rose-500)"
                 strokeWidth="4"
                 strokeLinecap="round"
                 strokeDasharray="0.1 10"
               />
-              <svg x="255.1" y="522.4" width="13" height="13" viewBox="0 0 24 24">
-                <path
-                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                  fill="#F27A9E"
-                  stroke="#F27A9E"
-                  strokeWidth="1.5"
-                />
-              </svg>
-              <svg x="373.1" y="574.1" width="13" height="13" viewBox="0 0 24 24">
-                <path
-                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                  fill="#F27A9E"
-                  stroke="#F27A9E"
-                  strokeWidth="1.5"
-                />
-              </svg>
-              <svg x="445.1" y="594.9" width="13" height="13" viewBox="0 0 24 24">
-                <path
-                  d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                  fill="#F27A9E"
-                  stroke="#F27A9E"
-                  strokeWidth="1.5"
-                />
-              </svg>
+              {[
+                [255.1, 522.4],
+                [373.1, 574.1],
+                [445.1, 594.9],
+              ].map(([x, y]) => (
+                <svg
+                  key={`${x}-${y}`}
+                  x={x}
+                  y={y}
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d={HEART_PATH}
+                    fill="var(--color-jb-rose-400)"
+                    stroke="var(--color-jb-rose-400)"
+                    strokeWidth="1.5"
+                  />
+                </svg>
+              ))}
             </g>
           </svg>
 
@@ -179,35 +178,17 @@ export function AuthCardLayout({
               style={{ left: pin.left, top: pin.top, height: 88 }}
             >
               <span
-                className="absolute left-[49px] h-[7px] w-[22px] rounded-full bg-[rgba(61,34,48,.3)]"
+                className="absolute left-[49px] h-[7px] w-[22px] rounded-full bg-jb-pin-shadow"
                 style={{ top: pin.shadowTop }}
               />
-              <svg
-                width="42"
-                height="58"
-                className="absolute left-[39px]"
-                style={{ top: pin.pinTop }}
-                viewBox="-21 -53 42 58"
-              >
-                <path
-                  d="M0 0C-3 -6 -17 -17 -17 -31A17 17 0 1 1 17 -31C17 -17 3 -6 0 0Z"
-                  fill="#E0457A"
-                  stroke="#fff"
-                  strokeWidth="3.5"
-                  strokeLinejoin="round"
-                />
-                <g transform="translate(-8 -39) scale(.667)">
-                  <path
-                    d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"
-                    fill="#fff"
-                    stroke="#fff"
-                    strokeWidth="1.4"
-                    strokeLinejoin="round"
-                  />
-                </g>
-              </svg>
               <span
-                className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-jb-blush-200 bg-white px-3 font-hand text-[19px] font-bold leading-[22px] text-jb-cocoa-900"
+                className="absolute left-[39px] block"
+                style={{ top: pin.pinTop }}
+              >
+                <PinGlyph variant="normal" width={42} height={58} />
+              </span>
+              <span
+                className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-jb-blush-200 bg-jb-white px-3 font-hand text-[19px] font-bold leading-[22px] text-jb-cocoa-900"
                 style={{ top: pin.labelTop, height: 26 }}
               >
                 {pin.label}
@@ -218,7 +199,7 @@ export function AuthCardLayout({
       </div>
 
       <header className="absolute left-1/2 top-3 z-20 -translate-x-1/2 md:left-4 md:top-4 md:translate-x-0">
-        <div className="flex h-12 items-center gap-2 rounded-full border-2 border-white bg-jb-paper px-[18px] pl-3.5 shadow-jb-md md:h-14 md:gap-2.5 md:px-5 md:pl-4">
+        <div className="flex h-12 items-center gap-2 rounded-full border-2 border-jb-white bg-jb-paper px-[18px] pl-3.5 shadow-jb-md md:h-14 md:gap-2.5 md:px-5 md:pl-4">
           <LogoMark width={21} height={29} className="md:hidden" />
           <LogoMark width={25} height={34} className="hidden md:block" />
           <span className="whitespace-nowrap font-display text-[19px] font-bold leading-none text-jb-cocoa-900 md:text-[22px]">
@@ -230,7 +211,7 @@ export function AuthCardLayout({
       <main className="relative z-10 -mt-[10px] flex flex-1 flex-col md:mt-0 md:min-h-dvh md:flex-row md:items-center md:justify-center md:p-4">
         <section
           aria-labelledby={headingId}
-          className="relative flex-1 rounded-t-[32px] border-2 border-b-0 border-white bg-jb-paper px-6 pb-7 pt-14 shadow-[0_-12px_32px_rgba(94,40,66,.18)] md:mx-auto md:mt-[60px] md:w-[440px] md:max-w-full md:flex-none md:rounded-[32px] md:border-b-2 md:px-9 md:pb-8 md:pt-14 md:shadow-jb-lg"
+          className="relative flex-1 rounded-t-[32px] border-2 border-b-0 border-jb-white bg-jb-paper px-6 pb-7 pt-14 shadow-jb-sheet md:mx-auto md:mt-[60px] md:w-[440px] md:max-w-full md:flex-none md:rounded-[32px] md:border-b-2 md:px-9 md:pb-8 md:pt-14 md:shadow-jb-lg"
         >
           <MascotPair className="absolute -top-[82px] left-1/2 -ml-[95px] md:-top-20" />
           <h1

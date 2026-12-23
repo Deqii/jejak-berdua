@@ -2,7 +2,7 @@
 
 import { CalendarHeart, Images, Pencil, Trash2, X } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { HeartDoodle } from "@/components/auth/artwork";
+import { HeartDoodle } from "@/components/artwork";
 import { formatTanggal } from "@/lib/map/date";
 import type { JourneyMark } from "@/lib/map/types";
 import { PhotoGallery } from "./photo-gallery";
@@ -50,7 +50,7 @@ export function MemoryDetail({
       role="dialog"
       aria-modal="false"
       aria-label={`Detail kenangan ${mark.nama_lokasi}`}
-      className="absolute inset-x-0 bottom-0 z-[1200] flex max-h-[85dvh] flex-col gap-2.5 overflow-y-auto rounded-t-jb-xl border-2 border-b-0 border-white bg-jb-paper px-4 pt-2 pb-4 shadow-jb-lg md:top-24 md:right-4 md:bottom-4 md:left-auto md:max-h-none md:w-[464px] md:rounded-jb-xl md:border-b-2 md:px-6 md:py-5"
+      className="absolute inset-x-0 bottom-0 z-[1200] flex max-h-[85dvh] flex-col gap-2.5 overflow-y-auto rounded-t-jb-xl border-2 border-b-0 border-jb-white bg-jb-paper px-4 pt-2 pb-4 shadow-jb-lg md:top-24 md:right-4 md:bottom-4 md:left-auto md:max-h-none md:w-[464px] md:rounded-jb-xl md:border-b-2 md:px-6 md:py-5"
     >
       <div
         aria-hidden="true"
@@ -76,7 +76,7 @@ export function MemoryDetail({
           type="button"
           onClick={onClose}
           aria-label="Tutup detail"
-          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
         >
           <X aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -99,7 +99,7 @@ export function MemoryDetail({
       </section>
 
       <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-2">
-        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-white bg-jb-blush-100">
+        <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-jb-white bg-jb-blush-100">
           <HeartDoodle className="h-4 w-4" variant="rose" />
         </span>
         <span className="min-w-0 flex-1 font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500">
@@ -109,7 +109,7 @@ export function MemoryDetail({
           type="button"
           onClick={onEdit}
           aria-label="Edit kenangan"
-          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-line bg-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-line bg-jb-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 shadow-jb-secondary transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
         >
           <Pencil aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
           Edit
@@ -118,7 +118,7 @@ export function MemoryDetail({
           type="button"
           onClick={onDelete}
           aria-label="Hapus kenangan"
-          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-danger px-4 font-display text-[15px] leading-none font-semibold text-white shadow-[0_3px_0_#7F1630] transition-colors hover:border-jb-danger-dark hover:bg-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
+          className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-danger px-4 font-display text-[15px] leading-none font-semibold text-jb-white shadow-jb-danger transition-colors hover:border-jb-danger-dark hover:bg-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
         >
           <Trash2 aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
           Hapus

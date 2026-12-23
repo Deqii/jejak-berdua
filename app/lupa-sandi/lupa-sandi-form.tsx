@@ -63,7 +63,7 @@ export function LupaSandiForm() {
         </p>
         <a
           href="/masuk"
-          className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+          className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-jb-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
         >
           <ArrowLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
           Kembali ke masuk
@@ -115,7 +115,7 @@ export function LupaSandiForm() {
             }}
             aria-invalid={emailError ? true : undefined}
             aria-describedby={emailError ? "email-error" : undefined}
-            className={`h-[52px] w-full rounded-jb-lg border-2 bg-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 placeholder:text-jb-cocoa-500 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none ${
+            className={`h-[52px] w-full rounded-jb-lg border-2 bg-jb-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 placeholder:text-jb-cocoa-500 focus:border-jb-cocoa-900 focus:shadow-jb-focus focus:outline-none ${
               emailError ? "border-jb-danger" : "border-jb-line"
             }`}
           />
@@ -130,7 +130,7 @@ export function LupaSandiForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-jb-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? "Mengirim…" : "Kirim tautan pemulihan"}
       </button>

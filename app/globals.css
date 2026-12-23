@@ -29,6 +29,30 @@
   --color-jb-land: #FFF1E0;
   --color-jb-danger: #B3213F;
   --color-jb-danger-dark: #7F1630;
+  /* Illustration, mascot, and decorative palette */
+  --color-jb-white: #FFFFFF;
+  --color-jb-mascot-pink: #FFC2D4;
+  --color-jb-mascot-blush: #FF8FB0;
+  --color-jb-mascot-leaf: #5FBF9C;
+  --color-jb-mascot-tear: #7FB8E8;
+  --color-jb-ground: rgb(61 34 48 / 0.16);
+  --color-jb-pin-shadow: rgb(61 34 48 / 0.30);
+  --color-jb-draft-ring: rgb(61 34 48 / 0.40);
+  --color-jb-selected-glow: rgb(224 69 122 / 0.16);
+  --color-jb-draft-glow: rgb(245 201 77 / 0.25);
+  --color-jb-scene-sand: #FFE3C8;
+  --color-jb-scene-hill: #CDBDF5;
+  --color-jb-scene-hill-deep: #9C86D6;
+  --color-jb-scene-peak: #7B5EA7;
+  --color-jb-scene-dusk: #5A3E6B;
+  --color-jb-scene-blush: #FFD6E2;
+  --color-jb-scene-coral: #FFB5A0;
+  --color-jb-scene-peach: #FFD1A8;
+  --color-jb-scene-dawn: #CDEBFF;
+  --color-jb-scene-sea: #5BB5E0;
+  --color-jb-scene-leaf: #8FCFA0;
+  --color-jb-scene-leaf-deep: #6BB88A;
+  --color-jb-scene-boat: #C98B5E;
 
   /* Radius */
   --radius-jb-sm: 6px;
@@ -37,12 +61,19 @@
   --radius-jb-20: 20px;
   --radius-jb-24: 24px;
   --radius-jb-xl: 28px;
+  --radius-jb-nav: 36px;
 
   /* Shadows (base color rgb 94 40 66) */
   --shadow-jb-sm: 0 2px 6px rgb(94 40 66 / 0.10);
   --shadow-jb-md: 0 8px 20px rgb(94 40 66 / 0.14);
   --shadow-jb-lg: 0 18px 44px rgb(94 40 66 / 0.20);
   --shadow-jb-press: 0 4px 0 #A61E4D;
+  --shadow-jb-secondary: 0 3px 0 #FFC8D8;
+  --shadow-jb-danger: 0 4px 0 #7F1630;
+  --shadow-jb-focus: 0 0 0 4px #FFC8D8;
+  --shadow-jb-selected: 0 0 0 2px #C92A63;
+  --shadow-jb-up: 0 -8px 24px rgb(94 40 66 / 0.10);
+  --shadow-jb-sheet: 0 -12px 32px rgb(94 40 66 / 0.18);
 
   /* Ambient motion */
   --animate-jb-float: jb-float 4s ease-in-out infinite;
@@ -85,7 +116,7 @@
 
 @media (max-width: 767px) {
   .leaflet-bottom.leaflet-right {
-    bottom: 68px;
+    bottom: 76px;
   }
 }
 
@@ -113,7 +144,7 @@
   align-items: center;
   border: 2px solid var(--color-jb-blush-200);
   border-radius: 999px;
-  background: #fff;
+  background: var(--color-jb-white);
   font: 700 19px/22px var(--font-hand);
   white-space: nowrap;
 }
@@ -131,7 +162,7 @@
 .jb-map-pin__ground {
   position: absolute;
   border-radius: 50%;
-  background: rgb(61 34 48 / 0.3);
+  background: var(--color-jb-pin-shadow);
 }
 
 .jb-map-pin--normal .jb-map-pin__svg {
@@ -185,7 +216,7 @@
   width: 42px;
   height: 17px;
   border: 2px dashed var(--color-jb-cocoa-900);
-  background: rgb(245 201 77 / 0.25);
+  background: var(--color-jb-draft-glow);
 }
 
 .jb-map-pin--draft .jb-map-pin__draft-ring {
@@ -195,7 +226,7 @@
   width: 42px;
   height: 17px;
   border-radius: 50%;
-  border: 2px dashed rgb(61 34 48 / 0.4);
+  border: 2px dashed var(--color-jb-draft-ring);
 }
 
 .jb-map-pin-icon:focus-visible .jb-map-pin__svg {
@@ -239,7 +270,12 @@
 
 .jb-sk {
   border-radius: 8px;
-  background: linear-gradient(90deg, #ffe0e9 0, #fff3f7 50%, #ffe0e9 100%);
+  background: linear-gradient(
+    90deg,
+    var(--color-jb-blush-100) 0,
+    var(--color-jb-paper) 50%,
+    var(--color-jb-blush-100) 100%
+  );
   background-size: 300px 100%;
   animation: jb-shimmer 1.4s linear infinite;
 }

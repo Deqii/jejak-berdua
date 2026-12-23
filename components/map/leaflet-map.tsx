@@ -20,7 +20,7 @@ const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors';
 
 const TRAIL_STYLE = {
-  color: "#E0457A",
+  color: "var(--color-jb-rose-500)",
   weight: 4,
   opacity: 1,
   lineCap: "round" as const,
@@ -96,13 +96,13 @@ function FitBoundsControl({ marks }: { marks: readonly MapMark[] }) {
   }
 
   return (
-    <div ref={containerRef} className="absolute right-4 bottom-32 z-[1000] md:bottom-6">
+    <div ref={containerRef} className="absolute right-3 bottom-[224px] z-[1000] md:right-4 md:bottom-6">
       <button
         type="button"
         onClick={handleClick}
         disabled={marks.length === 0}
         aria-label="Lihat semua kenangan"
-        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-jb-paper text-jb-rose-700 shadow-jb-md hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:opacity-50"
+        className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-jb-white bg-jb-paper text-jb-rose-700 shadow-jb-md hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:opacity-50"
       >
         <LocateFixed aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
       </button>
