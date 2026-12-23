@@ -328,6 +328,15 @@ function AnimatedPinMarker({
           };
           onSelect?.(mark.id, target.getElement?.() ?? null);
         },
+        keydown(event) {
+          const original = event.originalEvent as KeyboardEvent;
+          if (original.key !== "Enter" && original.key !== " ") return;
+          original.preventDefault();
+          const target = event.target as {
+            getElement?: () => HTMLElement | null;
+          };
+          onSelect?.(mark.id, target.getElement?.() ?? null);
+        },
       }}
     />
   );
@@ -571,6 +580,7 @@ export default function LeafletMap({
           position={[draft.lat, draft.lng]}
           icon={draftIcon}
           draggable={Boolean(onDraftMove)}
+          keyboard={false}
           zIndexOffset={1500}
           alt="Pin draf, seret untuk memindahkan"
           eventHandlers={{

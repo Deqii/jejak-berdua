@@ -140,7 +140,7 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
           onChange={(event) => handleChange(event.target.value)}
           placeholder="Cari tempat di peta"
           autoComplete="off"
-          className="h-[52px] w-full rounded-full border-2 border-jb-white bg-jb-paper pr-[100px] pl-12 font-body text-base font-semibold text-jb-cocoa-900 shadow-jb-md placeholder:text-jb-cocoa-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-rose-500 md:h-14 md:pr-[108px] md:pl-[52px]"
+          className="h-[52px] w-full rounded-full border-2 border-jb-white bg-jb-paper pr-[100px] pl-12 font-body text-base font-semibold text-jb-cocoa-900 shadow-jb-md placeholder:text-jb-cocoa-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 md:h-14 md:pr-[108px] md:pl-[52px]"
         />
         <button
           type="submit"
@@ -173,7 +173,7 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
                   <button
                     type="button"
                     onClick={() => choosePlace(place)}
-                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-jb-blush-50 focus-visible:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-rose-500"
+                    className="flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-jb-blush-50 focus-visible:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
                   >
                     <MapPinPlus
                       width={20}
