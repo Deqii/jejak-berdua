@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { PHOTO_BUCKET } from "@/lib/media/photos";
 import { createClient } from "@/lib/supabase/server";
 import type { MemoryActionResult, MemoryInput } from "@/lib/map/types";
 
@@ -139,6 +140,37 @@ export async function deleteMemory(id: string): Promise<MemoryActionResult> {
     return { ok: false, error: "Sesi sudah berakhir. Silakan masuk lagi." };
   }
 
+  const { data: photoRows, error: photosError } = await supabase
+    .from("photos")
+    .select("storage_path")
+    .eq("mark_id", id);
+
+  if (photosError) {
+    console.error("Gagal memuat foto kenangan:", photosError.message);
+    return { ok: false, error: "Kenangan belum terhapus. Coba lagi." };
+  }
+
+  const storagePaths = ((photoRows ?? []) as { storage_path: string }[])
+    .map((photo) => photo.storage_path)
+    .filter((path): path is string => Boolean(path));
+
+  if (storagePaths.length > 0) {
+    const { error: storageError } = await supabase.storage
+      .from(PHOTO_BUCKET)
+      .remove(storagePaths);
+
+    if (storageError) {
+      console.error(
+        "Gagal menghapus objek foto dari storage:",
+        storageError.message,
+      );
+      return {
+        ok: false,
+        error: "Foto kenangan belum bisa dibersihkan. Coba lagi.",
+      };
+    }
+  }
+
   const { data, error } = await supabase
     .from("marks")
     .delete()
@@ -154,6 +186,75 @@ export async function deleteMemory(id: string): Promise<MemoryActionResult> {
     return {
       ok: false,
       error: "Kenangan tidak ditemukan atau tidak bisa dihapus.",
+    };
+  }
+
+  revalidatePath("/");
+  return { ok: true, id: data.id };
+}
+
+export async function deletePhoto(
+  photoId: string,
+): Promise<MemoryActionResult> {
+  if (typeof photoId !== "string" || !photoId) {
+    return { ok: false, error: "Foto tidak ditemukan." };
+  }
+
+  const supabase = await getAuthenticatedClient();
+  if (!supabase) {
+    return { ok: false, error: "Sesi sudah berakhir. Silakan masuk lagi." };
+  }
+
+  const { data: photo, error: photoError } = await supabase
+    .from("photos")
+    .select("id, storage_path")
+    .eq("id", photoId)
+    .maybeSingle();
+
+  if (photoError) {
+    console.error("Gagal memuat foto:", photoError.message);
+    return { ok: false, error: "Foto belum terhapus. Coba lagi." };
+  }
+  if (!photo) {
+    return {
+      ok: false,
+      error: "Foto tidak ditemukan atau tidak bisa dihapus.",
+    };
+  }
+
+  const storagePath = (photo as { storage_path: string | null }).storage_path;
+  if (storagePath) {
+    const { error: storageError } = await supabase.storage
+      .from(PHOTO_BUCKET)
+      .remove([storagePath]);
+
+    if (storageError) {
+      console.error(
+        "Gagal menghapus objek foto dari storage:",
+        storageError.message,
+      );
+      return {
+        ok: false,
+        error: "Foto belum bisa dibersihkan dari penyimpanan. Coba lagi.",
+      };
+    }
+  }
+
+  const { data, error } = await supabase
+    .from("photos")
+    .delete()
+    .eq("id", photoId)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    console.error("Gagal menghapus foto:", error.message);
+    return { ok: false, error: "Foto belum terhapus. Coba lagi." };
+  }
+  if (!data) {
+    return {
+      ok: false,
+      error: "Foto tidak ditemukan atau tidak bisa dihapus.",
     };
   }
 

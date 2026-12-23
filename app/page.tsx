@@ -1,10 +1,18 @@
 import { io } from "next/cache";
 import { Suspense } from "react";
 import { HomeMap } from "@/components/map/home-map";
+import { createSignedPhotoUrlMap } from "@/lib/media/photos";
 import { createClient } from "@/lib/supabase/server";
-import type { JourneyMark } from "@/lib/map/types";
+import type { JourneyMark, MemoryPhoto } from "@/lib/map/types";
 
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>;
+
+interface PhotoRow {
+  id: string;
+  storage_path: string;
+  caption: string | null;
+  urutan: number;
+}
 
 interface MarkRow {
   id: string;
@@ -15,7 +23,7 @@ interface MarkRow {
   cerita: string | null;
   created_at: string;
   created_by: string | null;
-  photos: { count: number }[] | null;
+  photos: PhotoRow[] | null;
 }
 
 interface CreatorNameRow {
@@ -52,7 +60,7 @@ async function getJourneyMarks(
   const { data, error } = await supabase
     .from("marks")
     .select(
-      "id, lat, lng, nama_lokasi, tanggal_kunjungan, cerita, created_at, created_by, photos(count)",
+      "id, lat, lng, nama_lokasi, tanggal_kunjungan, cerita, created_at, created_by, photos(id, storage_path, caption, urutan)",
     )
     .order("tanggal_kunjungan", { ascending: true });
 
@@ -69,22 +77,40 @@ async function getJourneyMarks(
         .filter((id): id is string => Boolean(id)),
     ),
   );
-  const creatorNames = await getCreatorNames(supabase, creatorIds);
+  const allPhotoPaths = rows.flatMap(
+    (row) => row.photos?.map((photo) => photo.storage_path) ?? [],
+  );
+  const [creatorNames, signedPhotoUrls] = await Promise.all([
+    getCreatorNames(supabase, creatorIds),
+    createSignedPhotoUrlMap(supabase, allPhotoPaths),
+  ]);
 
-  return rows.map((row) => ({
-    id: row.id,
-    lat: row.lat,
-    lng: row.lng,
-    nama_lokasi: row.nama_lokasi,
-    tanggal_kunjungan: row.tanggal_kunjungan,
-    photo_count: row.photos?.[0]?.count ?? 0,
-    cerita: row.cerita ?? "",
-    created_at: row.created_at,
-    created_by: row.created_by,
-    creator_name: row.created_by
-      ? (creatorNames.get(row.created_by) ?? null)
-      : null,
-  }));
+  return rows.map((row) => {
+    const photos: MemoryPhoto[] = [...(row.photos ?? [])]
+      .sort((a, b) => a.urutan - b.urutan)
+      .map((photo) => ({
+        id: photo.id,
+        caption: photo.caption,
+        urutan: photo.urutan,
+        url: signedPhotoUrls.get(photo.storage_path) ?? "",
+      }));
+
+    return {
+      id: row.id,
+      lat: row.lat,
+      lng: row.lng,
+      nama_lokasi: row.nama_lokasi,
+      tanggal_kunjungan: row.tanggal_kunjungan,
+      photo_count: photos.length,
+      photos,
+      cerita: row.cerita ?? "",
+      created_at: row.created_at,
+      created_by: row.created_by,
+      creator_name: row.created_by
+        ? (creatorNames.get(row.created_by) ?? null)
+        : null,
+    };
+  });
 }
 
 async function MapSection() {

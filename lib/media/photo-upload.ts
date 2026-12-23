@@ -1,8 +1,8 @@
 import imageCompression from "browser-image-compression";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { MAX_PHOTOS_PER_MEMORY, PHOTO_BUCKET } from "./photos";
 
-export const MAX_PHOTOS_PER_MEMORY = 20;
-export const PHOTO_BUCKET = "photos";
+export { MAX_PHOTOS_PER_MEMORY, PHOTO_BUCKET };
 
 export const COMPRESSION_OPTIONS = {
   maxSizeMB: 0.8,
