@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Fredoka, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
+import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
 const fredoka = Fredoka({
@@ -45,7 +46,7 @@ export default function RootLayout({
       className={`${fredoka.variable} ${nunito.variable} ${caveat.variable}`}
     >
       <body className="bg-jb-cream font-body text-jb-cocoa-900">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

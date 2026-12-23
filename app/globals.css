@@ -120,6 +120,16 @@
   }
 }
 
+/* Polaroid fan */
+.jb-pol {
+  transform-origin: 50% 100%;
+}
+
+.jb-pol:hover,
+.jb-pol:focus-visible {
+  z-index: 40;
+}
+
 /* Custom pins */
 .jb-map-pin-icon {
   background: transparent !important;

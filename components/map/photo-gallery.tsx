@@ -7,6 +7,7 @@ import {
   Trash2,
   Triangle,
 } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import {
   useEffect,
@@ -29,6 +30,74 @@ const TAPE_COLORS = [
   "var(--color-jb-blush-200)",
   "var(--color-jb-lavender)",
 ];
+
+type FanSlot = {
+  x: number;
+  rotate: number;
+};
+
+const FOUR_CARD_FAN: FanSlot[] = [
+  { x: -120, rotate: -10 },
+  { x: -40, rotate: -3.3 },
+  { x: 40, rotate: 3.3 },
+  { x: 120, rotate: 10 },
+];
+
+function fanSlotsFor(count: number): FanSlot[] {
+  if (count <= 1) return [{ x: 0, rotate: 0 }];
+  if (count === 2) {
+    return [
+      { x: -40, rotate: -3.3 },
+      { x: 40, rotate: 3.3 },
+    ];
+  }
+  if (count === 3) {
+    return [
+      { x: -120, rotate: -10 },
+      { x: 0, rotate: 0 },
+      { x: 120, rotate: 10 },
+    ];
+  }
+  return FOUR_CARD_FAN;
+}
+
+const fanContainerVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      delayChildren: 0.1,
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+const fanCardVariants = {
+  hidden: {
+    x: 0,
+    y: 0,
+    rotate: 0,
+    scale: 0.9,
+    opacity: 0,
+  },
+  show: (slot: FanSlot) => ({
+    x: slot.x,
+    y: 0,
+    rotate: slot.rotate,
+    scale: 1,
+    opacity: 1,
+    transition: {
+      type: "spring" as const,
+      stiffness: 160,
+      damping: 14,
+    },
+  }),
+};
+
+const FAN_HOVER_TRANSITION = {
+  type: "spring" as const,
+  stiffness: 320,
+  damping: 20,
+};
 
 function captionOf(photo: MemoryPhoto, index: number): string {
   const caption = photo.caption?.trim();
@@ -58,11 +127,24 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const connection = useConnectionStatus();
   const connectionErrorIdRef = useRef<number | null>(null);
+  const reducedMotion = useReducedMotion();
 
   const total = photos.length;
   const activeIndex = total === 0 ? 0 : Math.min(selectedIndex, total - 1);
   const activePhoto = total > 0 ? photos[activeIndex] : null;
-  const caption = activePhoto ? captionOf(activePhoto, activeIndex) : "";
+  const fanCount = Math.min(total, 4);
+  const fanSlots = fanSlotsFor(fanCount);
+  const fanStart =
+    total <= 4
+      ? 0
+      : Math.min(Math.floor(activeIndex / 4) * 4, total - fanCount);
+  const fanPhotos = photos
+    .slice(fanStart, fanStart + fanCount)
+    .map((photo, slotIndex) => ({
+      photo,
+      index: fanStart + slotIndex,
+      slot: fanSlots[slotIndex],
+    }));
 
   useEffect(() => {
     return () => {
@@ -178,56 +260,93 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
         onKeyDown={handleCarouselKeyDown}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="relative h-[204px] rounded-jb-20 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 md:h-[262px]"
+        className="relative h-[156px] rounded-jb-20 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 md:h-[196px]"
       >
-        <figure
-          style={{
-            transform: `rotate(${activeIndex % 2 === 0 ? "-2.5deg" : "2.5deg"})`,
-          }}
-          className="absolute top-[6px] left-1/2 -ml-[105px] w-[210px] rounded-jb-sm bg-jb-white px-[10px] pt-[10px] pb-[32px] shadow-jb-md transition-transform duration-200 motion-reduce:transition-none md:top-[10px] md:-ml-[130px] md:w-[260px] md:pb-[38px]"
-        >
-          {activePhoto.url ? (
-            <img
-              key={activePhoto.id}
-              src={activePhoto.url}
-              alt={altTextOf(activePhoto, activeIndex, total, placeName)}
-              loading="lazy"
-              decoding="async"
-              width={240}
-              height={192}
-              className="block aspect-[5/4] w-full rounded-[3px] bg-jb-blush-100 object-cover"
-            />
-          ) : (
-            <div
-              role="img"
-              aria-label={altTextOf(activePhoto, activeIndex, total, placeName)}
-              className="flex aspect-[5/4] w-full items-center justify-center rounded-[3px] bg-jb-blush-100 px-3 text-center font-body text-[13px] leading-[18px] font-semibold text-jb-cocoa-500"
-            >
-              Foto belum bisa dimuat
-            </div>
-          )}
-
-          <figcaption className="absolute right-2 bottom-[9px] left-2 truncate text-center font-hand text-[20px] leading-none font-bold text-jb-cocoa-700 md:text-[22px]">
-            {caption}
-          </figcaption>
-          <span
-            aria-hidden="true"
-            style={{
-              backgroundColor: TAPE_COLORS[activeIndex % TAPE_COLORS.length],
-              backgroundImage:
-                "repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0 5px, transparent 5px 10px)",
-              transform: "rotate(-3deg)",
-            }}
-            className="absolute top-[-11px] left-1/2 -ml-[35px] h-[22px] w-[70px] rounded-[3px] opacity-90 shadow-jb-sm"
-          />
-        </figure>
+        <div className="pointer-events-none absolute inset-0 flex items-start justify-center pt-4 md:pt-4">
+          <motion.div
+            className="pointer-events-auto relative h-0 w-0 scale-[0.82] md:scale-100"
+            variants={fanContainerVariants}
+            initial={reducedMotion ? false : "hidden"}
+            animate="show"
+          >
+            {fanPhotos.map(({ photo, index, slot }) => {
+              const isActive = index === activeIndex;
+              const photoCaption = captionOf(photo, index);
+              return (
+                <motion.button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => goTo(index)}
+                  aria-label={`Foto ${index + 1}: ${photoCaption}`}
+                  aria-current={isActive ? "true" : undefined}
+                  custom={slot}
+                  variants={fanCardVariants}
+                  whileHover={
+                    reducedMotion
+                      ? undefined
+                      : { y: -14, scale: 1.08, transition: FAN_HOVER_TRANSITION }
+                  }
+                  whileTap={
+                    reducedMotion
+                      ? undefined
+                      : { y: -14, scale: 1.08, transition: FAN_HOVER_TRANSITION }
+                  }
+                  whileFocus={
+                    reducedMotion
+                      ? undefined
+                      : { y: -14, scale: 1.08, transition: FAN_HOVER_TRANSITION }
+                  }
+                  className={`jb-pol absolute top-0 left-0 -ml-[75px] block w-[150px] cursor-pointer rounded-jb-sm border-0 bg-jb-white px-2 pt-2 pb-7 text-center shadow-jb-md focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 md:-ml-[90px] md:w-[180px] md:px-2.5 md:pt-2.5 md:pb-[34px] ${
+                    isActive ? "z-30" : "z-10"
+                  }`}
+                >
+                  <span className="relative block">
+                    {photo.url ? (
+                      <img
+                        src={photo.url}
+                        alt={altTextOf(photo, index, total, placeName)}
+                        loading="lazy"
+                        decoding="async"
+                        width={160}
+                        height={128}
+                        className="block aspect-[5/4] w-full rounded-[3px] bg-jb-blush-100 object-cover"
+                      />
+                    ) : (
+                      <span
+                        role="img"
+                        aria-label={altTextOf(photo, index, total, placeName)}
+                        className="flex aspect-[5/4] w-full items-center justify-center rounded-[3px] bg-jb-blush-100 px-2 text-center font-body text-xs leading-4 font-semibold text-jb-cocoa-500"
+                      >
+                        Foto belum bisa dimuat
+                      </span>
+                    )}
+                    <span className="absolute right-1.5 bottom-[8px] left-1.5 block truncate text-center font-hand text-[18px] leading-none font-bold text-jb-cocoa-700 md:bottom-[10px] md:text-[20px]">
+                      {photoCaption}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        backgroundColor:
+                          TAPE_COLORS[index % TAPE_COLORS.length],
+                        backgroundImage:
+                          "repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0 5px, transparent 5px 10px)",
+                        transform: "rotate(-3deg)",
+                      }}
+                      className="absolute top-[-10px] left-1/2 -ml-[26px] h-[18px] w-[52px] rounded-[3px] opacity-90 shadow-jb-sm md:-ml-[34px] md:h-[22px] md:w-[68px]"
+                    />
+                  </span>
+                </motion.button>
+              );
+            })}
+          </motion.div>
+        </div>
 
         <button
           type="button"
           onClick={() => goTo(activeIndex - 1)}
           disabled={total < 2}
           aria-label="Foto sebelumnya"
-          className="absolute top-[80px] left-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
+          className="absolute top-[52px] left-0 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[70px]"
         >
           <ChevronLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -236,7 +355,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           onClick={() => goTo(activeIndex + 1)}
           disabled={total < 2}
           aria-label="Foto berikutnya"
-          className="absolute top-[80px] right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
+          className="absolute top-[52px] right-0 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[70px]"
         >
           <ChevronRight aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -245,7 +364,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           onClick={handleRequestDelete}
           disabled={deleting}
           aria-label="Hapus foto"
-          className="absolute top-0 right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-danger bg-jb-white text-jb-danger shadow-jb-sm hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute top-0 right-0 z-40 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-danger bg-jb-white text-jb-danger shadow-jb-sm hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Trash2 aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
         </button>
