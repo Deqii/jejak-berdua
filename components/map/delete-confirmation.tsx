@@ -61,18 +61,30 @@ export function DeleteConfirmation({
 
       if (event.key !== "Tab") return;
 
-      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
-        FOCUSABLE,
-      );
-      if (!focusable || focusable.length === 0) return;
+      const dialog = dialogRef.current;
+      if (!dialog) return;
+
+      const focusable = dialog.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (!dialog.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+
+      if (event.shiftKey && (active === first || active === dialog)) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (!event.shiftKey && active === last) {
         event.preventDefault();
         first.focus();
       }
@@ -127,6 +139,8 @@ export function DeleteConfirmation({
         aria-modal="true"
         aria-labelledby="delete-confirm-title"
         aria-describedby="delete-confirm-body"
+        aria-busy={deleting}
+        tabIndex={-1}
         className="w-full max-w-[400px] rounded-jb-xl border-2 border-jb-white bg-jb-paper px-5 pt-5 pb-5 shadow-jb-lg"
       >
         <div className="flex items-start gap-3">

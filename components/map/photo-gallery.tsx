@@ -36,6 +36,9 @@ type FanSlot = {
   rotate: number;
 };
 
+const FOCUSABLE =
+  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
+
 const FOUR_CARD_FAN: FanSlot[] = [
   { x: -120, rotate: -10 },
   { x: -40, rotate: -3.3 },
@@ -124,6 +127,8 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const cancelDeleteRef = useRef<HTMLButtonElement>(null);
+  const deleteDialogRef = useRef<HTMLDivElement>(null);
+  const deleteTriggerRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const connection = useConnectionStatus();
   const connectionErrorIdRef = useRef<number | null>(null);
@@ -170,7 +175,57 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
     if (deleting) return;
     setConfirmingDelete(false);
     setDeleteError(null);
+    requestAnimationFrame(() => deleteTriggerRef.current?.focus());
   }
+
+  useEffect(() => {
+    if (!confirmingDelete) return;
+
+    function handleKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (!deleting) {
+          setConfirmingDelete(false);
+          setDeleteError(null);
+          requestAnimationFrame(() => deleteTriggerRef.current?.focus());
+        }
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const dialog = deleteDialogRef.current;
+      if (!dialog) return;
+
+      const focusable = dialog.querySelectorAll<HTMLElement>(FOCUSABLE);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (!dialog.contains(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+        return;
+      }
+
+      if (event.shiftKey && (active === first || active === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [confirmingDelete, deleting]);
 
   async function handleConfirmDelete() {
     if (!activePhoto || deleting) return;
@@ -188,6 +243,11 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
 
       setDeleting(false);
       setConfirmingDelete(false);
+      requestAnimationFrame(() => {
+        if (deleteTriggerRef.current?.isConnected) {
+          deleteTriggerRef.current.focus();
+        }
+      });
       setSelectedIndex((prev) => Math.max(0, Math.min(prev, total - 2)));
       const connectionId = connectionErrorIdRef.current;
       if (connectionId !== null) {
@@ -360,6 +420,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           <ChevronRight aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
         <button
+          ref={deleteTriggerRef}
           type="button"
           onClick={handleRequestDelete}
           disabled={deleting}
@@ -389,7 +450,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
               {photo.url ? (
                 <img
                   src={photo.url}
-                  alt=""
+                  alt={altTextOf(photo, index, total, placeName)}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
@@ -406,9 +467,12 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
 
       {confirmingDelete ? (
         <div
+          ref={deleteDialogRef}
           role="alertdialog"
           aria-label="Hapus foto ini?"
           aria-describedby="delete-photo-description"
+          aria-busy={deleting}
+          tabIndex={-1}
           className="rounded-jb-lg border-2 border-jb-blush-100 bg-jb-blush-50 p-3"
         >
           <p

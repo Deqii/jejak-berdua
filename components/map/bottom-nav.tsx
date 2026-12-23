@@ -14,7 +14,7 @@ export function BottomNav({ onCreate }: BottomNavProps) {
     >
       <button
         type="button"
-        aria-current="page"
+        aria-pressed="true"
         className="flex h-14 w-24 flex-col items-center justify-center gap-[3px] rounded-jb-xl bg-jb-rose-600 font-display text-[13px] leading-none font-semibold text-jb-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
       >
         <Map aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
@@ -39,6 +39,7 @@ export function BottomNav({ onCreate }: BottomNavProps) {
       <button
         type="button"
         disabled
+        aria-pressed="false"
         title="Daftar kenangan segera hadir"
         aria-label="Daftar kenangan (segera hadir)"
         className="flex h-14 w-24 cursor-not-allowed flex-col items-center justify-center gap-[3px] rounded-jb-xl bg-transparent font-display text-[13px] leading-none font-semibold text-jb-cocoa-900 opacity-60 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"

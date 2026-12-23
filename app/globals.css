@@ -110,6 +110,11 @@
   color: var(--color-jb-rose-700) !important;
 }
 
+.leaflet-control-attribution a:focus-visible {
+  outline: 3px solid var(--color-jb-cocoa-900);
+  outline-offset: 2px;
+}
+
 .leaflet-bottom.leaflet-right {
   z-index: 900;
 }
@@ -241,7 +246,7 @@
 
 .jb-map-pin-icon:focus-visible .jb-map-pin__svg {
   outline: 3px solid var(--color-jb-cocoa-900);
-  outline-offset: 3px;
+  outline-offset: 2px;
   border-radius: 999px;
 }
 
@@ -296,7 +301,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .jb-sk,
-  .jb-spin {
+  .jb-spin,
+  .animate-jb-float,
+  .animate-spin {
     animation: none;
   }
 }
