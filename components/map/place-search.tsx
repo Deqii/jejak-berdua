@@ -131,7 +131,7 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
           width={22}
           height={22}
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-[18px] -translate-y-1/2 text-jb-cocoa-500"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-jb-cocoa-500 md:left-[18px]"
         />
         <input
           id="cari-tempat"
@@ -140,12 +140,12 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
           onChange={(event) => handleChange(event.target.value)}
           placeholder="Cari tempat di peta"
           autoComplete="off"
-          className="h-14 w-full rounded-full border-2 border-white bg-jb-paper pr-[108px] pl-[52px] font-body text-base font-semibold text-jb-cocoa-900 shadow-jb-md placeholder:text-jb-cocoa-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-rose-500"
+          className="h-[52px] w-full rounded-full border-2 border-jb-white bg-jb-paper pr-[100px] pl-12 font-body text-base font-semibold text-jb-cocoa-900 shadow-jb-md placeholder:text-jb-cocoa-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-rose-500 md:h-14 md:pr-[108px] md:pl-[52px]"
         />
         <button
           type="submit"
           disabled={isSearching || coolingDown}
-          className="absolute top-1.5 right-1.5 flex h-11 items-center justify-center gap-2 rounded-full bg-jb-rose-600 px-5 font-display text-base font-semibold text-white transition-colors hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute top-1 right-1 flex h-11 items-center justify-center gap-2 rounded-full bg-jb-rose-600 px-[18px] font-display text-base font-semibold text-jb-white transition-colors hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60 md:top-1.5 md:right-1.5 md:px-5"
         >
           {isSearching ? (
             <Loader2 width={18} height={18} className="animate-spin" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
       </form>
 
       {status !== "idle" ? (
-        <div className="absolute inset-x-0 top-[calc(100%+8px)] overflow-hidden rounded-jb-20 border-2 border-white bg-jb-paper shadow-jb-lg">
+        <div className="absolute inset-x-0 top-[calc(100%+8px)] overflow-hidden rounded-jb-20 border-2 border-jb-white bg-jb-paper shadow-jb-lg">
           {status === "loading" ? (
             <p
               role="status"
@@ -207,7 +207,7 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
               <button
                 type="button"
                 onClick={placeManually}
-                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-line bg-white font-display text-[15px] font-semibold text-jb-cocoa-900 shadow-[0_3px_0_#FFC8D8] transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+                className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-line bg-jb-white font-display text-[15px] font-semibold text-jb-cocoa-900 shadow-jb-secondary transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
               >
                 <MapPinPlus width={20} height={20} aria-hidden="true" />
                 Taruh pin di peta
@@ -228,14 +228,14 @@ export function PlaceSearch({ onSelect, onManualPlace }: PlaceSearchProps) {
                   type="button"
                   onClick={() => void runSearch()}
                   disabled={coolingDown}
-                  className="flex h-11 flex-1 items-center justify-center rounded-full bg-jb-rose-600 font-display text-[15px] font-semibold text-white transition-colors hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-11 flex-1 items-center justify-center rounded-full bg-jb-rose-600 font-display text-[15px] font-semibold text-jb-white transition-colors hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Coba lagi
                 </button>
                 <button
                   type="button"
                   onClick={placeManually}
-                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-line bg-white font-display text-[15px] font-semibold text-jb-cocoa-900 transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
+                  className="flex h-11 flex-1 items-center justify-center gap-2 rounded-full border-2 border-jb-line bg-jb-white font-display text-[15px] font-semibold text-jb-cocoa-900 transition-colors hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900"
                 >
                   <MapPinPlus width={18} height={18} aria-hidden="true" />
                   Taruh pin

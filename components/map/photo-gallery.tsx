@@ -184,7 +184,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           style={{
             transform: `rotate(${activeIndex % 2 === 0 ? "-2.5deg" : "2.5deg"})`,
           }}
-          className="absolute top-[6px] left-1/2 -ml-[105px] w-[210px] rounded-jb-sm bg-white px-[10px] pt-[10px] pb-[32px] shadow-jb-md transition-transform duration-200 motion-reduce:transition-none md:top-[10px] md:-ml-[130px] md:w-[260px] md:pb-[38px]"
+          className="absolute top-[6px] left-1/2 -ml-[105px] w-[210px] rounded-jb-sm bg-jb-white px-[10px] pt-[10px] pb-[32px] shadow-jb-md transition-transform duration-200 motion-reduce:transition-none md:top-[10px] md:-ml-[130px] md:w-[260px] md:pb-[38px]"
         >
           {activePhoto.url ? (
             <img
@@ -227,7 +227,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           onClick={() => goTo(activeIndex - 1)}
           disabled={total < 2}
           aria-label="Foto sebelumnya"
-          className="absolute top-[80px] left-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
+          className="absolute top-[80px] left-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
         >
           <ChevronLeft aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -236,7 +236,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           onClick={() => goTo(activeIndex + 1)}
           disabled={total < 2}
           aria-label="Foto berikutnya"
-          className="absolute top-[80px] right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
+          className="absolute top-[80px] right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white text-jb-cocoa-900 shadow-jb-sm hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-40 md:top-[109px]"
         >
           <ChevronRight aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2} />
         </button>
@@ -245,7 +245,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
           onClick={handleRequestDelete}
           disabled={deleting}
           aria-label="Hapus foto"
-          className="absolute top-0 right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-danger bg-white text-jb-danger shadow-jb-sm hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="absolute top-0 right-0 flex h-11 w-11 items-center justify-center rounded-full border-2 border-jb-danger bg-jb-white text-jb-danger shadow-jb-sm hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Trash2 aria-hidden="true" className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -263,8 +263,8 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
               aria-current={isActive ? "true" : undefined}
               className={`h-11 w-11 flex-none overflow-hidden rounded-jb-md border-[3px] bg-jb-blush-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 md:h-12 md:w-12 ${
                 isActive
-                  ? "border-jb-rose-600 shadow-[0_0_0_2px_#C92A63]"
-                  : "border-white shadow-jb-sm hover:border-jb-blush-200"
+                  ? "border-jb-rose-600 shadow-jb-selected"
+                  : "border-jb-white shadow-jb-sm hover:border-jb-blush-200"
               }`}
             >
               {photo.url ? (
@@ -319,7 +319,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
               type="button"
               onClick={handleCancelDelete}
               disabled={deleting}
-              className="inline-flex h-11 flex-1 items-center justify-center rounded-full border-2 border-jb-line bg-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 flex-1 items-center justify-center rounded-full border-2 border-jb-line bg-jb-white px-4 font-display text-[15px] leading-none font-semibold text-jb-cocoa-900 hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
               Batal
             </button>
@@ -327,7 +327,7 @@ export function PhotoGallery({ photos, placeName }: PhotoGalleryProps) {
               type="button"
               onClick={handleConfirmDelete}
               disabled={deleting}
-              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-danger px-4 font-display text-[15px] leading-none font-semibold text-white hover:border-jb-danger-dark hover:bg-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
+              className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-danger px-4 font-display text-[15px] leading-none font-semibold text-jb-white hover:border-jb-danger-dark hover:bg-jb-danger-dark focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
             >
               <Trash2 aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
               {deleting ? "Menghapus…" : "Ya, hapus"}

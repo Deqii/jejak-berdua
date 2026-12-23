@@ -3,8 +3,9 @@
 import { Plus } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { deleteMemory, getMemoryDetail } from "@/app/actions/memories";
-import { LogoMark } from "@/components/auth/artwork";
+import { LogoMark } from "@/components/artwork";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { BottomNav } from "./bottom-nav";
 import type {
   DraftPin,
   JourneyMark,
@@ -294,10 +295,11 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-x-4 top-4 z-[1100] flex flex-wrap items-start gap-3">
-        <div className="pointer-events-auto flex h-14 items-center gap-2.5 rounded-full border-2 border-white bg-jb-paper px-5 pl-4 shadow-jb-md">
-          <LogoMark width={25} height={34} />
-          <h1 className="font-display text-[22px] leading-none font-bold whitespace-nowrap text-jb-cocoa-900">
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-[1100] flex flex-wrap items-start gap-2 md:inset-x-4 md:top-4 md:gap-3">
+        <div className="pointer-events-auto flex h-12 items-center gap-2 rounded-full border-2 border-jb-white bg-jb-paper px-3.5 pl-3 shadow-jb-md md:h-14 md:gap-2.5 md:px-5 md:pl-4">
+          <LogoMark width={21} height={29} className="md:hidden" />
+          <LogoMark width={25} height={34} className="hidden md:block" />
+          <h1 className="font-display text-[19px] leading-none font-bold whitespace-nowrap text-jb-cocoa-900 md:text-[22px]">
             Jejak <span className="text-jb-rose-600">Berdua</span>
           </h1>
         </div>
@@ -310,15 +312,15 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         </div>
 
         {!formMode ? (
-          <div className="pointer-events-auto">
+          <div className="pointer-events-auto hidden md:block">
             <button
               type="button"
               onClick={handleOpenCreate}
               aria-label="Tambah kenangan"
-              className="flex h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-4 font-display text-lg leading-none font-semibold text-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none md:px-7"
+              className="flex h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-7 font-display text-lg leading-none font-semibold text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
             >
               <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
-              <span className="hidden md:inline">Tambah Kenangan</span>
+              <span>Tambah Kenangan</span>
             </button>
           </div>
         ) : null}
@@ -329,7 +331,7 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
       </div>
 
       {marks.length > 0 ? (
-        <div className="absolute inset-x-3 bottom-3 z-[1100] md:bottom-4 md:left-4 md:right-auto">
+        <div className="absolute inset-x-3 bottom-[108px] z-[1100] md:inset-x-auto md:bottom-4 md:left-4">
           <JourneySummaryCard summary={summary} />
         </div>
       ) : null}
@@ -341,7 +343,7 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
       {manualHint && !formMode ? (
         <div
           role="status"
-          className="pointer-events-none absolute inset-x-4 bottom-24 z-[1100] mx-auto max-w-sm rounded-jb-20 border-2 border-white bg-jb-paper px-4 py-3 text-center shadow-jb-md"
+          className="pointer-events-none absolute inset-x-4 bottom-[112px] z-[1100] mx-auto max-w-sm rounded-jb-20 border-2 border-jb-white bg-jb-paper px-4 py-3 text-center shadow-jb-md md:bottom-24"
         >
           <p className="font-body text-sm font-semibold text-jb-cocoa-700">
             Ketuk peta untuk menaruh pin.
@@ -411,6 +413,10 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
           onView={handleViewSaved}
           onDismiss={handleDismissToast}
         />
+      ) : null}
+
+      {!formMode && selectedId === null ? (
+        <BottomNav onCreate={handleOpenCreate} />
       ) : null}
     </>
   );

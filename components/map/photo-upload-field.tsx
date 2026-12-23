@@ -102,7 +102,7 @@ export function PhotoUploadField({
               className={`relative h-20 w-20 overflow-hidden rounded-[18px] bg-jb-blush-100 shadow-jb-sm ${
                 item.status === "failed"
                   ? "border-2 border-jb-danger"
-                  : "border-[3px] border-white"
+                  : "border-[3px] border-jb-white"
               }`}
             >
               <div
@@ -127,7 +127,7 @@ export function PhotoUploadField({
                     aria-valuemin={0}
                     aria-valuemax={100}
                     aria-valuenow={item.progress}
-                    className="absolute inset-x-2 bottom-2 h-2 rounded-full bg-white"
+                    className="absolute inset-x-2 bottom-2 h-2 rounded-full bg-jb-white"
                   >
                     <div
                       className="h-2 rounded-full bg-jb-rose-600 transition-[width] duration-200"
@@ -149,7 +149,7 @@ export function PhotoUploadField({
               {item.status === "done" ? (
                 <span
                   aria-hidden="true"
-                  className="absolute -right-[5px] -bottom-[5px] flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-jb-mint text-jb-mint-deep"
+                  className="absolute -right-[5px] -bottom-[5px] flex h-7 w-7 items-center justify-center rounded-full border-2 border-jb-white bg-jb-mint text-jb-mint-deep"
                 >
                   <Check className="h-4 w-4" strokeWidth={3} />
                 </span>
@@ -158,7 +158,7 @@ export function PhotoUploadField({
               {item.status === "pending" ? (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center bg-jb-cocoa-900/15 text-white"
+                  className="absolute inset-0 flex items-center justify-center bg-jb-cocoa-900/15 text-jb-white"
                 >
                   <ImagePlus className="h-6 w-6" strokeWidth={2} />
                 </div>
@@ -217,7 +217,7 @@ export function PhotoUploadField({
             type="button"
             onClick={onRetry}
             disabled={disabled}
-            className="inline-flex h-11 flex-none items-center gap-1.5 rounded-full border-2 border-jb-danger bg-white px-3.5 font-display text-[15px] leading-none font-semibold text-jb-danger hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 flex-none items-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-white px-3.5 font-display text-[15px] leading-none font-semibold text-jb-danger hover:bg-jb-blush-50 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {disabled ? (
               <LoaderCircle

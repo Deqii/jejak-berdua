@@ -3,6 +3,7 @@
 import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Mascot } from "@/components/artwork";
 import { createClient } from "@/lib/supabase/client";
 
 export function SignOutButton() {
@@ -22,10 +23,19 @@ export function SignOutButton() {
       type="button"
       onClick={handleSignOut}
       disabled={submitting}
-      className="inline-flex h-11 items-center justify-center gap-2 rounded-full border-2 border-jb-line bg-jb-paper px-5 font-body text-sm font-bold text-jb-cocoa-700 hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:opacity-70"
+      aria-label="Keluar dari akun"
+      title="Keluar"
+      className="inline-flex h-12 w-12 items-center justify-center rounded-full border-2 border-jb-white bg-jb-blush-100 shadow-jb-md transition-colors hover:border-jb-cocoa-900 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:opacity-70 md:h-11 md:w-auto md:gap-2 md:border-jb-line md:bg-jb-paper md:px-5"
     >
-      <LogOut aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2} />
-      {submitting ? "Keluar…" : "Keluar"}
+      <Mascot variant="pink" className="h-[42px] w-[42px] md:hidden" />
+      <LogOut
+        aria-hidden="true"
+        className="hidden h-[18px] w-[18px] md:block"
+        strokeWidth={2}
+      />
+      <span className="hidden font-body text-sm font-bold text-jb-cocoa-700 md:inline">
+        {submitting ? "Keluar…" : "Keluar"}
+      </span>
     </button>
   );
 }

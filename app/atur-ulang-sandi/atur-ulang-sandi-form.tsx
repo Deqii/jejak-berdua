@@ -98,7 +98,7 @@ export function AturUlangSandiForm() {
             }}
             aria-invalid={errors.password ? true : undefined}
             aria-describedby={errors.password ? "sandi-baru-error" : undefined}
-            className={`h-[52px] w-full rounded-jb-lg border-2 bg-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none ${
+            className={`h-[52px] w-full rounded-jb-lg border-2 bg-jb-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 focus:border-jb-cocoa-900 focus:shadow-jb-focus focus:outline-none ${
               errors.password ? "border-jb-danger" : "border-jb-line"
             }`}
           />
@@ -135,7 +135,7 @@ export function AturUlangSandiForm() {
             }}
             aria-invalid={errors.confirm ? true : undefined}
             aria-describedby={errors.confirm ? "sandi-ulang-error" : undefined}
-            className={`h-[52px] w-full rounded-jb-lg border-2 bg-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 focus:border-jb-cocoa-900 focus:shadow-[0_0_0_4px_#FFC8D8] focus:outline-none ${
+            className={`h-[52px] w-full rounded-jb-lg border-2 bg-jb-white pl-[46px] pr-4 font-body text-base font-semibold leading-6 text-jb-cocoa-900 focus:border-jb-cocoa-900 focus:shadow-jb-focus focus:outline-none ${
               errors.confirm ? "border-jb-danger" : "border-jb-line"
             }`}
           />
@@ -150,7 +150,7 @@ export function AturUlangSandiForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
+        className="mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 font-display text-lg font-semibold leading-none text-jb-white shadow-jb-press hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {submitting ? "Menyimpan…" : "Simpan kata sandi"}
       </button>

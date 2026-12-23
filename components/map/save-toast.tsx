@@ -19,7 +19,7 @@ export function SaveToast({ markId, onView, onDismiss }: SaveToastProps) {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-auto absolute inset-x-3 bottom-28 z-[1600] flex h-[52px] items-center gap-2 rounded-jb-20 border-2 border-white bg-jb-mint pr-2 pl-3.5 text-jb-mint-deep shadow-jb-lg md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[420px] md:-translate-x-1/2"
+      className="pointer-events-auto absolute inset-x-3 bottom-28 z-[1600] flex h-[52px] items-center gap-2 rounded-jb-20 border-2 border-jb-white bg-jb-mint pr-2 pl-3.5 text-jb-mint-deep shadow-jb-lg md:inset-x-auto md:bottom-4 md:left-1/2 md:w-[420px] md:-translate-x-1/2"
     >
       <CircleCheck
         aria-hidden="true"

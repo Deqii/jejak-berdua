@@ -62,7 +62,7 @@ function ConnectionBanner({
         type="button"
         onClick={onRetry}
         disabled={retrying}
-        className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-white px-3.5 font-display text-[15px] leading-none font-semibold text-jb-danger transition-colors hover:bg-jb-blush-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex h-11 flex-none items-center justify-center gap-1.5 rounded-full border-2 border-jb-danger bg-jb-white px-3.5 font-display text-[15px] leading-none font-semibold text-jb-danger transition-colors hover:bg-jb-blush-100 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {retrying ? (
           <span
