@@ -20,6 +20,7 @@ import type { PlaceSearchResult } from "@/lib/search/types";
 import { ConnectionStatusProvider } from "./connection-status";
 import { DeleteConfirmation } from "./delete-confirmation";
 import { EmptyMapState } from "./empty-map-state";
+import { ExportButton } from "./export-button";
 import { JourneySummaryCard } from "./journey-summary";
 import MapView from "./map-view";
 import {
@@ -406,6 +407,8 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
               <span>Tambah Kenangan</span>
             </button>
           ) : null}
+
+          <ExportButton />
 
           <SignOutButton />
         </div>

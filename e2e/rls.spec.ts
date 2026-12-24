@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import {
   MISSING_SUPABASE_MESSAGE,
+  authCookies,
   createAdminClient,
   env,
   hasLiveSupabase,
@@ -14,7 +15,9 @@ import {
 const STRANGER_PASSWORD = "Jb018-test-pass!";
 
 test.describe("Supabase RLS and storage policies", () => {
-  test("only allowlisted users can read, write, upload, and delete", async () => {
+  test("only allowlisted users can read, write, upload, and delete", async ({
+    request,
+  }) => {
     test.skip(!hasLiveSupabase, MISSING_SUPABASE_MESSAGE);
     test.setTimeout(120_000);
 
@@ -55,6 +58,16 @@ test.describe("Supabase RLS and storage policies", () => {
     expect(strangerSignInError).toBeNull();
     if (!strangerSignIn.session) throw new Error("Stranger sign-in failed");
     const stranger = partnerClient(strangerSignIn.session);
+
+    const baseURL = test.info().project.use.baseURL ?? "http://localhost:3100";
+    const strangerCookieHeader = authCookies(strangerSignIn.session, baseURL)
+      .map((cookie) => `${cookie.name}=${cookie.value}`)
+      .join("; ");
+    const strangerExport = await request.get("/api/ekspor", {
+      headers: { Cookie: strangerCookieHeader },
+      maxRedirects: 0,
+    });
+    expect(strangerExport.status()).toBe(403);
 
     let markId: string | null = null;
     let limitMarkId: string | null = null;

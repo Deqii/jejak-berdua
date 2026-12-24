@@ -19,6 +19,13 @@ test.describe("authentication and private access", () => {
     await page.goto("/atur-ulang-sandi");
     await expect(page).toHaveURL(/\/masuk\?next=%2Fatur-ulang-sandi$/);
 
+    const exportResponse = await page.request.get("/api/ekspor", {
+      maxRedirects: 0,
+    });
+    expect(exportResponse.status()).toBeGreaterThanOrEqual(300);
+    expect(exportResponse.status()).toBeLessThan(400);
+    expect(exportResponse.headers()["location"]).toContain("/masuk");
+
     await page.goto("/masuk?galat=tautan");
     await expect(page.locator('p[role="alert"]')).toContainText(
       "Tautan pemulihan tidak valid atau sudah kedaluwarsa",

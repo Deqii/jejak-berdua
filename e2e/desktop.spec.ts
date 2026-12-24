@@ -1,5 +1,7 @@
+import fs from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { strFromU8, unzipSync } from "fflate";
 import {
   MISSING_SUPABASE_MESSAGE,
   cleanupTaggedMarks,
@@ -436,4 +438,79 @@ test("list view toggle preserves map viewport and See on map jumps to the pin", 
   await expect(detail).toContainText(name);
   await expect(page.locator(".jb-map-pin--selected")).toHaveCount(1);
   await page.keyboard.press("Escape");
+});
+
+test("export downloads a zip backup with JSON metadata, restore SQL, and photos", async ({
+  page,
+  context,
+}, testInfo) => {
+  const baseURL = testInfo.project.use.baseURL ?? "http://localhost:3100";
+  await openLoggedInMap(page, context, baseURL);
+
+  const name = uniqueTestName("Ekspor");
+  const story = "Cerita untuk menguji ekspor cadangan.";
+  await page
+    .getByRole("button", { name: "Tambah kenangan", exact: true })
+    .click();
+  const form = page.locator('aside[aria-label="Form tambah kenangan"]');
+  await clickEmptyMapPoint(page);
+  await page.locator("#desktop-nama").fill(name);
+  await page.locator("#desktop-tanggal").fill("2026-11-19");
+  await page.locator("#desktop-cerita").fill(story);
+  await form.locator('input[type="file"]').setInputFiles(sampleImageFiles(1));
+  await form.getByRole("button", { name: "Simpan Kenangan" }).click();
+  await waitForToast(page);
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Unduh cadangan data" }).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toMatch(
+    /^jejak-berdua-backup-\d{8}-\d{6}\.zip$/,
+  );
+
+  const downloadPath = await download.path();
+  expect(downloadPath).toBeTruthy();
+  const files = unzipSync(new Uint8Array(fs.readFileSync(downloadPath!)));
+  const names = Object.keys(files);
+
+  const manifestName = names.find((entry) => entry.endsWith("/backup.json"));
+  expect(manifestName).toBe("jejak-berdua/backup.json");
+  const manifest = JSON.parse(strFromU8(files[manifestName!])) as {
+    format: string;
+    version: number;
+    counts: { marks: number; photos: number; photo_files: number };
+    missing_photos: unknown[];
+    tables: {
+      marks: { id: string; nama_lokasi: string; cerita: string }[];
+      photos: { id: string; mark_id: string; storage_path: string }[];
+    };
+  };
+  expect(manifest.format).toBe("jejak-berdua-backup");
+  expect(manifest.version).toBe(1);
+  expect(manifest.missing_photos).toEqual([]);
+
+  const exportedMark = manifest.tables.marks.find(
+    (mark) => mark.nama_lokasi === name,
+  );
+  expect(exportedMark).toBeTruthy();
+  expect(exportedMark?.cerita).toBe(story);
+
+  const exportedPhoto = manifest.tables.photos.find(
+    (photo) => photo.mark_id === exportedMark?.id,
+  );
+  expect(exportedPhoto).toBeTruthy();
+  expect(manifest.counts.photo_files).toBeGreaterThanOrEqual(1);
+
+  const photoEntry = `jejak-berdua/photos/${exportedPhoto?.storage_path}`;
+  expect(files[photoEntry]).toBeTruthy();
+  expect(files[photoEntry].length).toBeGreaterThan(0);
+
+  const sqlName = names.find((entry) => entry.endsWith("/restore.sql"));
+  expect(sqlName).toBe("jejak-berdua/restore.sql");
+  expect(strFromU8(files[sqlName!])).toContain(name);
+
+  const guideName = names.find((entry) =>
+    entry.endsWith("/PANDUAN-PEMULIHAN.md"),
+  );
+  expect(guideName).toBe("jejak-berdua/PANDUAN-PEMULIHAN.md");
 });
