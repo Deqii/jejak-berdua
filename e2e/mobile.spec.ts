@@ -138,3 +138,65 @@ test("mobile two-step memory flow preserves state and uploads multiple photos", 
   );
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("mobile bottom nav opens the list view and See on map jumps to the pin", async ({
+  page,
+  context,
+}, testInfo) => {
+  test.skip(!hasLiveSupabase, MISSING_SUPABASE_MESSAGE);
+  const baseURL = testInfo.project.use.baseURL ?? "http://localhost:3100";
+  const session = await loginAsAllowedAccount(context, baseURL);
+  partner = session.client;
+
+  await page.goto("/");
+  await waitForMapReady(page);
+
+  const name = uniqueTestName("Mobile Daftar");
+  const story = "Cerita daftar versi ponsel.";
+  await page
+    .getByRole("button", { name: "Tambah kenangan", exact: true })
+    .click();
+  const step1 = page.locator('section[aria-label="Langkah 1: pilih lokasi"]');
+  await clickEmptyMapPoint(page);
+  await step1.getByRole("button", { name: "Lanjut ke cerita" }).click();
+  const step2 = page.locator('section[aria-label="Langkah 2: isi cerita"]');
+  await page.locator("#mobile-nama").fill(name);
+  await page.locator("#mobile-tanggal").fill("2026-11-20");
+  await page.locator("#mobile-cerita").fill(story);
+  await step2
+    .getByRole("button", { name: "Simpan Kenangan", exact: true })
+    .click();
+  await expect(page.getByText("Kenangan tersimpan")).toBeVisible({
+    timeout: 40_000,
+  });
+  await expect(
+    page.locator(`.leaflet-marker-icon[title^="${name}"]`),
+  ).toBeVisible({ timeout: 15_000 });
+
+  const nav = page.locator('nav[aria-label="Navigasi utama"]');
+  const listButton = nav.getByRole("button", {
+    name: "Daftar",
+    exact: true,
+  });
+  await listButton.click();
+  await expect(listButton).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByRole("heading", { name: "Jejak kita", level: 1 }),
+  ).toBeVisible();
+
+  const card = page.locator("[data-list-card]").filter({ hasText: name });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText(story);
+
+  const listOverflow = await page
+    .locator(".jb-memory-list")
+    .evaluate((element) => element.scrollWidth - element.clientWidth);
+  expect(listOverflow).toBeLessThanOrEqual(1);
+
+  await card.getByRole("link", { name: "Lihat di peta" }).click();
+  const detail = page.locator('[role="dialog"][aria-label^="Detail kenangan"]');
+  await expect(detail).toBeVisible({ timeout: 20_000 });
+  await expect(detail).toContainText(name);
+  await expect(page.locator(".jb-map-pin--selected")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+});
