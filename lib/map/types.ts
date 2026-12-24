@@ -65,3 +65,5 @@ export interface MapFocus {
 }
 
 export type PinVariant = "normal" | "selected" | "draft";
+
+export type ViewMode = "map" | "list";

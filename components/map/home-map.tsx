@@ -12,8 +12,10 @@ import type {
   LocationSource,
   MapFocus,
   MemoryFormValues,
+  ViewMode,
 } from "@/lib/map/types";
 import { summarizeJourney } from "@/lib/map/summary";
+import { runViewTransition } from "@/lib/motion/view-transition";
 import type { PlaceSearchResult } from "@/lib/search/types";
 import { ConnectionStatusProvider } from "./connection-status";
 import { DeleteConfirmation } from "./delete-confirmation";
@@ -26,8 +28,10 @@ import {
 } from "./memory-detail-skeleton";
 import { MemoryDetail } from "./memory-detail";
 import { MemoryForm } from "./memory-form";
+import { MemoryListView } from "./memory-list";
 import { PlaceSearch } from "./place-search";
 import { SaveToast } from "./save-toast";
+import { ViewToggle } from "./view-toggle";
 
 interface HomeMapProps {
   marks: JourneyMark[];
@@ -62,6 +66,7 @@ export function HomeMap(props: HomeMapProps) {
 }
 
 function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
+  const [viewMode, setViewMode] = useState<ViewMode>("map");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailState, setDetailState] = useState<DetailState>({
     status: "idle",
@@ -203,8 +208,49 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
     setDetailState({ status: "idle" });
   }
 
+  function handleChangeView(next: ViewMode) {
+    if (next === viewMode) return;
+
+    runViewTransition(
+      viewMode,
+      next,
+      next === "list" ? "fwd" : "back",
+      () => {
+        if (next === "list") {
+          detailRequestRef.current += 1;
+          setSelectedId(null);
+          setDetailState({ status: "idle" });
+          setDeleteTarget(null);
+          setDraft(null);
+          setLocationSource(null);
+          setManualHint(false);
+        }
+        setViewMode(next);
+      },
+    );
+  }
+
+  function handleSeeOnMap(mark: JourneyMark) {
+    const apply = () => {
+      openerRef.current = null;
+      setViewMode("map");
+      setSelectedId(mark.id);
+      setDetailState({ status: "idle" });
+      setFocus({ lat: mark.lat, lng: mark.lng, key: Date.now() });
+      setManualHint(false);
+      void loadMemoryDetail(mark.id);
+    };
+
+    if (viewMode === "list") {
+      runViewTransition("list", "map", "back", apply);
+      return;
+    }
+    apply();
+  }
+
   function handleOpenCreate() {
     detailRequestRef.current += 1;
+    setViewMode("map");
     setSelectedId(null);
     setDetailState({ status: "idle" });
     setFormMode({ type: "create" });
@@ -216,6 +262,7 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
 
   function handleOpenEdit(mark: JourneyMark) {
     detailRequestRef.current += 1;
+    setViewMode("map");
     setSelectedId(null);
     setDetailState({ status: "idle" });
     setFormMode({ type: "edit", mark });
@@ -283,7 +330,12 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
 
   return (
     <>
-      <div className="absolute inset-0">
+      <div
+        aria-hidden={viewMode === "list" ? true : undefined}
+        className={`jb-view-map absolute inset-0 ${
+          viewMode === "list" ? "pointer-events-none invisible" : ""
+        }`}
+      >
         <MapView
           marks={marks}
           selectedId={selectedId}
@@ -295,8 +347,19 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         />
       </div>
 
+      {viewMode === "list" ? (
+        <div className="jb-view-list absolute inset-0 z-[1000]">
+          <MemoryListView
+            marks={marks}
+            summary={summary}
+            onSeeOnMap={handleSeeOnMap}
+            onCreate={handleOpenCreate}
+          />
+        </div>
+      ) : null}
+
       <div className="pointer-events-none absolute inset-x-3 top-3 z-[1100] flex flex-wrap items-start gap-2 md:inset-x-4 md:top-4 md:gap-3">
-        <div className="pointer-events-auto flex h-12 items-center gap-2 rounded-full border-2 border-jb-white bg-jb-paper px-3.5 pl-3 shadow-jb-md md:h-14 md:gap-2.5 md:px-5 md:pl-4">
+        <div className="pointer-events-auto order-1 flex h-12 items-center gap-2 rounded-full border-2 border-jb-white bg-jb-paper px-3.5 pl-3 shadow-jb-md md:h-14 md:gap-2.5 md:px-5 md:pl-4">
           <LogoMark width={21} height={29} className="md:hidden" />
           <LogoMark width={25} height={34} className="hidden md:block" />
           <h1 className="font-display text-[19px] leading-none font-bold whitespace-nowrap text-jb-cocoa-900 md:text-[22px]">
@@ -304,43 +367,65 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
           </h1>
         </div>
 
-        <div className="pointer-events-auto order-last w-full min-w-0 md:order-none md:w-auto md:max-w-[520px] md:flex-1">
-          <PlaceSearch
-            onSelect={handleSelectPlace}
-            onManualPlace={handleManualPlace}
-          />
-        </div>
+        {viewMode === "map" ? (
+          <div className="pointer-events-auto order-3 w-full min-w-0 md:order-2 md:w-auto md:max-w-[480px] md:flex-1">
+            <PlaceSearch
+              onSelect={handleSelectPlace}
+              onManualPlace={handleManualPlace}
+            />
+          </div>
+        ) : null}
 
-        {!formMode ? (
-          <div className="pointer-events-auto hidden md:block">
+        <div className="pointer-events-auto order-2 ml-auto flex items-center gap-2 md:order-3 md:gap-3">
+          <ViewToggle
+            view={viewMode}
+            onChange={handleChangeView}
+            className="hidden md:flex"
+          />
+
+          {!formMode && viewMode === "map" ? (
             <button
               type="button"
               onClick={handleOpenCreate}
               aria-label="Tambah kenangan"
-              className="flex h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-7 font-display text-lg leading-none font-semibold text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none"
+              className="hidden h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-7 font-display text-lg leading-none font-semibold text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none md:flex"
             >
               <Plus aria-hidden="true" className="h-5 w-5" strokeWidth={2.4} />
               <span>Tambah Kenangan</span>
             </button>
-          </div>
-        ) : null}
+          ) : null}
 
-        <div className="pointer-events-auto ml-auto md:order-last">
+          {!formMode && viewMode === "list" ? (
+            <button
+              type="button"
+              onClick={handleOpenCreate}
+              aria-label="Tambah kenangan"
+              className="hidden h-14 items-center justify-center gap-2 rounded-full border-2 border-jb-rose-600 bg-jb-rose-600 px-6 font-display text-[17px] leading-none font-semibold whitespace-nowrap text-jb-white shadow-jb-press transition-colors hover:border-jb-rose-700 hover:bg-jb-rose-700 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-jb-cocoa-900 active:translate-y-1 active:shadow-none md:flex"
+            >
+              <Plus aria-hidden="true" className="h-[22px] w-[22px]" strokeWidth={2.4} />
+              <span>Tambah Kenangan</span>
+            </button>
+          ) : null}
+
           <SignOutButton />
         </div>
       </div>
 
-      {marks.length > 0 ? (
+      {viewMode === "map" && marks.length > 0 ? (
         <div className="absolute inset-x-3 bottom-[108px] z-[1100] md:inset-x-auto md:bottom-4 md:left-4">
           <JourneySummaryCard summary={summary} />
         </div>
       ) : null}
 
-      {marks.length === 0 && !formMode && !manualHint && !draft ? (
+      {viewMode === "map" &&
+      marks.length === 0 &&
+      !formMode &&
+      !manualHint &&
+      !draft ? (
         <EmptyMapState onCreate={handleOpenCreate} />
       ) : null}
 
-      {manualHint && !formMode ? (
+      {viewMode === "map" && manualHint && !formMode ? (
         <div
           role="status"
           className="pointer-events-none absolute inset-x-4 bottom-[112px] z-[1100] mx-auto max-w-sm rounded-jb-20 border-2 border-jb-white bg-jb-paper px-4 py-3 text-center shadow-jb-md md:bottom-24"
@@ -351,11 +436,11 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         </div>
       ) : null}
 
-      {selectedId !== null && detailLoading && !formMode ? (
+      {viewMode === "map" && selectedId !== null && detailLoading && !formMode ? (
         <MemoryDetailSkeleton />
       ) : null}
 
-      {selectedId !== null && detailError && !formMode ? (
+      {viewMode === "map" && selectedId !== null && detailError && !formMode ? (
         <MemoryDetailError
           message={detailError}
           onRetry={handleRetryDetail}
@@ -363,7 +448,7 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         />
       ) : null}
 
-      {selectedMark && !formMode ? (
+      {viewMode === "map" && selectedMark && !formMode ? (
         <MemoryDetail
           key={selectedMark.id}
           mark={selectedMark}
@@ -383,7 +468,7 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
         />
       ) : null}
 
-      {formMode ? (
+      {viewMode === "map" && formMode ? (
         <MemoryForm
           key={
             formMode.type === "edit"
@@ -416,7 +501,11 @@ function HomeMapContent({ marks, currentUserId }: HomeMapProps) {
       ) : null}
 
       {!formMode && selectedId === null ? (
-        <BottomNav onCreate={handleOpenCreate} />
+        <BottomNav
+          activeView={viewMode}
+          onChangeView={handleChangeView}
+          onCreate={handleOpenCreate}
+        />
       ) : null}
     </>
   );

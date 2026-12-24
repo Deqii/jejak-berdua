@@ -353,3 +353,87 @@ test("place search submits only on Enter and supports empty and selected results
   await expect(form).toBeHidden();
   await expect(page.locator(".jb-map-pin--draft")).toHaveCount(0);
 });
+
+test("list view toggle preserves map viewport and See on map jumps to the pin", async ({
+  page,
+  context,
+}, testInfo) => {
+  const baseURL = testInfo.project.use.baseURL ?? "http://localhost:3100";
+  await openLoggedInMap(page, context, baseURL);
+
+  const name = uniqueTestName("Daftar");
+  const story = "Cerita untuk tampilan daftar kenangan.";
+  await page
+    .getByRole("button", { name: "Tambah kenangan", exact: true })
+    .click();
+  await clickEmptyMapPoint(page);
+  await page.locator("#desktop-nama").fill(name);
+  await page.locator("#desktop-tanggal").fill("2026-11-17");
+  await page.locator("#desktop-cerita").fill(story);
+  await page
+    .getByRole("button", { name: "Simpan Kenangan", exact: true })
+    .click();
+  await waitForToast(page);
+  await expect(
+    page.locator(`.leaflet-marker-icon[title^="${name}"]`),
+  ).toBeVisible({ timeout: 15_000 });
+
+  const mapSnapshot = () =>
+    page.evaluate(() => {
+      const tile = document.querySelector<HTMLImageElement>(
+        ".leaflet-tile-loaded",
+      );
+      const pane = document.querySelector<HTMLElement>(".leaflet-map-pane");
+      return {
+        tile: tile?.getAttribute("src") ?? null,
+        transform: pane?.style.transform ?? null,
+      };
+    });
+
+  const before = await mapSnapshot();
+  expect(before.tile).not.toBeNull();
+
+  const listButton = page.getByRole("button", {
+    name: "Daftar",
+    exact: true,
+  });
+  const mapButton = page.getByRole("button", { name: "Peta", exact: true });
+
+  await listButton.click();
+  await expect(listButton).toHaveAttribute("aria-pressed", "true");
+  await expect(mapButton).toHaveAttribute("aria-pressed", "false");
+  await expect(
+    page.getByRole("heading", { name: "Jejak kita", level: 1 }),
+  ).toBeVisible();
+
+  const card = page.locator("[data-list-card]").filter({ hasText: name });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText(story);
+  await expect(
+    card.getByRole("link", { name: "Lihat di peta" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("masih ada tempat yang belum kita tandai", { exact: true }),
+  ).toBeVisible();
+
+  await mapButton.click();
+  await expect(mapButton).toHaveAttribute("aria-pressed", "true");
+  await page.waitForTimeout(600);
+  const after = await mapSnapshot();
+  expect(after.tile).toBe(before.tile);
+  expect(after.transform).toBe(before.transform);
+
+  await listButton.click();
+  await expect(listButton).toHaveAttribute("aria-pressed", "true");
+  await page
+    .locator("[data-list-card]")
+    .filter({ hasText: name })
+    .getByRole("link", { name: "Lihat di peta" })
+    .click();
+
+  const detail = page.locator('[role="dialog"][aria-label^="Detail kenangan"]');
+  await expect(detail).toBeVisible({ timeout: 20_000 });
+  await expect(detail).toContainText(name);
+  await expect(page.locator(".jb-map-pin--selected")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+});
