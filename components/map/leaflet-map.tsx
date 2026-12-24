@@ -313,13 +313,22 @@ function AnimatedPinMarker({
 
   usePinEntrance(markerRef, variant, initialIndex);
 
+  const accessibleLabel = `${mark.nama_lokasi}, ${mark.tanggal_kunjungan}`;
+
+  useEffect(() => {
+    const element = markerRef.current?.getElement();
+    if (!element) return;
+    element.title = accessibleLabel;
+    element.setAttribute("alt", accessibleLabel);
+  }, [accessibleLabel]);
+
   return (
     <Marker
       ref={markerRef}
       position={[mark.lat, mark.lng]}
       icon={icon}
-      title={`${mark.nama_lokasi}, ${mark.tanggal_kunjungan}`}
-      alt={`${mark.nama_lokasi}, ${mark.tanggal_kunjungan}`}
+      title={accessibleLabel}
+      alt={accessibleLabel}
       zIndexOffset={selected ? 1000 : 0}
       eventHandlers={{
         click(event) {
